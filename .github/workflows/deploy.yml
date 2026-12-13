@@ -3,10 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    # Check every 6 hours and rebuild Pages automatically only when R2 has a newer Qollect version
+    - cron: '23 */6 * * *'
   workflow_dispatch:
     inputs:
       version:
-        description: 'Expected Qollect release version (e.g. 0.8.1) to wait for on dl.zongqir.com before building'
+        description: 'Optional expected Qollect release version (e.g. 0.8.1) to wait for on dl.zongqir.com'
         required: false
         type: string
 
@@ -20,7 +23,71 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ steps.decide.outputs.should_deploy }}
+      latest_version: ${{ steps.decide.outputs.latest_version }}
+    steps:
+      - id: decide
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          node <<'EOF'
+          const fs = require('fs');
+          const outFile = process.env.GITHUB_OUTPUT;
+          const writeOut = (k, v) => fs.appendFileSync(outFile, `${k}=${v}\n`);
+
+          if (process.env.EVENT_NAME !== 'schedule') {
+            writeOut('should_deploy', 'true');
+            writeOut('latest_version', '');
+            console.log(`Event "${process.env.EVENT_NAME}" -> deploy unconditionally.`);
+            process.exit(0);
+          }
+
+          (async () => {
+            try {
+              const bust = Date.now();
+              const latestRes = await fetch(`https://dl.zongqir.com/latest.json?t=${bust}`, {
+                cache: 'no-store',
+                signal: AbortSignal.timeout(10000),
+              });
+              if (!latestRes.ok) {
+                console.log(`latest.json returned HTTP ${latestRes.status}; skipping scheduled build.`);
+                writeOut('should_deploy', 'false');
+                writeOut('latest_version', '');
+                return;
+              }
+              const latest = await latestRes.json();
+              const latestVersion = String(latest.version || '').replace(/^v/, '').trim();
+              if (!latestVersion) {
+                writeOut('should_deploy', 'false');
+                writeOut('latest_version', '');
+                return;
+              }
+
+              const anchorId = `id="v${latestVersion.replace(/\./g, '-')}"`;
+              const siteRes = await fetch(`https://qollect.zongqir.com/changelog/?t=${bust}`, {
+                cache: 'no-store',
+                signal: AbortSignal.timeout(10000),
+              });
+              const html = siteRes.ok ? await siteRes.text() : '';
+              const alreadySynced = siteRes.ok && html.includes(anchorId);
+
+              console.log(`R2 latest=v${latestVersion}, site changelog already has ${anchorId}: ${alreadySynced}`);
+              writeOut('should_deploy', alreadySynced ? 'false' : 'true');
+              writeOut('latest_version', latestVersion);
+            } catch (err) {
+              console.warn('Scheduled check transient error; skipping this tick:', err?.message || err);
+              writeOut('should_deploy', 'false');
+              writeOut('latest_version', '');
+            }
+          })();
+          EOF
+
   build:
+    needs: check
+    if: ${{ needs.check.outputs.should_deploy == 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,7 +96,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Wait for R2 release manifests when triggered by release
+      - name: Wait for R2 release manifests when version input is provided
         if: ${{ inputs.version != '' }}
         env:
           EXPECTED_VERSION: ${{ inputs.version }}

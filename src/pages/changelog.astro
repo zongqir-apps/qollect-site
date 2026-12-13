@@ -40,7 +40,12 @@ try {
       </p>
     </div>
 
-    <div class="space-y-6">
+    <div
+      id="changelog-list"
+      class="space-y-6"
+      data-latest-version={String(releases[0]?.version || '').replace(/^v/, '')}
+      data-release-count={String(releases.length)}
+    >
       {releases.map((release) => {
         const anchorId = `v${String(release.version || '').replace(/\./g, '-')}`;
         const summary = release.summary?.['zh-CN'] || release.summary?.['en-US'] || '';
@@ -84,3 +89,8 @@ try {
   </main>
   <Footer />
 </Layout>
+
+<script>
+  import { hydrateLiveChangelog } from '../scripts/liveChangelog';
+  void hydrateLiveChangelog('zh-CN');
+</script>
