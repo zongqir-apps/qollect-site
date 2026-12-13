@@ -8,8 +8,8 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <Layout
-  title="Qollect Help Center - Complete User Manual"
-  description="Complete Qollect user manual: quick start, drag in/out, workbench, double-click auto paste, opacity and accent color, AI/OCR, sync, and troubleshooting."
+  title="Qollect User Manual - Complete Guide & Troubleshooting"
+  description="Complete Qollect v0.8.0 manual: History Stream & FTS5 search, Collection Board & alias recall, unified preview & 20+ developer transforms, Mini Mode, AI/OCR/E2EE share/MCP/Collector, and diagnostics."
   lang="en"
 >
   <Navbar />
@@ -19,9 +19,8 @@ const base = import.meta.env.BASE_URL;
         <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Help Center</p>
         <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Qollect Complete User Manual</h1>
         <p class="mt-4 text-text-secondary leading-7">
-          This guide is practical by design: onboarding, daily workflows, key settings, and troubleshooting.
-          If you are new, start with <strong class="text-text-primary">Quick Start</strong> and
-          <strong class="text-text-primary"> Daily Workflow</strong>.
+          A practical guide to Qollect v0.8.0 covering onboarding, core workflows, keyboard shortcuts, optional integrations, and built-in diagnostics.
+          If you are new, start with <strong class="text-text-primary">Quick Start</strong> and <strong class="text-text-primary">History, Collection &amp; Keyboard Flow</strong>.
         </p>
       </div>
     </section>
@@ -30,64 +29,104 @@ const base = import.meta.env.BASE_URL;
       <h2 class="text-2xl font-bold text-text-primary">Table of Contents</h2>
       <div class="mt-5 grid md:grid-cols-2 gap-3 text-sm">
         <a href="#quick-start" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">1. Quick Start</a>
-        <a href="#workflow" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">2. Daily Workflow</a>
-        <a href="#drag-flow" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">3. Drag In / Drag Out</a>
+        <a href="#workflow" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">2. History, Collection &amp; Keyboard Flow</a>
+        <a href="#preview-tools" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">3. Unified Preview, Dev Transforms &amp; Drag-Drop</a>
         <a href="#settings" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">4. Settings Explained</a>
-        <a href="#ai-ocr" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">5. AI / OCR / Sharing & Sync</a>
-        <a href="#faq" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">6. FAQ & Troubleshooting</a>
+        <a href="#integrations" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">5. Optional Features (AI / OCR / Share / MCP / Collector)</a>
+        <a href="#faq" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">6. FAQ &amp; System Diagnostics</a>
       </div>
     </section>
 
     <section id="quick-start" class="max-w-5xl mx-auto mt-8 glass-card p-8">
       <h2 class="text-2xl font-bold text-text-primary">1. Quick Start</h2>
       <ol class="mt-4 space-y-3 text-text-secondary leading-7 list-decimal pl-5">
-        <li>Install Qollect and confirm your global hotkey (default: <code class="font-mono text-text-primary">Alt+X</code>).</li>
-        <li>Copy a few texts and images, then verify history updates automatically.</li>
-        <li>Open an item and try three core actions: Copy, Pin to Workbench, Favorite.</li>
-        <li>Use mouse wheel over title bar to adjust window transparency.</li>
+        <li>Install Qollect and confirm your global toggle shortcut in Settings &gt; Shortcuts (default: <code class="font-mono text-text-primary">Alt+X</code>).</li>
+        <li>Copy text, screenshots, links, or files—Qollect captures them via native OS clipboard events with automatic deduplication and password-manager filtering.</li>
+        <li><strong class="text-text-primary">Single-click</strong> any card to open the unified preview canvas, <strong class="text-text-primary">double-click</strong> to copy (or auto-paste back to your previous app), and click the star icon to save items to your <strong class="text-text-primary">Collection Board</strong>.</li>
+        <li>Press <code class="font-mono text-text-primary">Ctrl+M</code> to toggle the 320×450 Mini floating window, pin it on top, and scroll over the title bar to tune frosted opacity.</li>
       </ol>
       <figure class="mt-6">
-        <img src={`${base}screenshots/help-main-en.png`} alt="Qollect full view screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">Main view: history stream, filters, and workbench area</figcaption>
+        <img src={`${base}screenshots/help-main-en.png`} alt="Qollect main view with unified preview" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+        <figcaption class="mt-2 text-xs text-text-muted">Main view: History Stream with filters alongside the unified preview canvas</figcaption>
       </figure>
     </section>
 
     <section id="workflow" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">2. Daily Workflow</h2>
+      <h2 class="text-2xl font-bold text-text-primary">2. History, Collection &amp; Keyboard Flow</h2>
       <div class="mt-4 space-y-4 text-text-secondary leading-7">
-        <p><strong class="text-text-primary">Step A:</strong> Copy content as usual. Qollect captures it in the background.</p>
-        <p><strong class="text-text-primary">Step B:</strong> Search by keyword + tags + type filters.</p>
-        <p><strong class="text-text-primary">Step C:</strong> Pin important items to Workbench, favorite medium-term references.</p>
-        <p><strong class="text-text-primary">Step D:</strong> Organize and export from Workbench when needed.</p>
+        <p><strong class="text-text-primary">History Stream (short-term buffer):</strong> Catches links, code, images, and files as you work. Powered by SQLite FTS5 for instant full-text, prefix, Pinyin, type, tag, and date-range search.</p>
+        <p><strong class="text-text-primary">Collection Board (reusable assets):</strong> Click the star filter or press <code class="font-mono text-text-primary">Tab</code> in an empty search box to switch to a dedicated card grid with a horizontal tag rail (OR filtering), drag sorting, and color markers. Frequently used cards float to the top automatically.</p>
+        <p><strong class="text-text-primary">4-Tier Alias Recall:</strong> Press <code class="font-mono text-text-primary">F2</code> (or click the alias pill) on any card to assign a short alias or note. Exact and prefix alias matches rank first so you can press <code class="font-mono text-text-primary">Enter</code> to paste immediately.</p>
+        <p><strong class="text-text-primary">Reduce History Clutter:</strong> In Settings &gt; General, you can set Collection as your default startup view and apply the one-click <strong class="text-text-primary">Calm Preset</strong> (auto-cleanup set to 7 days / 1,000 items).</p>
       </div>
-      <figure class="mt-6">
-        <img src={`${base}screenshots/history-en.png`} alt="Qollect history search screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">Search and filter workflow for fast retrieval</figcaption>
-      </figure>
+
+      <div class="mt-6 overflow-x-auto">
+        <h3 class="text-lg font-semibold text-text-primary mb-3">Keyboard Shortcuts</h3>
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-white/10 text-text-primary">
+              <th class="text-left py-2.5 pr-4">Shortcut</th>
+              <th class="text-left py-2.5">Action</th>
+            </tr>
+          </thead>
+          <tbody class="text-text-secondary">
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+X</td><td class="py-2.5">Global show / hide window (customizable in Settings)</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+M</td><td class="py-2.5">Switch between Normal mode and 320×450 Mini floating mode</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">/</td><td class="py-2.5">Focus search bar immediately</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Tab</td><td class="py-2.5">Toggle between History Stream and Collection Board when search is empty</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">↑ / ↓ / Enter</td><td class="py-2.5">Navigate cards and copy / auto-paste the focused item</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">F2</td><td class="py-2.5">Open inline Quick Note / Alias popover in History, Collection, or Preview</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">T / Ctrl+T</td><td class="py-2.5">Quick-tag the focused card or multi-selected items</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+L</td><td class="py-2.5">Toggle Freeze Order Mode so pinned sequential pasting never re-sorts cards</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+Shift+2</td><td class="py-2.5">Open side-by-side Diff Compare panel</td></tr>
+            <tr><td class="py-2.5 pr-4 font-mono text-text-primary">?</td><td class="py-2.5">Show context-aware shortcut help overlay</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <figure>
+          <img src={`${base}screenshots/history-en.png`} alt="Qollect History Stream screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">History Stream: instant FTS5 search with type, tag, and date filters</figcaption>
+        </figure>
+        <figure>
+          <img src={`${base}screenshots/collection-en.png`} alt="Qollect Collection Board screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">Collection Board: dedicated card grid, horizontal tag rail, and color markers</figcaption>
+        </figure>
+      </div>
     </section>
 
-    <section id="drag-flow" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">3. Drag In / Drag Out</h2>
+    <section id="preview-tools" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+      <h2 class="text-2xl font-bold text-text-primary">3. Unified Preview, Dev Transforms &amp; Drag-Drop</h2>
       <div class="mt-4 space-y-5 text-text-secondary leading-7">
         <div>
-          <h3 class="text-lg font-semibold text-text-primary">3.1 Drag into Qollect</h3>
+          <h3 class="text-lg font-semibold text-text-primary">3.1 Rich Content Preview</h3>
           <ul class="mt-2 list-disc pl-5 space-y-2">
-            <li>Drag text, images, or files into Qollect to quickly add them to history/workbench.</li>
-            <li>Useful for consolidating scattered content from browser, chat apps, and desktop.</li>
+            <li><strong class="text-text-primary">Markdown &amp; Code:</strong> Toggle rendered Markdown vs raw source, syntax-highlighted code blocks, and inline editing.</li>
+            <li><strong class="text-text-primary">Colors &amp; Timestamps:</strong> Pure color strings render live swatches with one-click HEX / RGB / HSL copy; Unix timestamps and date strings auto-convert.</li>
+            <li><strong class="text-text-primary">cURL Inspector &amp; Runner:</strong> Parses method, URL, headers, query params, and payload with an embedded runner to replay requests.</li>
+            <li><strong class="text-text-primary">Files &amp; Folders:</strong> Renders first-page PDF previews, image lightboxes, audio/video players, multi-file bundles, and clickable folder drill-down.</li>
           </ul>
         </div>
         <div>
-          <h3 class="text-lg font-semibold text-text-primary">3.2 Drag out from Qollect</h3>
+          <h3 class="text-lg font-semibold text-text-primary">3.2 Developer Transforms, Chunk Splitter &amp; Diff Compare</h3>
           <ul class="mt-2 list-disc pl-5 space-y-2">
-            <li>Use the item toolbar drag-out action to drop content directly into other apps.</li>
-            <li>Typical targets: chat windows, docs, email clients, task tools.</li>
-            <li>If drop fails, check whether the target app supports the content type.</li>
+            <li><strong class="text-text-primary">20+ Auto-Matched Text Transforms:</strong> JSON pretty/compact/to-YAML, YAML to JSON, SQL formatting, JWT decoding, Base64/URL/Unicode decoding, URL parameter parsing, terminal escape &amp; line-number cleanup, TSV to Markdown table, and more.</li>
+            <li><strong class="text-text-primary">Long-Text Chunk Splitter:</strong> Enable in Optional Features to split large pastes into safe chunks for VDI or jump-host environments.</li>
+            <li><strong class="text-text-primary">Side-by-Side Diff Compare:</strong> Select two cards via multi-select or press <code class="font-mono text-text-primary">Ctrl+Shift+2</code> to compare text/code diffs side by side.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-lg font-semibold text-text-primary">3.3 Native Drag In / Drag Out</h3>
+          <ul class="mt-2 list-disc pl-5 space-y-2">
+            <li><strong class="text-text-primary">Drag into Qollect:</strong> Drop desktop files, images, or text straight into the window to archive them.</li>
+            <li><strong class="text-text-primary">Drag out to other apps:</strong> Drag items natively into chat apps, email clients, or documents; if a target rejects drops, double-click to copy/paste.</li>
           </ul>
         </div>
       </div>
       <figure class="mt-6">
-        <img src={`${base}screenshots/workbench-en.png`} alt="Qollect workbench drag organization screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">Workbench supports drag sorting for quick curation</figcaption>
+        <img src={`${base}screenshots/preview-en.png`} alt="Qollect unified preview with cURL inspector" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+        <figcaption class="mt-2 text-xs text-text-muted">Unified preview canvas with structured cURL inspection and developer tools</figcaption>
       </figure>
     </section>
 
@@ -99,119 +138,123 @@ const base = import.meta.env.BASE_URL;
             <tr class="border-b border-white/10 text-text-primary">
               <th class="text-left py-3 pr-4">Setting</th>
               <th class="text-left py-3 pr-4">What it does</th>
-              <th class="text-left py-3">Recommended usage</th>
+              <th class="text-left py-3">Recommendation</th>
             </tr>
           </thead>
           <tbody class="text-text-secondary">
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">Double-click auto paste</td>
-              <td class="py-3 pr-4">Double-click item to copy and paste into previous app, then hide window.</td>
-              <td class="py-3">Great for repetitive writing/support workflows.</td>
+              <td class="py-3 pr-4">Default Startup View &amp; Calm Preset</td>
+              <td class="py-3 pr-4">Open directly into Collection Board with an optional 7-day / 1,000-item retention preset.</td>
+              <td class="py-3">Ideal if long history streams feel noisy.</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">Double-copy to Workbench</td>
-              <td class="py-3 pr-4">Press copy twice quickly to auto-pin content to workbench.</td>
-              <td class="py-3">Useful while browsing and collecting key snippets.</td>
+              <td class="py-3 pr-4">Double-Click Auto Paste</td>
+              <td class="py-3 pr-4">Copies and pastes text, images, or files smoothly back into your last active app.</td>
+              <td class="py-3">Enable for high-frequency replies and forms.</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">Global hotkeys</td>
-              <td class="py-3 pr-4">Open main panel, one-click copy and pin, etc.</td>
-              <td class="py-3">Avoid OS-reserved combinations.</td>
+              <td class="py-3 pr-4">Copy-on-Select (Windows)</td>
+              <td class="py-3 pr-4">Off by default (zero hooks). When enabled, reads selections via zero-keystroke UI Automation with editable-input fuses.</td>
+              <td class="py-3">Opt in when doing heavy reading/research.</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">Auto cleanup</td>
-              <td class="py-3 pr-4">Automatically remove old data by item limit and retention days.</td>
-              <td class="py-3">Start conservative, then tune down.</td>
+              <td class="py-3 pr-4">Privacy &amp; Noise Filters</td>
+              <td class="py-3 pr-4">Ignores password managers, filters stray numeric noise, and collapses duplicates.</td>
+              <td class="py-3">Keep enabled by default.</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">Accent color</td>
-              <td class="py-3 pr-4">Adjust UI accent theme color.</td>
-              <td class="py-3">Choose high contrast for readability.</td>
+              <td class="py-3 pr-4">Themes &amp; Title-Bar Opacity</td>
+              <td class="py-3 pr-4">Light/Dark/System themes, 8 accent colors, plus title-bar scroll wheel opacity control.</td>
+              <td class="py-3">Lower opacity when pinned beside another window.</td>
             </tr>
             <tr>
-              <td class="py-3 pr-4">Title bar wheel opacity</td>
-              <td class="py-3 pr-4">Scroll wheel over title bar to adjust transparency.</td>
-              <td class="py-3">Lower opacity when multitasking.</td>
+              <td class="py-3 pr-4">Data, Lock &amp; Diagnostics</td>
+              <td class="py-3 pr-4">Retention cleanup, Argon2id encrypted export/import, app lock password, SQLite doctor, and 7-day redacted logs.</td>
+              <td class="py-3">Enable app lock on shared machines.</td>
             </tr>
           </tbody>
         </table>
       </div>
       <div class="mt-6 grid md:grid-cols-2 gap-4">
         <figure>
-          <img src={`${base}screenshots/help-settings-general-en.png`} alt="Settings overview general" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">General settings overview: language, theme, accent, key toggles</figcaption>
+          <img src={`${base}screenshots/help-settings-general-en.png`} alt="General settings" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">General: theme, accent color, default startup view, auto-paste, Copy-on-Select, and privacy filters</figcaption>
         </figure>
         <figure>
-          <img src={`${base}screenshots/help-settings-general-detail-en.png`} alt="Settings general details" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">General details: double-click auto paste, floating widget, low memory mode</figcaption>
+          <img src={`${base}screenshots/help-settings-shortcuts-en.png`} alt="Shortcut settings" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">Shortcuts: global hotkey recorder, quick-tag shortcut, and defaults reset</figcaption>
         </figure>
         <figure>
-          <img src={`${base}screenshots/help-settings-shortcuts-en.png`} alt="Settings shortcuts" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">Shortcut settings: toggle window, copy enhancement, recording flow</figcaption>
+          <img src={`${base}screenshots/help-settings-integrations-en.png`} alt="Optional features settings" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">Optional Features: AI, MCP, chat context, chunk splitter, Collector, SMTP email, OCR, and E2EE share</figcaption>
         </figure>
         <figure>
-          <img src={`${base}screenshots/help-settings-data-security-en.png`} alt="Settings data and security" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">Data and security: retention, import/export, privacy-related options</figcaption>
+          <img src={`${base}screenshots/help-settings-data-security-en.png`} alt="Data and security settings" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">Data &amp; Security: auto-cleanup, Argon2id encrypted backup, app lock, and System Diagnostics</figcaption>
         </figure>
-        <figure>
-          <img src={`${base}screenshots/help-settings-integrations-en.png`} alt="Settings optional features" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">Optional features: AI, OCR, MCP, LAN sync, sharing</figcaption>
-        </figure>
-        <figure>
-          <img src={`${base}screenshots/help-settings-about-en.png`} alt="Settings about" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">About page: version, update, project links</figcaption>
+        <figure class="md:col-span-2">
+          <img src={`${base}screenshots/help-settings-about-en.png`} alt="About settings" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+          <figcaption class="mt-2 text-xs text-text-muted">About: version status, update check, and official contact links</figcaption>
         </figure>
       </div>
     </section>
 
-    <section id="ai-ocr" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">5. AI / OCR / Sharing & Sync</h2>
+    <section id="integrations" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+      <h2 class="text-2xl font-bold text-text-primary">5. Optional Features (Enable on Demand)</h2>
       <div class="mt-4 grid md:grid-cols-2 gap-6">
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">AI Tags</h3>
-          <p class="mt-2 text-text-secondary leading-7">Auto-tag clipboard entries after API setup for better organization.</p>
+          <h3 class="text-lg font-semibold text-text-primary">AI Assistant Workspace &amp; Auto-Tagging</h3>
+          <p class="mt-2 text-text-secondary leading-7">Connect OpenAI-compatible, DeepSeek, or custom endpoints to run customizable prompt actions in a full-panel AI workspace, plus automatic tagging and translation.</p>
         </div>
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">OCR</h3>
-          <p class="mt-2 text-text-secondary leading-7">Extract searchable text from screenshots and image snippets.</p>
+          <h3 class="text-lg font-semibold text-text-primary">Local &amp; Cloud OCR</h3>
+          <p class="mt-2 text-text-secondary leading-7">Extract text from screenshots via native OS engines (WinRT / Vision / Tesseract) or cloud vision models and make images full-text searchable.</p>
         </div>
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">QR / Link Sharing</h3>
-          <p class="mt-2 text-text-secondary leading-7">Share selected content to mobile or teammates quickly.</p>
+          <h3 class="text-lg font-semibold text-text-primary">E2EE Share &amp; Offline QR</h3>
+          <p class="mt-2 text-text-secondary leading-7">Short snippets generate zero-network offline QR codes; larger text and files encrypt locally with AES-256-GCM into 10-minute self-destructing links (self-hostable relay supported).</p>
         </div>
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">LAN Sync</h3>
-          <p class="mt-2 text-text-secondary leading-7">Discover and sync across devices on the same local network.</p>
+          <h3 class="text-lg font-semibold text-text-primary">One-Click Email Relay (SMTP)</h3>
+          <p class="mt-2 text-text-secondary leading-7">Configure SMTP once to forward notes, long text, or inline-embedded images straight to your inbox from the preview toolbar.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 p-5">
+          <h3 class="text-lg font-semibold text-text-primary">Local MCP Server (Beta)</h3>
+          <p class="mt-2 text-text-secondary leading-7">Expose a local MCP server protected by Bearer auth and Host/Origin checks so Claude, Cursor, and other AI tools can query your clipboard context safely.</p>
+        </div>
+        <div class="rounded-xl border border-white/10 p-5">
+          <h3 class="text-lg font-semibold text-text-primary">Self-Hosted Collector Archiving</h3>
+          <p class="mt-2 text-text-secondary leading-7">Optionally connect to the standalone Go Collector server (Docker + Caddy HTTPS) to archive selected clips or Windows chat context snapshots on your own server.</p>
         </div>
       </div>
       <figure class="mt-6">
-        <img src={`${base}screenshots/ai-en.png`} alt="Qollect AI feature screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">Configure providers first, then enable AI/OCR gradually</figcaption>
+        <img src={`${base}screenshots/ai-en.png`} alt="Qollect AI Assistant Workspace screenshot" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
+        <figcaption class="mt-2 text-xs text-text-muted">Full-panel AI Assistant Workspace with customizable prompt actions</figcaption>
       </figure>
     </section>
 
     <section id="faq" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">6. FAQ & Troubleshooting</h2>
+      <h2 class="text-2xl font-bold text-text-primary">6. FAQ &amp; System Diagnostics</h2>
       <div class="mt-5 space-y-5">
         <div>
-          <p class="font-semibold text-text-primary">Q: Copied content does not appear in history.</p>
-          <p class="mt-1 text-text-secondary leading-7">A: Ensure Qollect is running and check OS permissions/conflicting clipboard tools.</p>
+          <p class="font-semibold text-text-primary">Q: Copied items do not appear in history.</p>
+          <p class="mt-1 text-text-secondary leading-7">A: Check whether Qollect is locked (capture is paused while locked), whether the source is a password manager excluded by privacy rules, or whether numeric noise filtering skipped a short number.</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: Double-click auto paste does not work.</p>
-          <p class="mt-1 text-text-secondary leading-7">A: Confirm the setting is enabled and the target app accepts simulated paste.</p>
+          <p class="font-semibold text-text-primary">Q: Double-click auto-paste does not paste into a specific app.</p>
+          <p class="mt-1 text-text-secondary leading-7">A: Confirm Double-Click Auto Paste is enabled in Settings &gt; General. On Windows, UIPI blocks simulated input from standard apps into elevated Administrator windows—press <code class="font-mono text-text-primary">Ctrl+V</code> manually there.</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: Drag out fails for a specific app.</p>
-          <p class="mt-1 text-text-secondary leading-7">A: Some apps only accept specific drag payload types. Test with copy first.</p>
+          <p class="font-semibold text-text-primary">Q: Will Copy-on-Select accidentally type "c" into input boxes?</p>
+          <p class="mt-1 text-text-secondary leading-7">A: Copy-on-Select is off by default (no global hooks installed). When enabled, it prioritizes zero-keystroke UI Automation selection reading with hard fuses on editable inputs; legacy Ctrl+C fallback stays off unless you opt in.</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: Global shortcut not responding.</p>
-          <p class="mt-1 text-text-secondary leading-7">A: Most likely shortcut conflict. Rebind to an unused combo.</p>
+          <p class="font-semibold text-text-primary">Q: Cards jump around while sequentially pasting from a pinned window.</p>
+          <p class="mt-1 text-text-secondary leading-7">A: Press <code class="font-mono text-text-primary">Alt+L</code> to enable Freeze Order Mode. Cards stay locked in place while copying or auto-pasting until you press <code class="font-mono text-text-primary">Alt+L</code> again.</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: AI / OCR request fails.</p>
-          <p class="mt-1 text-text-secondary leading-7">A: Check API key, network, provider/model availability, and quota limits.</p>
+          <p class="font-semibold text-text-primary">Q: How should I troubleshoot or report an issue?</p>
+          <p class="mt-1 text-text-secondary leading-7">A: Open Settings &gt; Data &amp; Security &gt; System Diagnostics to run a SQLite <code class="font-mono text-text-primary">quick_check</code>, inspect WAL/memory usage, and copy a redacted diagnostic report or 7-day rotating runtime log to attach to your issue.</p>
         </div>
       </div>
     </section>
@@ -220,16 +263,14 @@ const base = import.meta.env.BASE_URL;
       <div class="glass-card p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-text-primary">Need scenario-specific help?</h2>
-          <p class="text-text-secondary mt-1">Open an issue with your workflow and we will keep this manual evolving.</p>
+          <p class="text-text-secondary mt-1">Open an issue or email <a href="mailto:hi@zongqir.com" class="text-accent-blue hover:underline">hi@zongqir.com</a> with your workflow details.</p>
         </div>
         <div class="flex gap-3">
           <a class="btn-glow-outline text-sm" href={`${base}en#download`}>Back to Download</a>
-          <a class="btn-glow text-sm" href="https://github.com/zongqir/qollect-site/issues" target="_blank" rel="noreferrer">Open Issue</a>
+          <a class="btn-glow text-sm" href="https://github.com/zongqir-apps/qollector/issues" target="_blank" rel="noreferrer">Open Issue</a>
         </div>
       </div>
     </section>
   </main>
   <Footer />
 </Layout>
-
-

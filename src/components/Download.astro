@@ -1,8 +1,10 @@
 ---
 import packageJson from '../../package.json';
-import { useTranslations } from '../i18n/utils';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const t = useTranslations(Astro.url);
+const base = import.meta.env.BASE_URL;
+const changelogUrl = getLangFromUrl(Astro.url) === 'en' ? `${base}en/changelog` : `${base}changelog`;
 
 const R2_BASE = 'https://dl.zongqir.com';
 let initialVersion = packageJson.version;
@@ -52,6 +54,12 @@ const icons = {
       <Fragment set:html={icons.linux} />
       {t('download.linux')}
     </span>
+  </div>
+
+  <div class="mt-8 animate-on-scroll">
+    <a href={changelogUrl} class="text-sm text-text-secondary hover:text-accent-blue underline underline-offset-4 transition-colors">
+      {t('download.changelogLink')}
+    </a>
   </div>
 </section>
 

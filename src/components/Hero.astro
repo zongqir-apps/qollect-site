@@ -5,6 +5,7 @@ const t = useTranslations(Astro.url);
 const lang = getLangFromUrl(Astro.url);
 const imgSuffix = lang === 'en' ? 'en' : 'zh';
 const base = import.meta.env.BASE_URL;
+const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
 ---
 
 <section class="relative min-h-screen flex items-center justify-center pt-16 hero-grid-bg overflow-hidden">
@@ -15,7 +16,7 @@ const base = import.meta.env.BASE_URL;
       <span class="gradient-text">{t('hero.title')}</span>
     </h1>
 
-    <p class="mt-6 text-lg md:text-xl text-text-secondary max-w-2xl mx-auto animate-hero-delay">
+    <p class="mt-6 text-lg md:text-xl text-text-secondary max-w-3xl mx-auto animate-hero-delay leading-relaxed">
       {t('hero.subtitle')}
     </p>
 
@@ -27,12 +28,22 @@ const base = import.meta.env.BASE_URL;
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
         </svg>
-        {t('hero.downloadFor')} {t('hero.windows')} / {t('hero.macos')} / {t('hero.linux')}
+        {t('hero.downloadPrimary')}
+      </a>
+      <a
+        href={helpUrl}
+        class="btn-glow-outline inline-flex items-center gap-2"
+      >
+        {t('hero.readGuide')}
       </a>
     </div>
 
+    <p class="mt-4 text-xs text-text-muted animate-hero-delay-2">
+      {t('hero.platformNote')}
+    </p>
+
     <!-- Product screenshot -->
-    <div class="mt-16 perspective-screenshot max-w-4xl mx-auto animate-hero-delay-2">
+    <div class="mt-12 perspective-screenshot max-w-4xl mx-auto animate-hero-delay-2">
       <div class="glass-card p-2">
         <img src={`${base}screenshots/full-${imgSuffix}.png`} alt="Qollect" class="rounded-lg w-full" loading="eager" />
       </div>
