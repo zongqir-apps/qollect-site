@@ -11,7 +11,10 @@ let initialVersion = packageJson.version;
 let initialWindowsUrl = `${R2_BASE}/releases/latest/Qollect_x64-setup.exe`;
 
 try {
-  const res = await fetch(`${R2_BASE}/latest.json`, { signal: AbortSignal.timeout(3000) });
+  const res = await fetch(`${R2_BASE}/latest.json?t=${Date.now()}`, {
+    cache: 'no-store',
+    signal: AbortSignal.timeout(10000),
+  });
   if (res.ok) {
     const data = await res.json();
     const v = String(data.version || '').replace(/^v/, '');
