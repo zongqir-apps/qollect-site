@@ -9,29 +9,55 @@ interface ReleaseNotesPayload {
   releases?: ReleaseEntry[];
 }
 
-const RELEASE_NOTES_SOURCES = [
-  'https://dl.zongqir.com/release-notes.json',
-  'https://raw.githubusercontent.com/zongqir-apps/qollector/dev-fav/src/data/release-notes.json',
-];
+const R2_RELEASE_NOTES_URL = 'https://dl.zongqir.com/release-notes.json';
+const GH_LATEST_RELEASE_API = 'https://api.github.com/repos/zongqir-apps/qollector/releases/latest';
+const SAFE_TAG_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
 
-async function fetchLatestReleaseNotes(): Promise<ReleaseEntry[] | null> {
-  const bust = Date.now();
-  for (const baseUrl of RELEASE_NOTES_SOURCES) {
-    try {
-      const res = await fetch(`${baseUrl}?t=${bust}`, {
-        cache: 'no-store',
-        signal: AbortSignal.timeout(5000),
-      });
-      if (!res.ok) continue;
-      const data = (await res.json()) as ReleaseNotesPayload;
-      if (Array.isArray(data?.releases) && data.releases.length > 0) {
-        return data.releases;
-      }
-    } catch {
-      // Try next source (e.g. R2 CORS fallback to GitHub raw)
+async function fetchReleaseNotesJson(url: string): Promise<ReleaseEntry[] | null> {
+  try {
+    const res = await fetch(url, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const data = (await res.json()) as ReleaseNotesPayload;
+    if (Array.isArray(data?.releases) && data.releases.length > 0) {
+      return data.releases;
     }
+  } catch {
+    // Caller handles fallback
   }
   return null;
+}
+
+async function fetchLatestReleaseNotes(ssrLatestVersion: string): Promise<ReleaseEntry[] | null> {
+  const bust = Date.now();
+
+  // 1) Primary: R2 manifest (only updated after release binaries are published)
+  const fromR2 = await fetchReleaseNotesJson(`${R2_RELEASE_NOTES_URL}?t=${bust}`);
+  if (fromR2) return fromR2;
+
+  // 2) Fallback: resolve latest published GitHub release tag (branch-agnostic, never leaks unreleased commits)
+  try {
+    const latestRes = await fetch(GH_LATEST_RELEASE_API, {
+      headers: { Accept: 'application/vnd.github+json' },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!latestRes.ok) return null;
+    const latestMeta = (await latestRes.json()) as { tag_name?: string };
+    const tag = String(latestMeta?.tag_name || '').trim();
+    if (!SAFE_TAG_RE.test(tag)) return null;
+
+    // Skip fetching full release-notes.json if SSR already rendered this published release
+    if (ssrLatestVersion && tag.replace(/^v/, '') === ssrLatestVersion) {
+      return null;
+    }
+
+    const rawTagUrl = `https://raw.githubusercontent.com/zongqir-apps/qollector/${encodeURIComponent(tag)}/src/data/release-notes.json`;
+    return await fetchReleaseNotesJson(rawTagUrl);
+  } catch {
+    return null;
+  }
 }
 
 function buildReleaseSection(release: ReleaseEntry, primaryLang: 'zh-CN' | 'en-US'): HTMLElement {
@@ -98,11 +124,11 @@ export async function hydrateLiveChangelog(primaryLang: 'zh-CN' | 'en-US'): Prom
   const container = document.getElementById('changelog-list');
   if (!container) return;
 
-  const liveReleases = await fetchLatestReleaseNotes();
-  if (!liveReleases || liveReleases.length === 0) return;
-
   const ssrLatest = container.dataset.latestVersion || '';
   const ssrCount = Number(container.dataset.releaseCount || '0');
+  const liveReleases = await fetchLatestReleaseNotes(ssrLatest);
+  if (!liveReleases || liveReleases.length === 0) return;
+
   const liveLatest = String(liveReleases[0]?.version || '').replace(/^v/, '');
 
   if (liveLatest === ssrLatest && liveReleases.length === ssrCount) {
