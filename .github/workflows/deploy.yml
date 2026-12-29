@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Optional expected Qollect release version (e.g. 0.8.1) to wait for on dl.zongqir.com'
+        description: 'Optional expected Qollect release version (e.g. 1.4.6) to wait for on dl.zongqir.com'
         required: false
         type: string
 
@@ -48,33 +48,33 @@ jobs:
           (async () => {
             try {
               const bust = Date.now();
-              const latestRes = await fetch(`https://dl.zongqir.com/latest.json?t=${bust}`, {
+              const latestRes = await fetch(`https://dl.zongqir.com/releases/latest/gpui-latest.json?t=${bust}`, {
                 cache: 'no-store',
                 signal: AbortSignal.timeout(10000),
               });
               if (!latestRes.ok) {
-                console.log(`latest.json returned HTTP ${latestRes.status}; skipping scheduled build.`);
+                console.log(`gpui-latest.json returned HTTP ${latestRes.status}; skipping scheduled build.`);
                 writeOut('should_deploy', 'false');
                 writeOut('latest_version', '');
                 return;
               }
               const latest = await latestRes.json();
-              const latestVersion = String(latest.version || '').replace(/^v/, '').trim();
+              const latestVersion = String(latest.version || '').trim().replace(/^(?:gpui-)?v/i, '');
               if (!latestVersion) {
                 writeOut('should_deploy', 'false');
                 writeOut('latest_version', '');
                 return;
               }
 
-              const anchorId = `id="v${latestVersion.replace(/\./g, '-')}"`;
-              const siteRes = await fetch(`https://qollect.zongqir.com/changelog/?t=${bust}`, {
+              const expectedVersionMarker = `id="dl-version">v${latestVersion}<`;
+              const siteRes = await fetch(`https://qollect.zongqir.com/?t=${bust}`, {
                 cache: 'no-store',
                 signal: AbortSignal.timeout(10000),
               });
               const html = siteRes.ok ? await siteRes.text() : '';
-              const alreadySynced = siteRes.ok && html.includes(anchorId);
+              const alreadySynced = siteRes.ok && html.includes(expectedVersionMarker) && html.includes('Qollect-GPUI-x64-setup.exe');
 
-              console.log(`R2 latest=v${latestVersion}, site changelog already has ${anchorId}: ${alreadySynced}`);
+              console.log(`R2 GPUI latest=v${latestVersion}, site homepage already synced (${expectedVersionMarker} & Qollect-GPUI-x64-setup.exe): ${alreadySynced}`);
               writeOut('should_deploy', alreadySynced ? 'false' : 'true');
               writeOut('latest_version', latestVersion);
             } catch (err) {
@@ -102,38 +102,34 @@ jobs:
           EXPECTED_VERSION: ${{ inputs.version }}
         run: |
           node <<'EOF'
-          const expected = String(process.env.EXPECTED_VERSION || '').trim().replace(/^v/, '');
+          const expected = String(process.env.EXPECTED_VERSION || '').trim().replace(/^(?:gpui-)?v/i, '');
           if (!expected) process.exit(0);
 
           const deadline = Date.now() + 75_000;
           let lastLatest = '';
-          let hasNotes = false;
+          let hasInstallerUrl = false;
 
           while (Date.now() < deadline) {
             try {
               const bust = Date.now();
-              const [latestRes, notesRes] = await Promise.all([
-                fetch(`https://dl.zongqir.com/latest.json?t=${bust}`, { cache: 'no-store' }),
-                fetch(`https://dl.zongqir.com/release-notes.json?t=${bust}`, { cache: 'no-store' }),
-              ]);
-              if (latestRes.ok && notesRes.ok) {
+              const latestRes = await fetch(`https://dl.zongqir.com/releases/latest/gpui-latest.json?t=${bust}`, { cache: 'no-store' });
+              if (latestRes.ok) {
                 const latest = await latestRes.json();
-                const notes = await notesRes.json();
-                lastLatest = String(latest.version || '').replace(/^v/, '');
-                hasNotes = Array.isArray(notes.releases) && notes.releases.some((r) => String(r.version || '').replace(/^v/, '') === expected);
-                if (lastLatest === expected && hasNotes) {
-                  console.log(`R2 manifests ready for v${expected}`);
+                lastLatest = String(latest.version || '').trim().replace(/^(?:gpui-)?v/i, '');
+                hasInstallerUrl = typeof latest.url === 'string' && latest.url.endsWith('.exe');
+                if (lastLatest === expected && hasInstallerUrl) {
+                  console.log(`R2 GPUI manifest ready for v${expected}`);
                   process.exit(0);
                 }
               }
             } catch (err) {
               console.warn('Transient fetch error while polling R2:', err?.message || err);
             }
-            console.log(`Waiting for v${expected} on R2 (latest=${lastLatest || 'n/a'}, hasNotes=${hasNotes})...`);
+            console.log(`Waiting for GPUI v${expected} on R2 (latest=${lastLatest || 'n/a'}, hasInstallerUrl=${hasInstallerUrl})...`);
             await new Promise((r) => setTimeout(r, 3000));
           }
 
-          console.warn(`Timed out waiting for v${expected} on R2 (latest=${lastLatest}, hasNotes=${hasNotes}); proceeding with build.`);
+          console.warn(`Timed out waiting for GPUI v${expected} on R2 (latest=${lastLatest}, hasInstallerUrl=${hasInstallerUrl}); proceeding with build.`);
           EOF
 
       - run: npm ci

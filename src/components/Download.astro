@@ -7,17 +7,22 @@ const base = import.meta.env.BASE_URL;
 const changelogUrl = getLangFromUrl(Astro.url) === 'en' ? `${base}en/changelog` : `${base}changelog`;
 
 const R2_BASE = 'https://dl.zongqir.com';
-let initialVersion = packageJson.version;
-let initialWindowsUrl = `${R2_BASE}/releases/latest/Qollect_x64-setup.exe`;
+const GPUI_MANIFEST_URL = `${R2_BASE}/releases/latest/gpui-latest.json`;
+const GPUI_LATEST_INSTALLER_URL = `${R2_BASE}/releases/latest/Qollect-GPUI-x64-setup.exe`;
+const normalizeVersion = (raw: unknown) =>
+  String(raw || '').trim().replace(/^(?:gpui-)?v/i, '');
+
+let initialVersion = normalizeVersion(packageJson.version);
+const initialWindowsUrl = GPUI_LATEST_INSTALLER_URL;
 
 try {
-  const res = await fetch(`${R2_BASE}/latest.json?t=${Date.now()}`, {
+  const res = await fetch(`${GPUI_MANIFEST_URL}?t=${Date.now()}`, {
     cache: 'no-store',
     signal: AbortSignal.timeout(10000),
   });
   if (res.ok) {
     const data = await res.json();
-    const v = String(data.version || '').replace(/^v/, '');
+    const v = normalizeVersion(data.version);
     if (v) {
       initialVersion = v;
     }
@@ -68,21 +73,41 @@ const icons = {
 
 <script>
   const R2_BASE = 'https://dl.zongqir.com';
+  const GPUI_MANIFEST_URL = `${R2_BASE}/releases/latest/gpui-latest.json`;
+  const GPUI_LATEST_INSTALLER_URL = `${R2_BASE}/releases/latest/Qollect-GPUI-x64-setup.exe`;
   const GH_LATEST_API = 'https://api.github.com/repos/zongqir-apps/qollector/releases/latest';
+  const GH_DOWNLOAD_PREFIX = 'https://github.com/zongqir-apps/qollector/releases/download/';
 
-  async function resolveLiveVersion() {
+  function normalizeVersion(raw: unknown): string {
+    return String(raw || '').trim().replace(/^(?:gpui-)?v/i, '');
+  }
+
+  function isSafeR2InstallerUrl(url: unknown): url is string {
+    return typeof url === 'string' && url.startsWith(`${R2_BASE}/releases/`) && url.endsWith('.exe');
+  }
+
+  function isSafeGithubInstallerUrl(url: unknown): url is string {
+    return typeof url === 'string' && url.startsWith(GH_DOWNLOAD_PREFIX) && url.endsWith('.exe');
+  }
+
+  async function resolveLiveRelease(): Promise<{ version: string; windowsUrl: string } | null> {
     try {
-      const r = await fetch(`${R2_BASE}/latest.json?t=${Date.now()}`, {
+      const r = await fetch(`${GPUI_MANIFEST_URL}?t=${Date.now()}`, {
         cache: 'no-store',
         signal: AbortSignal.timeout(4000),
       });
       if (r.ok) {
         const data = await r.json();
-        const v = String(data.version || '').replace(/^v/, '');
-        if (v) return v;
+        const version = normalizeVersion(data.version);
+        if (version) {
+          return {
+            version,
+            windowsUrl: isSafeR2InstallerUrl(data.url) ? data.url : GPUI_LATEST_INSTALLER_URL,
+          };
+        }
       }
     } catch {
-      // Fallback to GitHub Releases API (CORS-enabled) when R2 CORS is absent
+      // Fallback to GitHub Releases API when R2 is unreachable
     }
 
     try {
@@ -92,23 +117,34 @@ const icons = {
       });
       if (r.ok) {
         const data = await r.json();
-        const v = String(data.tag_name || '').replace(/^v/, '');
-        if (v) return v;
+        const version = normalizeVersion(data.tag_name);
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const ghAsset = assets.find((asset: { browser_download_url?: unknown }) =>
+          isSafeGithubInstallerUrl(asset?.browser_download_url),
+        );
+        if (version) {
+          return {
+            version,
+            windowsUrl: isSafeGithubInstallerUrl(ghAsset?.browser_download_url)
+              ? ghAsset.browser_download_url
+              : GPUI_LATEST_INSTALLER_URL,
+          };
+        }
       }
     } catch {
-      // Keep SSR fallback version
+      // Keep SSR fallback values
     }
 
-    return '';
+    return null;
   }
 
-  void resolveLiveVersion().then((version) => {
-    if (!version) return;
+  void resolveLiveRelease().then((release) => {
+    if (!release) return;
     const versionEl = document.getElementById('dl-version');
-    if (versionEl) versionEl.textContent = `v${version}`;
+    if (versionEl) versionEl.textContent = `v${release.version}`;
     const el = document.getElementById('dl-windows');
     if (el instanceof HTMLAnchorElement) {
-      el.href = `${R2_BASE}/releases/latest/Qollect_x64-setup.exe`;
+      el.href = release.windowsUrl;
     }
   });
 </script>
