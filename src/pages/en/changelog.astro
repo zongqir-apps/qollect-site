@@ -25,8 +25,8 @@ const knownVersionsAttr = releases.map((r) => normalizeGpuiVersion(r.version)).f
   lang="en"
 >
   <Navbar />
-  <main class="pt-24 pb-16 px-6 max-w-4xl mx-auto">
-    <div class="glass-card p-8 md:p-10 mb-8">
+  <main class="pt-24 pb-16 px-4 sm:px-6 max-w-4xl mx-auto">
+    <div class="glass-card p-6 sm:p-8 md:p-10 mb-8">
       <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Releases · Native GPUI</p>
       <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Changelog &amp; Release Notes</h1>
       <p class="mt-4 text-text-secondary leading-7">
@@ -55,7 +55,7 @@ const knownVersionsAttr = releases.map((r) => normalizeGpuiVersion(r.version)).f
         const highlights = release.highlights?.['en-US'] || release.highlights?.['zh-CN'] || [];
 
         return (
-          <section id={anchorId} class="glass-card p-6 md:p-8 scroll-mt-24 transition-all">
+          <section id={anchorId} class="glass-card p-5 sm:p-8 scroll-mt-24 transition-all">
             <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-4 mb-4">
               <div class="flex items-center gap-3">
                 <h2 class="text-2xl font-bold text-text-primary">v{version}</h2>

@@ -13,9 +13,9 @@ const base = import.meta.env.BASE_URL;
   lang="zh-CN"
 >
   <Navbar />
-  <main class="pt-24 pb-16 px-6">
-    <section class="max-w-5xl mx-auto">
-      <div class="glass-card p-8 md:p-10">
+  <main class="pt-24 pb-16 px-4 sm:px-6">
+    <section class="max-w-5xl mx-auto py-0">
+      <div class="glass-card p-6 sm:p-8 md:p-10">
         <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Help Center · Windows 10/11 Native GPUI</p>
         <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Qollect 使用手册</h1>
         <p class="mt-4 text-text-secondary leading-7">
@@ -25,7 +25,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">目录</h2>
       <div class="mt-5 grid md:grid-cols-2 gap-3 text-sm">
         <a href="#quick-start" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">1. 快速开始</a>
@@ -37,7 +37,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section id="quick-start" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section id="quick-start" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">1. 快速开始</h2>
       <ol class="mt-4 space-y-3 text-text-secondary leading-7 list-decimal pl-5">
         <li>运行免 UAC 提权的 <code class="font-mono text-text-primary">Qollect-Setup-&lt;version&gt;-x64.exe</code>（默认安装至 <code class="font-mono text-text-primary">%LOCALAPPDATA%\Qollect-GPUI</code>），启动后静默驻留系统托盘。</li>
@@ -71,7 +71,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section id="workflow" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section id="workflow" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">2. 历史流、收藏区与快捷键速查</h2>
       <div class="mt-4 space-y-4 text-text-secondary leading-7">
         <p><strong class="text-text-primary">历史流与收藏区：</strong>通过原生剪贴板事件静默记录文本、图片、链接与文件，自动去重并跳过密码管理器敏感凭据。按 <code class="font-mono text-text-primary">Tab</code> 在历史流与收藏区之间切换，也可在「设置 &gt; 常规与行为」设为启动默认打开收藏夹。</p>
@@ -111,7 +111,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section id="preview-tools" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section id="preview-tools" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">3. 语法预览、5 项本地转换与快捷实体</h2>
       <div class="mt-4 space-y-5 text-text-secondary leading-7">
         <ul class="list-disc pl-5 space-y-2">
@@ -147,7 +147,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section id="settings" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section id="settings" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">4. 设置中心（6 大标签页）</h2>
       <div class="mt-5 overflow-x-auto">
         <table class="w-full text-sm border-collapse">
@@ -159,27 +159,27 @@ const base = import.meta.env.BASE_URL;
           </thead>
           <tbody class="text-text-secondary">
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">常规与行为</td>
+              <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">常规与行为</td>
               <td class="py-3">即时中英文界面与托盘语言切换、浅色/深色/跟随系统主题、开机静默自启动、双击/回车自动粘贴、启动默认打开收藏夹视图。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">采集与感知</td>
+              <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">采集与感知</td>
               <td class="py-3">过滤无意义微小文本与纯数字、连续重复项折叠更新置顶、忽略密码管理器（1Password / Bitwarden / KeePassXC 等）敏感剪贴板。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">快捷键</td>
+              <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">快捷键</td>
               <td class="py-3">启用/禁用全局热键、按键录制、恢复默认与实时生效应用，内置常用操作速查。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">集成与识别</td>
+              <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">集成与识别</td>
               <td class="py-3">内网邮件中继（SMTP）、AI 助手接口与模型、本地 WinRT / 自定义 AI 视觉 OCR、自托管 Collector、自托管 10 分钟加密分享中继。所有密钥由系统安全凭据保护，留空保持原值不变。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">数据与维护</td>
+              <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">数据与维护</td>
               <td class="py-3">条目数与数据库体积统计、打开数据目录、JSON 导入/导出备份、数据库压缩整理、自动清理策略（最大条数 / 最大天数）与二次确认清空历史。</td>
             </tr>
             <tr>
-              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">关于与更新</td>
+              <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">关于与更新</td>
               <td class="py-3">版本信息、一键检测/下载/安装更新（优先请求 <code class="font-mono text-text-primary">dl.zongqir.com</code>，不可达时自动回退 GitHub Releases 并强制流式 SHA-256 校验）。</td>
             </tr>
           </tbody>
@@ -187,7 +187,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section id="integrations" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section id="integrations" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">5. 可选集成（默认关闭，零空闲开销）</h2>
       <div class="mt-4 grid md:grid-cols-2 gap-6">
         <div class="rounded-xl border border-white/10 p-5">
@@ -213,7 +213,7 @@ const base = import.meta.env.BASE_URL;
       </div>
     </section>
 
-    <section id="faq" class="max-w-5xl mx-auto mt-8 glass-card p-8">
+    <section id="faq" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">6. 常见问题、校验与诊断</h2>
       <div class="mt-5 space-y-5">
         <div>
@@ -241,7 +241,7 @@ const base = import.meta.env.BASE_URL;
     </section>
 
     <section class="max-w-5xl mx-auto mt-8">
-      <div class="glass-card p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div class="glass-card p-5 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-text-primary">还有问题或建议？</h2>
           <p class="text-text-secondary mt-1">欢迎提交 Issue 或发送邮件至 <a href="mailto:hi@zongqir.com" class="text-accent-blue hover:underline">hi@zongqir.com</a>。</p>

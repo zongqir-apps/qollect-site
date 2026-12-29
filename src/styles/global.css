@@ -175,14 +175,22 @@ body {
 
 /* Navbar scroll state */
 .navbar-scrolled {
-  background: rgba(10, 14, 26, 0.8);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--color-glass-border);
+  background: rgba(10, 14, 26, 0.96);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
 /* Section spacing */
-section {
-  padding-top: 5rem;
-  padding-bottom: 5rem;
+@layer base {
+  section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  @media (min-width: 768px) {
+    section {
+      padding-top: 5rem;
+      padding-bottom: 5rem;
+    }
+  }
 }

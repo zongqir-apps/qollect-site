@@ -7,15 +7,15 @@ const base = import.meta.env.BASE_URL;
 const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
 ---
 
-<section class="relative min-h-screen flex items-center justify-center pt-16 hero-grid-bg overflow-hidden">
+<section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 md:pt-20 md:pb-16 hero-grid-bg overflow-hidden">
   <div class="hero-radial-glow absolute inset-0 pointer-events-none"></div>
 
-  <div class="relative z-10 max-w-6xl mx-auto px-6 text-center">
-    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight animate-hero">
+  <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
+    <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight animate-hero">
       <span class="gradient-text">{t('hero.title')}</span>
     </h1>
 
-    <p class="mt-6 text-lg md:text-xl text-text-secondary max-w-3xl mx-auto animate-hero-delay leading-relaxed">
+    <p class="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-text-secondary max-w-3xl mx-auto animate-hero-delay leading-relaxed">
       {t('hero.subtitle')}
     </p>
 
@@ -43,7 +43,7 @@ const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
 
     <!-- Native GPUI studio showcase -->
     <div class="mt-12 max-w-5xl mx-auto animate-hero-delay-2">
-      <div class="glass-card p-6 sm:p-8 md:p-10 bg-bg-primary/60">
+      <div class="glass-card p-4 sm:p-8 md:p-10 bg-bg-primary/60">
         <div class="flex flex-col md:flex-row items-center md:items-end justify-center gap-6 md:gap-7">
           <figure class="flex flex-col items-center">
             <img

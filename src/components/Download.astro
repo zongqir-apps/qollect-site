@@ -37,7 +37,7 @@ const icons = {
 };
 ---
 
-<section id="download" class="max-w-4xl mx-auto px-6 text-center">
+<section id="download" class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
   <h2 class="text-3xl md:text-4xl font-bold mb-4 animate-on-scroll">
     <span class="gradient-text">{t('download.sectionTitle')}</span>
   </h2>
@@ -49,7 +49,7 @@ const icons = {
   <div class="flex flex-wrap items-center justify-center gap-4 animate-on-scroll">
     <a id="dl-windows" href={initialWindowsUrl}
       target="_blank" rel="noopener noreferrer"
-      class="btn-glow inline-flex items-center gap-3 px-8 py-4 text-lg">
+      class="btn-glow inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg">
       <Fragment set:html={icons.windows} />
       {t('download.windows')}
     </a>
@@ -57,7 +57,7 @@ const icons = {
       href="https://github.com/zongqir-apps/qollector/releases/latest"
       target="_blank"
       rel="noopener noreferrer"
-      class="btn-glow-outline inline-flex items-center gap-2.5 px-7 py-4 text-base"
+      class="btn-glow-outline inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base"
     >
       <Fragment set:html={icons.github} />
       {t('download.githubReleases')}
