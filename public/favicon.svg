@@ -1,30 +1,62 @@
 <svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#3b82f6;stop-opacity:1" />
-      <stop offset="100%" style="stop-color:#1e40af;stop-opacity:1" />
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#25252D"/>
+      <stop offset="52%" stop-color="#17171C"/>
+      <stop offset="100%" stop-color="#0E0E12"/>
     </linearGradient>
-    <linearGradient id="clipGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.95" />
-      <stop offset="100%" style="stop-color:#dbeafe;stop-opacity:0.9" />
+    <radialGradient id="aurora" cx="256" cy="96" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A84FF" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#0A84FF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0A84FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#FFFFFF" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
     </linearGradient>
-    <filter id="shadow">
-      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.3"/>
+    <linearGradient id="sheet" x1="256" y1="122" x2="256" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E7EEF7"/>
+    </linearGradient>
+    <linearGradient id="clip" x1="256" y1="86" x2="256" y2="150" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#52ACFF"/>
+      <stop offset="55%" stop-color="#0A84FF"/>
+      <stop offset="100%" stop-color="#005FD1"/>
+    </linearGradient>
+    <linearGradient id="barPrimary" x1="174" y1="226" x2="338" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2E98FF"/>
+      <stop offset="100%" stop-color="#0A84FF"/>
+    </linearGradient>
+    <filter id="sheetShadow" x="96" y="102" width="320" height="346" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000000" flood-opacity="0.48"/>
+    </filter>
+    <filter id="clipShadow" x="172" y="72" width="168" height="104" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#002D72" flood-opacity="0.38"/>
     </filter>
   </defs>
-  <rect width="512" height="512" rx="115" fill="url(#bgGradient)"/>
-  <g filter="url(#shadow)">
-    <rect x="140" y="120" width="232" height="300" rx="20" fill="url(#clipGradient)"/>
-    <rect x="210" y="100" width="92" height="40" rx="8" fill="#2563eb"/>
-    <rect x="220" y="105" width="72" height="30" rx="6" fill="#1d4ed8"/>
-    <rect x="180" y="180" width="152" height="12" rx="6" fill="#3b82f6" opacity="0.3"/>
-    <rect x="180" y="210" width="120" height="12" rx="6" fill="#3b82f6" opacity="0.3"/>
-    <rect x="180" y="240" width="140" height="12" rx="6" fill="#3b82f6" opacity="0.3"/>
-    <g opacity="0.4">
-      <rect x="180" y="300" width="40" height="40" rx="8" fill="#2563eb"/>
-      <rect x="236" y="300" width="40" height="40" rx="8" fill="#2563eb"/>
-      <rect x="292" y="300" width="40" height="40" rx="8" fill="#2563eb"/>
-    </g>
-    <circle cx="340" cy="160" r="16" fill="#60a5fa"/>
+
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#aurora)"/>
+  <rect x="2" y="2" width="508" height="508" rx="114" fill="none" stroke="url(#rim)" stroke-width="3"/>
+
+  <!-- Stacked rear history card -->
+  <rect x="158" y="166" width="196" height="260" rx="28" fill="#FFFFFF" fill-opacity="0.10" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="2"/>
+
+  <!-- Primary luminous clipboard sheet -->
+  <g filter="url(#sheetShadow)">
+    <rect x="128" y="122" width="256" height="282" rx="36" fill="url(#sheet)"/>
   </g>
+  <rect x="129" y="123" width="254" height="280" rx="35" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2"/>
+
+  <!-- Aurora Blue precision clip -->
+  <g filter="url(#clipShadow)">
+    <rect x="196" y="86" width="120" height="64" rx="20" fill="url(#clip)"/>
+  </g>
+  <rect x="197.5" y="87.5" width="117" height="61" rx="18.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.30" stroke-width="2"/>
+  <rect x="228" y="111" width="56" height="14" rx="7" fill="#FFFFFF" fill-opacity="0.90"/>
+
+  <!-- Two bold minimalist content bars -->
+  <rect x="174" y="226" width="164" height="34" rx="17" fill="url(#barPrimary)"/>
+  <rect x="174" y="294" width="112" height="34" rx="17" fill="#8C95A8" fill-opacity="0.72"/>
 </svg>
