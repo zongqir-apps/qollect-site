@@ -3,7 +3,6 @@ import { useTranslations, getLangFromUrl } from '../i18n/utils';
 
 const t = useTranslations(Astro.url);
 const lang = getLangFromUrl(Astro.url);
-const imgSuffix = lang === 'en' ? 'en' : 'zh';
 const base = import.meta.env.BASE_URL;
 const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
 ---
@@ -42,10 +41,50 @@ const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
       {t('hero.platformNote')}
     </p>
 
-    <!-- Product screenshot -->
-    <div class="mt-12 perspective-screenshot max-w-4xl mx-auto animate-hero-delay-2">
-      <div class="glass-card p-2">
-        <img src={`${base}screenshots/full-${imgSuffix}.png`} alt="Qollect" class="rounded-lg w-full" loading="eager" />
+    <!-- Native GPUI studio showcase -->
+    <div class="mt-12 max-w-5xl mx-auto animate-hero-delay-2">
+      <div class="glass-card p-6 sm:p-8 md:p-10 bg-bg-primary/60">
+        <div class="flex flex-col md:flex-row items-center md:items-end justify-center gap-6 md:gap-7">
+          <figure class="flex flex-col items-center">
+            <img
+              src={`${base}screenshots/hud-light-mini.png`}
+              alt={t('hero.shots.mini')}
+              width="320"
+              height="450"
+              class="hud-shot w-[210px] sm:w-[230px] h-auto"
+              loading="eager"
+            />
+            <figcaption class="mt-3 text-xs text-text-muted font-mono">
+              {t('hero.shots.mini')}
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col items-center">
+            <img
+              src={`${base}screenshots/hud-dark-normal.png`}
+              alt={t('hero.shots.dark')}
+              width="480"
+              height="560"
+              class="hud-shot w-[270px] sm:w-[310px] h-auto"
+              loading="eager"
+            />
+            <figcaption class="mt-3 text-xs text-text-secondary font-mono">
+              {t('hero.shots.dark')}
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col items-center">
+            <img
+              src={`${base}screenshots/hud-light-normal.png`}
+              alt={t('hero.shots.light')}
+              width="480"
+              height="560"
+              class="hud-shot w-[250px] sm:w-[285px] h-auto"
+              loading="eager"
+            />
+            <figcaption class="mt-3 text-xs text-text-muted font-mono">
+              {t('hero.shots.light')}
+            </figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </div>

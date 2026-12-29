@@ -8,19 +8,19 @@ const base = import.meta.env.BASE_URL;
 ---
 
 <Layout
-  title="Qollect 使用手册 - 完整功能与排障指南"
-  description="Qollect v0.8.0 完整使用手册：历史流与拼音检索、收藏看板与别名秒贴、一体化预览与开发者转换器、迷你悬浮模式、AI/OCR/端到端分享/MCP/Collector 与诊断排障。"
+  title="Qollect 使用手册 - 原生 GPUI 版指南与排障"
+  description="Qollect（Rust + GPUI，Windows 10/11）完整使用手册：热键瞬开、SQLite FTS5 检索、17 项快捷键、轻量语法预览、5 项本地转换、6 大设置页、可选集成与 SHA-256 校验排障。"
   lang="zh-CN"
 >
   <Navbar />
   <main class="pt-24 pb-16 px-6">
     <section class="max-w-5xl mx-auto">
       <div class="glass-card p-8 md:p-10">
-        <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Help Center</p>
-        <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Qollect 完整使用手册</h1>
+        <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Help Center · Windows 10/11 Native GPUI</p>
+        <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Qollect 使用手册</h1>
         <p class="mt-4 text-text-secondary leading-7">
-          本手册面向 Qollect 当前版本（v0.8.0）的真实使用场景编写，涵盖「快速上手 + 核心工作流 + 快捷键字典 + 可选增强 + 诊断排障」。
-          初次使用建议先按顺序阅读前两节。
+          面向基于 <strong class="text-text-primary">Rust + GPUI</strong>（零 WebView2 / Electron）的 Qollect Windows 10/11 原生版。
+          核心心智：<strong class="text-text-primary">热键瞬开 → 毫秒检索 → 粘贴即走 → 低占常驻</strong>。
         </p>
       </div>
     </section>
@@ -29,232 +29,213 @@ const base = import.meta.env.BASE_URL;
       <h2 class="text-2xl font-bold text-text-primary">目录</h2>
       <div class="mt-5 grid md:grid-cols-2 gap-3 text-sm">
         <a href="#quick-start" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">1. 快速开始</a>
-        <a href="#workflow" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">2. 历史流、收藏看板与键盘盲操</a>
-        <a href="#preview-tools" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">3. 一体化预览、开发者转换与拖放</a>
-        <a href="#settings" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">4. 设置中心详解</a>
-        <a href="#integrations" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">5. 可选增强（AI / OCR / 分享 / MCP / Collector）</a>
-        <a href="#faq" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">6. 常见问题与系统诊断</a>
+        <a href="#workflow" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">2. 历史流、收藏区与快捷键速查</a>
+        <a href="#preview-tools" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">3. 语法预览、5 项本地转换与快捷实体</a>
+        <a href="#settings" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">4. 设置中心（6 大标签页）</a>
+        <a href="#integrations" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">5. 可选集成（默认关闭，零空闲开销）</a>
+        <a href="#faq" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">6. 常见问题、校验与诊断</a>
       </div>
     </section>
 
     <section id="quick-start" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">1. 快速开始（首次安装建议）</h2>
+      <h2 class="text-2xl font-bold text-text-primary">1. 快速开始</h2>
       <ol class="mt-4 space-y-3 text-text-secondary leading-7 list-decimal pl-5">
-        <li>安装后先在「设置 &gt; 快捷键」确认全局呼出快捷键（默认 <code class="font-mono text-text-primary">Alt+X</code>）。</li>
-        <li>正常复制文本、截图或文件，Qollect 通过系统原生事件驱动静默记录到历史流，自动去重并忽略密码管理器敏感内容。</li>
-        <li><strong class="text-text-primary">单击卡片</strong>展开一体化预览画卷，<strong class="text-text-primary">双击卡片</strong>立即复制（开启“双击自动粘贴”后可直接贴回上一个活跃窗口），点星标收入<strong class="text-text-primary">收藏看板</strong>。</li>
-        <li>按 <code class="font-mono text-text-primary">Ctrl+M</code> 一键切换 320×450 迷你悬浮窗，搭配置顶按钮与标题栏鼠标滚轮调透明度，适合边看边贴。</li>
+        <li>运行免 UAC 提权的 <code class="font-mono text-text-primary">Qollect-Setup-&lt;version&gt;-x64.exe</code>（默认安装至 <code class="font-mono text-text-primary">%LOCALAPPDATA%\Qollect-GPUI</code>），启动后静默驻留系统托盘。</li>
+        <li>按下全局热键 <code class="font-mono text-text-primary">Alt+X</code> 瞬时唤出面板（可在「设置 &gt; 快捷键」录制修改），<strong class="text-text-primary">直接打字即可触发 SQLite FTS5 搜索</strong>。</li>
+        <li>按 <code class="font-mono text-text-primary">Enter</code> 粘贴选中项并隐藏回托盘（<code class="font-mono text-text-primary">Shift+Enter</code> 纯文本粘贴），或按 <code class="font-mono text-text-primary">Ctrl+1..9</code> 快速粘贴当前可见第 1–9 项。</li>
+        <li>按 <code class="font-mono text-text-primary">Ctrl+M</code> 或 <code class="font-mono text-text-primary">Alt+D</code> 在 <code class="font-mono text-text-primary">Normal (480×560)</code> 与紧凑 <code class="font-mono text-text-primary">Mini (320×450)</code> 两种窗口密度间无缝切换。</li>
       </ol>
-      <figure class="mt-6">
-        <img src={`${base}screenshots/help-main-zh.png`} alt="Qollect 主界面与一体化预览画卷" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">主界面：左侧历史流与筛选栏，右侧一体化预览画卷（支持 Markdown / 代码 / 文件 / 色值 / cURL）</figcaption>
-      </figure>
+      <div class="mt-8 grid md:grid-cols-2 gap-6 items-end">
+        <figure class="flex flex-col items-center">
+          <img
+            src={`${base}screenshots/hud-light-mini.png`}
+            alt="Qollect 浅色 Mini 紧凑视图"
+            width="320"
+            height="450"
+            class="hud-shot max-w-[300px] w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 text-xs text-text-muted">浅色 · Mini (320×450) 紧凑历史流与悬浮快捷操作</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center">
+          <img
+            src={`${base}screenshots/hud-dark-normal.png`}
+            alt="Qollect 深色 Normal 视图与预览"
+            width="480"
+            height="560"
+            class="hud-shot max-w-[360px] w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 text-xs text-text-muted">深色 · Normal (480×560) 预览抽屉与 JSON 语法高亮</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="workflow" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">2. 历史流、收藏看板与键盘盲操</h2>
+      <h2 class="text-2xl font-bold text-text-primary">2. 历史流、收藏区与快捷键速查</h2>
       <div class="mt-4 space-y-4 text-text-secondary leading-7">
-        <p><strong class="text-text-primary">历史流（短期缓冲）：</strong>接住你每天复制的链接、代码、截图与文件。SQLite FTS5 引擎支持中文分词、<strong>纯英文状态下拼音首字母/全拼盲打</strong>，并可叠加类型、标签与日期范围筛选。</p>
-        <p><strong class="text-text-primary">收藏看板（长期资产）：</strong>点击顶栏星标或在空搜索框按 <code class="font-mono text-text-primary">Tab</code> 切换至独立卡片网格，顶部提供标签横向轨道（OR 并集筛选），支持卡片拖拽排序与色卡标记。高频取用的收藏项会自动沉淀至前排。</p>
-        <p><strong class="text-text-primary">别名四级精准秒贴：</strong>选中任意卡片按 <code class="font-mono text-text-primary">F2</code>（或点击别名胶囊）即可呼出就地轻量浮层，给常用回复、命令或地址起简短别名；搜索时精确/前缀命中直接排在首位，按 <code class="font-mono text-text-primary">Enter</code> 即刻上屏。</p>
-        <p><strong class="text-text-primary">缓解历史焦虑：</strong>可在「设置 &gt; 通用」把启动默认视图设为「收藏」，并一键启用「安心预设」（保留最近 7 天 / 最多 1000 条自动清理），日常历史自动代谢、核心资料常驻收藏。</p>
+        <p><strong class="text-text-primary">历史流与收藏区：</strong>通过原生剪贴板事件静默记录文本、图片、链接与文件，自动去重并跳过密码管理器敏感凭据。按 <code class="font-mono text-text-primary">Tab</code> 在历史流与收藏区之间切换，也可在「设置 &gt; 常规与行为」设为启动默认打开收藏夹。</p>
+        <p><strong class="text-text-primary">多维高速筛选：</strong>SQLite FTS5 全文检索支持行内 <code class="font-mono text-text-primary">#标签</code> 自动补全、类型筛选、<code class="font-mono text-text-primary">AND/OR</code> 标签组合过滤与时间分段（<code class="font-mono text-text-primary">Alt+1..4</code> 对应今天 / 昨天 / 近 7 天 / 更早）。</p>
+        <p><strong class="text-text-primary">备注、粘贴队列与合并：</strong>按 <code class="font-mono text-text-primary">F2</code> 就地编辑备注；按 <code class="font-mono text-text-primary">Alt+Q</code> 循环切换粘贴队列（关闭 / <code class="font-mono text-text-primary">FIFO</code> / <code class="font-mono text-text-primary">LIFO</code>）；多选条目后按 <code class="font-mono text-text-primary">Ctrl+Shift+M</code> 一键合并粘贴。</p>
       </div>
 
       <div class="mt-6 overflow-x-auto">
-        <h3 class="text-lg font-semibold text-text-primary mb-3">高频快捷键速查</h3>
+        <h3 class="text-lg font-semibold text-text-primary mb-3">快捷键速查表（窗内按 <code class="font-mono text-text-primary">?</code> / <code class="font-mono text-text-primary">F1</code> 随时呼出）</h3>
         <table class="w-full text-sm border-collapse">
           <thead>
             <tr class="border-b border-white/10 text-text-primary">
               <th class="text-left py-2.5 pr-4">快捷键</th>
-              <th class="text-left py-2.5">作用</th>
+              <th class="text-left py-2.5">功能</th>
             </tr>
           </thead>
           <tbody class="text-text-secondary">
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+X</td><td class="py-2.5">全局呼出 / 隐藏 Qollect 主窗口（可在设置中自定义录制）</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+M</td><td class="py-2.5">在正常窗口与 320×450 迷你悬浮模式间快速切换</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">/</td><td class="py-2.5">立即聚焦搜索框（支持中文分词与拼音首字母盲打）</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Tab</td><td class="py-2.5">空搜索态下在「历史流」与「收藏看板」间无缝穿梭</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">↑ / ↓ / Enter</td><td class="py-2.5">上下移动焦点卡片，回车直接复制或自动粘贴</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">F2</td><td class="py-2.5">在历史流、收藏看板或预览页就地编辑卡片备注/别名</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">T / Ctrl+T</td><td class="py-2.5">为当前聚焦卡片或已多选条目快捷打标签</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+L</td><td class="py-2.5">开启/关闭「物理顺序死锁模式」，置顶连续粘贴多字段时卡片绝不跳排</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+Shift+2</td><td class="py-2.5">打开双条目并排 Diff 对比面板</td></tr>
-            <tr><td class="py-2.5 pr-4 font-mono text-text-primary">?</td><td class="py-2.5">随时呼出当前视图上下文的快捷键帮助浮层</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+X</td><td class="py-2.5">全局唤出/隐藏窗口（可在设置中修改）</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">ArrowUp / ArrowDown (Ctrl+P / N / K / J)</td><td class="py-2.5">上下移动焦点</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Enter / Shift+Enter</td><td class="py-2.5">粘贴选中项（或纯文本）并隐藏</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+1..9</td><td class="py-2.5">快速粘贴当前可见第 1–9 项</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+C</td><td class="py-2.5">仅复制选中项（不隐藏窗口）</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">/ 或 Ctrl+F</td><td class="py-2.5">聚焦搜索框（也可直接打字触发搜索）</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Tab</td><td class="py-2.5">切换历史流与收藏区</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+1..4</td><td class="py-2.5">跳转今天 / 昨天 / 近 7 天 / 更早</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">F2</td><td class="py-2.5">内联编辑备注</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+F</td><td class="py-2.5">切换收藏</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+T / Ctrl+T</td><td class="py-2.5">快捷编辑标签</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+Q</td><td class="py-2.5">循环切换粘贴队列模式（关闭 / FIFO / LIFO）</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+Shift+M</td><td class="py-2.5">合并粘贴已选条目</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+M / Alt+D</td><td class="py-2.5">切换 Mini / Normal 窗口密度</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+,</td><td class="py-2.5">打开设置</td></tr>
+            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">? / F1</td><td class="py-2.5">开关快捷键速查表</td></tr>
+            <tr><td class="py-2.5 pr-4 font-mono text-text-primary">Esc</td><td class="py-2.5">分层退出（弹窗 → 筛选/抽屉 → 多选 → 隐藏）</td></tr>
           </tbody>
         </table>
-      </div>
-
-      <div class="mt-6 grid md:grid-cols-2 gap-4">
-        <figure>
-          <img src={`${base}screenshots/history-zh.png`} alt="Qollect 历史流检索截图" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">历史流：关键词、拼音、类型、标签与日期组合过滤</figcaption>
-        </figure>
-        <figure>
-          <img src={`${base}screenshots/collection-zh.png`} alt="Qollect 收藏看板截图" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">收藏看板：独立卡片网格、横向标签轨道与色卡标记</figcaption>
-        </figure>
       </div>
     </section>
 
     <section id="preview-tools" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">3. 一体化预览、开发者转换与拖入拖出</h2>
+      <h2 class="text-2xl font-bold text-text-primary">3. 语法预览、5 项本地转换与快捷实体</h2>
       <div class="mt-4 space-y-5 text-text-secondary leading-7">
-        <div>
-          <h3 class="text-lg font-semibold text-text-primary">3.1 多模态高保真预览</h3>
-          <ul class="mt-2 list-disc pl-5 space-y-2">
-            <li><strong class="text-text-primary">Markdown 与代码：</strong>自动识别 Markdown 渲染排版与源码切换，支持多语言代码高亮与就地编辑。</li>
-            <li><strong class="text-text-primary">色值与时间：</strong>复制纯色值自动呈现色块与 HEX / RGB / HSL 一键复制；10/13 位时间戳与日期自动换算展示。</li>
-            <li><strong class="text-text-primary">cURL 解析与调试：</strong>自动识别 cURL 命令，结构化拆解请求方法、Headers、Query 与 Body，支持内嵌直接发包验证。</li>
-            <li><strong class="text-text-primary">文件与文件夹：</strong>支持 PDF 首页渲染、图片点击灯箱放大、音视频试播、多文件汇总展示，以及文件夹内部单击钻取与返回。</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-text-primary">3.2 开发者文本转换、分卷器与并排对比</h3>
-          <ul class="mt-2 list-disc pl-5 space-y-2">
-            <li><strong class="text-text-primary">20+ 自动命中转换规则：</strong>涵盖 JSON 格式化/压缩/转 YAML、YAML 转 JSON、SQL 格式化、JWT 解码、Base64/URL/Unicode 解码、URL 参数解析、终端转义与行号清理、TSV 转 Markdown 表格等，按需在底部工具栏浮现。</li>
-            <li><strong class="text-text-primary">长文本安全分卷器：</strong>在「设置 &gt; 可选功能」开启后，可将超长文本自动切分为安全分卷逐段复制发送，突破跳板机/VDI 剪贴板长度限制。</li>
-            <li><strong class="text-text-primary">双条目并排 Diff 对比：</strong>通过右键进入多选勾选两条记录，或直接按 <code class="font-mono text-text-primary">Ctrl+Shift+2</code> 对比两段文本/代码差异。</li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="text-lg font-semibold text-text-primary">3.3 原生拖入与拖出</h3>
-          <ul class="mt-2 list-disc pl-5 space-y-2">
-            <li><strong class="text-text-primary">拖入 Qollect：</strong>把桌面文件、图片或文本直接拖进主窗口，即可快速入库留存。</li>
-            <li><strong class="text-text-primary">拖出到其他应用：</strong>直接拖拽卡片拖出把手到微信、邮件、文档或任务工具中；若目标软件限制特定格式，可改用双击复制粘贴。</li>
-          </ul>
-        </div>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong class="text-text-primary">轻量代码高亮与色块预览：</strong>内置零依赖语法高亮着色器与字符/行数统计页脚；复制纯色值自动呈现色块预览。</li>
+          <li><strong class="text-text-primary">克制的图片缓存策略：</strong>入库缩略图封顶 <code class="font-mono text-text-primary">640px</code>，原图仅在打开灯箱时按需解码；关闭灯箱或隐藏回托盘立即清空图片缓存并触发 WorkingSet 回收。</li>
+          <li><strong class="text-text-primary">5 项确定性本地转换器：</strong>纯 Rust 实现、零正则回溯风险——<code class="font-mono text-text-primary">JSON 美化</code>、<code class="font-mono text-text-primary">JSON 压缩</code>、<code class="font-mono text-text-primary">时间戳换算</code>、<code class="font-mono text-text-primary">URL 解码</code>、<code class="font-mono text-text-primary">Base64 解码</code>。</li>
+          <li><strong class="text-text-primary">快捷实体胶囊：</strong>自动从混合文本或图片 OCR 结果中提取验证码、邮箱、会议号与内嵌链接，一键复制不关闭主面板。</li>
+        </ul>
       </div>
-      <figure class="mt-6">
-        <img src={`${base}screenshots/preview-zh.png`} alt="Qollect 一体化预览与 cURL 调试截图" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">一体化预览画卷：识别 cURL、Markdown、色值与 20+ 文本转换规则</figcaption>
-      </figure>
+      <div class="mt-8 grid md:grid-cols-2 gap-6 items-start">
+        <figure class="flex flex-col items-center">
+          <img
+            src={`${base}screenshots/hud-light-normal.png`}
+            alt="Qollect 浅色 Normal 预览与 JSON 语法高亮"
+            width="480"
+            height="560"
+            class="hud-shot max-w-[360px] w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 text-xs text-text-muted">浅色矿物主题 · 代码语法高亮与底部工具栏</figcaption>
+        </figure>
+        <figure class="flex flex-col items-center">
+          <img
+            src={`${base}screenshots/hud-dark-normal.png`}
+            alt="Qollect 深色 Normal 预览与 JSON 语法高亮"
+            width="480"
+            height="560"
+            class="hud-shot max-w-[360px] w-full h-auto"
+            loading="lazy"
+          />
+          <figcaption class="mt-3 text-xs text-text-muted">深色矿物主题 · 预览抽屉与字符/行数页脚</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="settings" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">4. 设置中心详解</h2>
+      <h2 class="text-2xl font-bold text-text-primary">4. 设置中心（6 大标签页）</h2>
       <div class="mt-5 overflow-x-auto">
         <table class="w-full text-sm border-collapse">
           <thead>
             <tr class="border-b border-white/10 text-text-primary">
-              <th class="text-left py-3 pr-4">设置项</th>
-              <th class="text-left py-3 pr-4">作用</th>
-              <th class="text-left py-3">建议</th>
+              <th class="text-left py-3 pr-4">标签页</th>
+              <th class="text-left py-3">核心配置项</th>
             </tr>
           </thead>
           <tbody class="text-text-secondary">
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">启动默认视图与安心预设</td>
-              <td class="py-3 pr-4">可设默认进入「收藏看板」，并一键启用 7 天 / 1000 条自动清理策略。</td>
-              <td class="py-3">不想面对漫长历史流时强烈推荐。</td>
+              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">常规与行为</td>
+              <td class="py-3">即时中英文界面与托盘语言切换、浅色/深色/跟随系统主题、开机静默自启动、双击/回车自动粘贴、启动默认打开收藏夹视图。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">双击自动粘贴</td>
-              <td class="py-3 pr-4">双击卡片自动复制并平滑贴回上一个活跃外部窗口（支持文本、图片、文件）。</td>
-              <td class="py-3">高频回复/表单录入建议开启。</td>
+              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">采集与感知</td>
+              <td class="py-3">过滤无意义微小文本与纯数字、连续重复项折叠更新置顶、忽略密码管理器（1Password / Bitwarden / KeePassXC 等）敏感剪贴板。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">划词即复制（Windows）</td>
-              <td class="py-3 pr-4">默认关闭零钩子；开启后优先通过 UI Automation 零按键直读选区，输入框自动熔断防误触。</td>
-              <td class="py-3">高频摘录网页/文档时按需开启。</td>
+              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">快捷键</td>
+              <td class="py-3">启用/禁用全局热键、按键录制、恢复默认与实时生效应用，内置常用操作速查。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">敏感忽略与噪音过滤</td>
-              <td class="py-3 pr-4">自动忽略密码管理器内容、过滤无意义纯数字噪音、折叠重复复制项。</td>
-              <td class="py-3">建议保持默认开启。</td>
+              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">集成与识别</td>
+              <td class="py-3">内网邮件中继（SMTP）、AI 助手接口与模型、本地 WinRT / 自定义 AI 视觉 OCR、自托管 Collector、自托管 10 分钟加密分享中继。所有密钥由系统安全凭据保护，留空保持原值不变。</td>
             </tr>
             <tr class="border-b border-white/5">
-              <td class="py-3 pr-4">外观主题与标题栏滚轮</td>
-              <td class="py-3 pr-4">支持浅色/深色/跟随系统、8 种主题强调色，滚轮在标题栏滚动可实时调透明度。</td>
-              <td class="py-3">置顶多任务时微调透明度减少遮挡。</td>
+              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">数据与维护</td>
+              <td class="py-3">条目数与数据库体积统计、打开数据目录、JSON 导入/导出备份、数据库压缩整理、自动清理策略（最大条数 / 最大天数）与二次确认清空历史。</td>
             </tr>
             <tr>
-              <td class="py-3 pr-4">数据、锁屏与诊断体检</td>
-              <td class="py-3 pr-4">自动清理、Argon2id 加密导入/导出、应用密码锁屏、内置 SQLite 体检与 7 天脱敏日志。</td>
-              <td class="py-3">共用电脑务必开启应用密码锁屏。</td>
+              <td class="py-3 pr-4 font-medium text-text-primary whitespace-nowrap">关于与更新</td>
+              <td class="py-3">版本信息、一键检测/下载/安装更新（优先请求 <code class="font-mono text-text-primary">dl.zongqir.com</code>，不可达时自动回退 GitHub Releases 并强制流式 SHA-256 校验）。</td>
             </tr>
           </tbody>
         </table>
       </div>
-      <div class="mt-6 grid md:grid-cols-2 gap-4">
-        <figure>
-          <img src={`${base}screenshots/help-settings-general-zh.png`} alt="设置通用页" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">通用设置：主题强调色、启动默认视图、自动粘贴、划词即复制与隐私过滤</figcaption>
-        </figure>
-        <figure>
-          <img src={`${base}screenshots/help-settings-shortcuts-zh.png`} alt="设置快捷键页" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">快捷键设置：全局呼出录制、快捷打标与一键恢复默认</figcaption>
-        </figure>
-        <figure>
-          <img src={`${base}screenshots/help-settings-integrations-zh.png`} alt="设置可选功能页" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">可选功能：AI、MCP、聊天上下文、长文本分卷器、Collector、邮件、OCR 与加密分享</figcaption>
-        </figure>
-        <figure>
-          <img src={`${base}screenshots/help-settings-data-security-zh.png`} alt="设置数据与安全页" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">数据与安全：保留策略、Argon2id 加密备份、应用锁屏与系统诊断体检</figcaption>
-        </figure>
-        <figure class="md:col-span-2">
-          <img src={`${base}screenshots/help-settings-about-zh.png`} alt="设置关于页" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-          <figcaption class="mt-2 text-xs text-text-muted">关于页：当前版本、在线更新检测与官方联系入口</figcaption>
-        </figure>
-      </div>
     </section>
 
     <section id="integrations" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">5. 可选增强（按需开启）</h2>
+      <h2 class="text-2xl font-bold text-text-primary">5. 可选集成（默认关闭，零空闲开销）</h2>
       <div class="mt-4 grid md:grid-cols-2 gap-6">
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">AI 助手工作台 &amp; 自动打标</h3>
-          <p class="mt-2 text-text-secondary leading-7">配置 OpenAI 兼容 / DeepSeek / 自定义 API 后，可在预览页打开全屏 AI 助手工作台，自由增删自定义提示词动作，同时支持自动打标与自动翻译。</p>
+          <h3 class="text-lg font-semibold text-text-primary">内网邮件中继（SMTP）</h3>
+          <p class="mt-2 text-text-secondary leading-7">项目保留的核心刚需能力。直连企业/内网 SMTP 服务器（TLS / STARTTLS / 无加密），一键发送文字、RFC 2387 CID 内嵌截图、OCR 文本与本地文件，无需云端中转。</p>
         </div>
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">多引擎 OCR 文字识别</h3>
-          <p class="mt-2 text-text-secondary leading-7">支持系统原生离线 OCR（WinRT / Vision / Tesseract）及云端视觉大模型（VLM），识别后的截图文字自动进入全文索引。</p>
+          <h3 class="text-lg font-semibold text-text-primary">本地 WinRT / AI 视觉 OCR</h3>
+          <p class="mt-2 text-text-secondary leading-7">支持 Windows 原生离线 OCR 或自定义 AI 视觉大模型接口（可独立配置 URL、Key 与模型，留空复用主 AI Key），提取文字后自动纳入全文检索与快捷实体胶囊。</p>
         </div>
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">端到端加密分享 &amp; 离线二维码</h3>
-          <p class="mt-2 text-text-secondary leading-7">短文本纯离线生成二维码零流量传给手机；长文本与文件在本地经 AES-256-GCM 加密后生成 10 分钟阅后即焚链接，密钥仅存于二维码哈希中，支持自建 Relay。</p>
+          <h3 class="text-lg font-semibold text-text-primary">AI 助手与自动打标</h3>
+          <p class="mt-2 text-text-secondary leading-7">兼容 OpenAI / DeepSeek / 自定义 API 接口，支持自定义提示词动作、自动打标与翻译，本地敏感信息守卫默认生效。</p>
         </div>
         <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">邮件一键转发（SMTP）</h3>
-          <p class="mt-2 text-text-secondary leading-7">配置个人 SMTP 邮箱后，可在预览页一键将文本或图片发送至邮箱，长文本完整直发且单图/多图自动内嵌邮件正文。</p>
+          <h3 class="text-lg font-semibold text-text-primary">离线二维码与 10 分钟加密分享中继</h3>
+          <p class="mt-2 text-text-secondary leading-7">短文本零流量生成离线二维码。超过 450B 的长文本、图片与文件可选对接仓库内 <code class="font-mono text-text-primary">share-worker/</code>（Cloudflare Worker + KV，本地 AES-256-GCM 加密，10 分钟自动销毁，支持可选 Bearer Token）。</p>
         </div>
-        <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">MCP 本地协议集成（Beta）</h3>
-          <p class="mt-2 text-text-secondary leading-7">内置带 Bearer 鉴权与 Host/Origin 隔离的本地 MCP 服务，供 Claude、Cursor 等 AI 客户端安全检索和复用你的剪贴板上下文。</p>
-        </div>
-        <div class="rounded-xl border border-white/10 p-5">
-          <h3 class="text-lg font-semibold text-text-primary">自建 Collector 归档服务</h3>
-          <p class="mt-2 text-text-secondary leading-7">配合独立部署的 Go Collector 服务（Docker / Caddy HTTPS），可将重要剪贴板或 Windows 聊天上下文快照同步归档到个人服务器。</p>
+        <div class="rounded-xl border border-white/10 p-5 md:col-span-2">
+          <h3 class="text-lg font-semibold text-text-primary">自托管 Collector 归档服务</h3>
+          <p class="mt-2 text-text-secondary leading-7">可选部署独立 Go 服务（仓库内 <code class="font-mono text-text-primary">collector/</code>），强制 HTTPS 与令牌鉴权，将重要剪贴板记录安全归档至个人服务器。</p>
         </div>
       </div>
-      <figure class="mt-6">
-        <img src={`${base}screenshots/ai-zh.png`} alt="Qollect AI 助手工作台截图" class="w-full rounded-xl border border-white/10 shadow-xl" loading="lazy" />
-        <figcaption class="mt-2 text-xs text-text-muted">全屏 AI 助手工作台：动作名称与提示词完全解耦，支持自由增删与实时调试</figcaption>
-      </figure>
     </section>
 
     <section id="faq" class="max-w-5xl mx-auto mt-8 glass-card p-8">
-      <h2 class="text-2xl font-bold text-text-primary">6. 常见问题与系统诊断</h2>
+      <h2 class="text-2xl font-bold text-text-primary">6. 常见问题、校验与诊断</h2>
       <div class="mt-5 space-y-5">
         <div>
+          <p class="font-semibold text-text-primary">Q: 首次运行提示 Windows SmartScreen“未知发布者”怎么办？</p>
+          <p class="mt-1 text-text-secondary leading-7">A: Qollect 是个人独立开源项目，暂未购买商业代码签名证书。建议运行前对照对应 GitHub Release 中的 <code class="font-mono text-text-primary">SHA256SUMS.txt</code> 在 PowerShell 校验哈希：</p>
+          <pre class="mt-2 rounded-lg bg-black/40 border border-white/10 p-3 overflow-x-auto text-xs font-mono text-text-primary"><code>Get-FileHash -Algorithm SHA256 .\Qollect-Setup-&lt;version&gt;-x64.exe</code></pre>
+        </div>
+        <div>
           <p class="font-semibold text-text-primary">Q: 复制了内容但历史列表没更新？</p>
-          <p class="mt-1 text-text-secondary leading-7">A: 请先确认应用未处于锁屏态（锁屏期间会自动暂停后台捕获），并检查内容是否来自密码管理器（开启敏感过滤会自动跳过）或被纯数字噪音规则过滤。</p>
+          <p class="mt-1 text-text-secondary leading-7">A: 请在「设置 &gt; 采集与感知」确认内容是否被“微小文本与纯数字”过滤规则跳过，或是否来自 1Password / Bitwarden / KeePassXC 等密码管理器（默认自动忽略敏感剪贴板）。</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: 双击自动粘贴在某个软件里不生效？</p>
-          <p class="mt-1 text-text-secondary leading-7">A: 请先在「设置 &gt; 通用」确认已开启「双击自动粘贴」。在 Windows 下，若目标应用以管理员权限运行而 Qollect 为普通权限，系统 UIPI 会拦截模拟粘贴，此时正常按 <code class="font-mono text-text-primary">Ctrl+V</code> 即可。</p>
+          <p class="font-semibold text-text-primary">Q: 自动粘贴在管理员权限窗口里不生效？</p>
+          <p class="mt-1 text-text-secondary leading-7">A: 这是 Windows UIPI 安全隔离机制：普通权限进程无法向管理员窗口注入模拟按键。在目标窗口直接按 <code class="font-mono text-text-primary">Ctrl+V</code> 即可（条目已写入系统剪贴板）。</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: 开启划词即复制后，会不会在输入框里误打出字母 c？</p>
-          <p class="mt-1 text-text-secondary leading-7">A: 不会。划词复制默认关闭（零全局钩子）；开启后优先使用 Windows UI Automation 零按键直读选区，且对输入框与活跃光标硬熔断；旧版软件的模拟 Ctrl+C 兜底默认保持关闭，仅需在特殊应用中按需勾选。</p>
+          <p class="font-semibold text-text-primary">Q: 后台常驻内存与数据库稳定性如何保障？</p>
+          <p class="mt-1 text-text-secondary leading-7">A: 隐藏回托盘时会立即释放图片纹理缓存并触发系统 WorkingSet 回收；启动后异步执行非阻塞 SQLite <code class="font-mono text-text-primary">PRAGMA quick_check(1)</code>，并在本地记录脱敏崩溃/运行日志方便反馈排查。</p>
         </div>
         <div>
-          <p class="font-semibold text-text-primary">Q: 置顶连续粘贴多个字段时，卡片位置一直在跳怎么办？</p>
-          <p class="mt-1 text-text-secondary leading-7">A: 按 <code class="font-mono text-text-primary">Alt+L</code> 开启「物理顺序死锁模式」，复制与自动粘贴期间列表顺序将完全静止，用完再按一次即可恢复。</p>
-        </div>
-        <div>
-          <p class="font-semibold text-text-primary">Q: 遇到卡顿、报错或数据异常怎么排查反馈？</p>
-          <p class="mt-1 text-text-secondary leading-7">A: 打开「设置 &gt; 数据与安全 &gt; 系统诊断体检」，可一键检查 SQLite 数据库完整性、WAL 体积与内存占用，并一键复制脱敏诊断报告或查看 7 天轮转运行日志，直接附在 Issue 里即可快速定位。</p>
+          <p class="font-semibold text-text-primary">Q: 内置自动更新如何防范镜像不可达或文件篡改？</p>
+          <p class="mt-1 text-text-secondary leading-7">A: 更新器优先请求 <code class="font-mono text-text-primary">dl.zongqir.com</code>，镜像不可达时自动回退 GitHub Releases（通过 <code class="font-mono text-text-primary">/releases/latest</code> 重定向与 <code class="font-mono text-text-primary">SHA256SUMS.txt</code> 解析，避开 REST API 匿名限流），全链路强制 HTTPS、域名白名单与安装前流式 SHA-256 校验。</p>
         </div>
       </div>
     </section>
@@ -263,9 +244,9 @@ const base = import.meta.env.BASE_URL;
       <div class="glass-card p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-text-primary">还有问题或建议？</h2>
-          <p class="text-text-secondary mt-1">欢迎提交 Issue 或发送邮件至 <a href="mailto:hi@zongqir.com" class="text-accent-blue hover:underline">hi@zongqir.com</a> 反馈你的使用场景。</p>
+          <p class="text-text-secondary mt-1">欢迎提交 Issue 或发送邮件至 <a href="mailto:hi@zongqir.com" class="text-accent-blue hover:underline">hi@zongqir.com</a>。</p>
         </div>
-        <div class="flex gap-3">
+        <div class="flex flex-wrap gap-3">
           <a class="btn-glow-outline text-sm" href={`${base}#download`}>返回下载</a>
           <a class="btn-glow text-sm" href="https://github.com/zongqir-apps/qollector/issues" target="_blank" rel="noreferrer">提交 Issue</a>
         </div>

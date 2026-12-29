@@ -1,2088 +1,254 @@
 {
-  "changelogUrl": "https://qollect.zongqir.com/changelog",
   "releases": [
     {
-      "version": "0.8.1",
-      "publishedAt": "2026-12-13",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-8-1",
+      "version": "1.4.6",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "0.8.1 界面精修与全链路视觉回归加固：全面清理预览画卷与文件/文件夹卡片的嵌套边框与冗余线条，修复 8 项常规与迷你模式高发交互瑕疵，并建成 41 项 Playwright 端到端视觉与交互冒烟防线。",
-        "en-US": "Qollect 0.8.1 UI polish & visual regression hardening: decluttered nested borders across the unified preview canvas and file/folder cards, fixed 8 Normal & Mini mode interaction bugs, and established a 41-check Playwright visual & interaction smoke suite."
+        "zh-CN": "收紧历史流卡片标签降噪，修复设置与弹窗溢出，恢复图片二维码分享并独立 AI 视觉 OCR 配置项。",
+        "en-US": "Decluttered stream-card tag pills, fixed settings/modal overflow, restored image QR sharing, and added standalone AI Vision OCR fields."
       },
       "highlights": {
         "zh-CN": [
-          "预览画卷与文件/文件夹预览去线减负：移除紧凑态遗留圆角覆写消除漂浮弧线，拆除嵌入 Markdown 文件的框中套框与重复分割线；文件夹预览隐藏无意义的 0 B 改为真实项数统计并合并冗余头部提示，释放 Mini 与常规模式阅读空间。",
-          "修复 8 项常规（800×600）与迷你（320×450）高发界面交互缺陷：修复预览层顶栏被搜索栏遮挡、历史卡片别名透明整行劫持单击、设置开关标题与说明挤成一行、底部 Toast 拦截点击、浅色模式复制态工具按钮白底白字、预览 Toast 遮挡顶栏按钮以及 F2 备注关闭后抢占焦点导致 T 快捷键失效。",
-          "关于页矢量图标升级与分享空值防护：将关于页剪贴板符号升级为矢量 Lucide 图标以消除跨平台字体差异，补齐分享数据空值防护并新增结构防回归单元测试。",
-          "建成 41 项 Playwright 视觉与交互冒烟防线：自动覆盖 800×600、320×450 Mini、深色主题与英文界面，实测实时复制入库、双击与顶栏复制、图片 OCR 与灯箱、纯色 HEX/RGB/HSL、cURL、Markdown、PDF 首页渲染、文件夹钻取与 7 类多文件预览全链路。"
+          "历史流卡片隐藏纯 AI 自动标签胶囊，保留手动标签与 1–9 快捷序号。",
+          "卡片展示来源应用名称，并修复设置页与弹窗在窄窗下的溢出裁剪。",
+          "恢复图片二维码分享入口，并在「设置 > 集成与识别」新增独立的 AI 视觉 OCR URL / Key / 模型字段。"
         ],
         "en-US": [
-          "Unified Preview & File/Folder Decluttering: Removed conflicting compact-density border-radius rules that caused floating curved dividers, eliminated nested box-in-box borders on embedded Markdown file previews, replaced meaningless 0 B directory sizes with real item counts, and streamlined folder headers across Mini, Normal, and Dark modes.",
-          "Fixed 8 Normal (800×600) & Mini (320×450) UI Interaction Bugs: Raised preview overlay above the search header, tightened card alias hit areas to fit-content, fixed SettingToggleRow label/description stacking, made feedback toasts click-through, fixed light-mode copied secondary toolbar contrast, offset preview action toasts below header buttons, and preserved keyboard focus after dismissing F2 QuickNote.",
-          "About Vector Icon & Share Null-Guard: Replaced the About tab emoji with a crisp vector Lucide icon for consistent cross-platform rendering, added a null-guard on share metadata resolution, and locked all fixes with regression tests.",
-          "41-Check Playwright Visual & Interaction Smoke Suite: Automated coverage across 800×600, 320×450 Mini, Dark mode, and en-US covering live clipboard capture, double-click & header copy IPC, Image+OCR+Lightbox, Color HEX/RGB/HSL, cURL, Markdown, PDF canvas rendering, folder drill-down, multi-file bundles, and keyboard-first flows."
+          "Hid AI-only tag pills on stream cards while preserving manual tags and 1–9 quick-paste indices.",
+          "Restored source app names on cards and fixed narrow-window overflow across settings and modals.",
+          "Restored image QR sharing and added standalone AI Vision OCR URL, key, and model fields."
         ]
       }
     },
     {
-      "version": "0.8.0",
-      "publishedAt": "2026-12-13",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-8-0",
+      "version": "1.4.5",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "0.8.0 里程碑大版本：完成前端模块化架构重构与样式解耦，升级 SQLite v13 与 VACUUM 安全的 FTS5 v6 索引引擎，全面补齐锁屏隐私拦截、三平台剪贴板稳定性、全链路安全边界与服务端高可靠升级。",
-        "en-US": "Qollect 0.8.0 milestone release: completed modular frontend decomposition and CSS decoupling, upgraded to SQLite Schema v13 with VACUUM-safe FTS5 v6 indexing, and delivered end-to-end lock-screen privacy, cross-platform clipboard reliability, security boundary hardening, and server/relay upgrades."
+        "zh-CN": "恢复可选自托管 10 分钟端到端加密分享中继（支持 Bearer Token），并还原纯净标题栏拖拽区。",
+        "en-US": "Restored the optional self-hosted 10-minute E2EE share relay with Bearer token auth and cleaned up the titlebar drag area."
       },
       "highlights": {
         "zh-CN": [
-          "SQLite Schema v13 与 FTS5 v6 性能与原子性跃升：引入 VACUUM 安全的 clipboard_fts_map 映射实现 O(log N) 索引增删，新增清理与 Collector 同步复合索引；全写事务升级至 BEGIN IMMEDIATE，消除每次复制的 N+1 标签全表扫描，并将 Jieba 分词、zstd 压缩、文件/链接打开与退出混淆全部移出 Tokio 异步线程。",
-          "跨平台剪贴板与系统生命周期稳定性重构：补齐应用锁屏态下的剪贴板捕获、链接预览与自动 OCR 全路径拦截；根治退出托盘卸载 ABBA 死锁与快捷键持锁调用 OS 死锁；实现 Linux 持久化 arboard 剪贴板后端（保留 X11 选区与 Image-First），补齐 macOS 前台应用识别及 macOS/Windows 富文本与大图内存上限，优化聊天上下文帧哈希跳过冗余编码。",
-          "前端模块化架构与多视图交互全面精修：彻底退役遗留全局覆写样式并完成核心面板/钩子拆分，PDF Worker 切换压缩版减重约 900 KB；全链路引入 lockEpoch 并发防护与原子变更队列，修复快捷备注/标签弹层穿透、Share 中继连通测试、SMTP 凭据误清空、AI 替换保留原文、预览工具栏编辑态与 Mini/窄窗响应式布局。",
-          "全链路安全与构建供应链加固：收紧 Tauri CSP（禁用 object/base/form/frame 嵌入）并裁剪 14 项未使用前端权限，修复 IPv4-translated 与 MCP 端口段 SSRF 边界；Vite envPrefix 收紧至 TAURI_ENV_ 杜绝签名私钥打包风险，Release/Collector CI 补齐并发锁、签名隔离、JSON 校验与多架构镜像支持。",
-          "Go Collector 与加密分享中继高可靠升级：Collector 根治先去重后落盘丢数据、淘汰死循环、退出 WaitGroup 竞态与 SSRF 盲区，Docker/Caddy 启用只读根文件系统、资源限额与 HSTS；Share Worker 补齐 no-store 防缓存、流式大小限制、12 字节 AES-GCM IV 校验与 BiDi 文件名清洗，测试门禁扩展至 112 项 JS 回归与 17 项 Go 竞态测试。"
+          "恢复可选的自托管 Cloudflare Worker + KV 分享中继（本地 AES-256-GCM 加密，10 分钟自动销毁，默认关闭零空闲开销）。",
+          "支持在设置中配置可选 Bearer Token 鉴权并一键清空密钥。",
+          "移除标题栏多余文字，恢复干净的空白拖拽栏。"
         ],
         "en-US": [
-          "SQLite Schema v13 & VACUUM-Safe FTS5 v6 Engine: Added clipboard_fts_map for O(log N) VACUUM-safe FTS updates/deletes plus composite cleanup and Collector sync indexes; upgraded write transactions to BEGIN IMMEDIATE, eliminated per-copy N+1 full-table tag scans, and offloaded Jieba tokenization, zstd compression, shell open/reveal, and DB obfuscation off Tokio worker threads.",
-          "Cross-Platform Clipboard & Lifecycle Hardening: Enforced app-lock privacy gates across clipboard capture, link preview, and auto-OCR; eliminated shutdown tray ABBA deadlocks and global-shortcut lock-inversion deadlocks; delivered a persistent Linux arboard clipboard backend (preserving X11 selection and Image-First policy), macOS frontmostApplication tracking, macOS/Windows rich-format & image memory caps, and frame-hash skipping in chat context capture.",
-          "Modular Frontend Refactor & Multi-View Polish: Retired legacy global override CSS, decomposed core workspace/settings hooks, and switched PDF preview to pdf.worker.min.mjs (~900 KB smaller); added lockEpoch concurrency guards and serialized mutations across copy/favorite/AI actions, fixing popover click-through, Share relay test, SMTP credential persistence, AI replace original preservation, preview edit toolbar, and Mini/narrow responsive layouts.",
-          "Security Boundary & Supply-Chain Hardening: Tightened Tauri CSP (object-src/base-uri/form-action/frame-ancestors 'none') and trimmed 14 unused frontend capabilities; patched IPv4-translated and MCP port-range SSRF checks; restricted Vite envPrefix to TAURI_ENV_ to protect signing keys and hardened Release/Collector GitHub Actions with concurrency locks, isolated signing, JSON manifest validation, and multi-arch builds.",
-          "Go Collector & E2EE Share Relay Upgrades: Fixed Collector dedup-before-write data loss, eviction loop bugs, shutdown WaitGroup races, and CGNAT/IPv6 IMDS SSRF checks with read-only Docker/Caddy hardening; added Share Worker no-store headers, streaming payload caps, 12-byte AES-GCM IV validation, and BiDi filename sanitization, backed by 112 JS regression tests and 17 Go race tests."
+          "Restored the optional self-hosted Cloudflare Worker + KV relay (local AES-256-GCM, 10-min TTL, disabled by default).",
+          "Added optional Bearer token authentication with a quick clear-token control in Settings.",
+          "Removed extra titlebar text to restore a clean blank drag bar."
         ]
       }
     },
     {
-      "version": "0.7.16",
-      "publishedAt": "2026-12-13",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-16",
+      "version": "1.4.4",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "端到端搜索性能跃升与全栈纵深加固：重构 SQLite/FTS5 v4 检索与前端输入渲染链路彻底根治搜索卡顿，同步完成多波安全边界加固、跨平台剪贴板/OCR 修复、前后端竞态清零与冗余依赖瘦身。",
-        "en-US": "End-to-end search speed overhaul and full-stack hardening: rebuilt SQLite/FTS5 v4 indexing and the frontend search pipeline to eliminate search stalls, alongside multi-wave security boundary fixes, cross-platform clipboard/OCR fixes, UI race elimination, and dead-code/CVE cleanup."
+        "zh-CN": "新增零依赖轻量代码语法高亮与字符/行数页脚，内置更新器接入 GitHub Releases 自动回退。",
+        "en-US": "Added zero-dependency code syntax highlighting, char/line stats footer, and automatic GitHub Releases fallback in the updater."
       },
       "highlights": {
         "zh-CN": [
-          "搜索性能端到端重构（毫秒级响应）：SQLite 升级至 Schema v12 与 FTS5 v4（覆盖排序索引、局部非空备注索引、统一标签与 1-3 字符前缀索引、两阶段 CTE、64KB 单条分词上限与 Jieba 后台预热）；前端新增中文输入法 IME 组词防护、150ms 防抖、200 条分页检索、可见行懒计算解释、240 字封顶 ASCII 拼音匹配、收藏区轻量 search_item_ids 通道与并发代际取消。",
-          "全链路安全与隐私边界收敛：收紧资产协议访问范围并在重置数据时清除全部敏感凭据；修复密码管理器忽略名单失效与锁屏模式持久化；加固文件/OCR/分享/邮件路径边界、DNS 固定防 SSRF、日志敏感信息脱敏、聊天上下文采集边界，并升级 Collector Go 1.24 与修复多项 npm 依赖 CVE。",
-          "Rust 数据库与跨平台剪贴板/OCR 稳定性：编辑富文本时原子清理陈旧 HTML/RTF 原始格式；修复 FTS5 标点查询异常与默认工作区/标签筛选精度；解决 Windows/macOS 剪贴板竞态与句柄泄漏、Vision/WinRT/Tesseract OCR 异常与图片重复解码问题。",
-          "前端交互、多视图一致性与状态竞态清零：修复收藏区空列表回退误删、复制卡片 skipTouch IPC 语义、调色板点击穿透、AI 另存新条目与设置路由；解决删除确认态串扰、空序位排序异常、对比/AI 异步竞态、弹层快捷键冲突、引导流程及长列表渲染性能。",
-          "代码瘦身与质量防线强化：移除废弃 S3 同步/冗余工作区与 rust-s3 等无用依赖，合并重复 VLM OCR 逻辑；补充搜索性能与回归测试套件（JS 53 项、Rust 83 项、Go 竞态 13 项全部通过）。"
+          "代码预览引入零依赖轻量语法高亮着色器，并补齐字符数/行数统计页脚与元数据间距校准。",
+          "内置更新器优先请求 dl.zongqir.com，镜像不可达时通过 /releases/latest 重定向与 SHA256SUMS.txt 自动回退 GitHub Releases。",
+          "发布 ISC 开源协议、SECURITY/CONTRIBUTING 文档及聚焦 Windows 10/11 的中英文 README 与实机截图。"
         ],
         "en-US": [
-          "End-to-End Search Speed Overhaul: Upgraded SQLite to Schema v12 and FTS5 v4 (covering rank index, partial non-empty note index, unified tag & 1–3 char prefix indexing, two-phase CTEs, 64KB per-item tokenization cap, and background Jieba prewarm); added frontend IME composition guard, 150ms debounce, 200-row paginated search, lazy visible-row match explanation, 240-char ASCII-gated PinyinMatch, lightweight CollectionBoard search_item_ids IPC, and generation-based query cancellation.",
-          "Security & Privacy Boundary Hardening: Locked down assetProtocol scope and wiped stored secrets on data reset; fixed password-manager ignore matching and lock-mode persistence; hardened file/OCR/share/email path boundaries, DNS-pinned SSRF checks, log redaction, chat capture scope, Collector Go 1.24 runtime, and patched npm CVEs.",
-          "Rust Repository & Cross-Platform Clipboard/OCR Fixes: Purged stale HTML/RTF raw formats atomically on rich-text edits; fixed FTS5 punctuation parsing and default workbench/tag queries; resolved Windows/macOS clipboard races & leaks, Vision/WinRT/Tesseract OCR edge cases, and redundant image decoding.",
-          "Frontend UX, Multi-View Consistency & Race Fixes: Fixed copy_item skipTouch semantics, empty Collection fallback delete leak, color-picker click bleed, AI Save-as-New, and Settings routing; resolved delete-confirm bleed, null order sorting, Compare/AI races, overlay hotkey leaks, GuidedTour, and cURL/transform edge cases.",
-          "Dead-Code Cleanup & Expanded Test Gates: Removed unreachable S3 sync/workbench code and unused rust-s3 crate, deduplicated VLM OCR logic, and expanded automated verification across 53 JS, 83 Rust, and 13 Go race tests."
+          "Added a zero-dependency lightweight syntax highlighter for code previews plus a char/line stats footer.",
+          "Updated the built-in updater to fall back to GitHub Releases (/releases/latest redirect + SHA256SUMS.txt) when dl.zongqir.com is unreachable.",
+          "Added ISC LICENSE, SECURITY/CONTRIBUTING guides, Windows-first bilingual READMEs, and real GPUI screenshots."
         ]
       }
     },
     {
-      "version": "0.7.15",
-      "publishedAt": "2026-12-13",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-15",
+      "version": "1.4.3",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "全仓纵深重构与安全稳定性加固：落地后端强锁屏门禁与 Argon2id 加密升级、修复休眠唤醒断联与多类前后端竞态及崩溃、主包体积压降 65.7%，并全面升级多语言、样式、类型与三路 CI 发布门禁。",
-        "en-US": "Comprehensive repository-wide refactoring and security/stability hardening: enforced backend IPC lock gates and Argon2id encryption, fixed sleep/wake listener recovery and frontend/backend races, cut main bundle size by 65.7%, and tightened i18n, style, type, and 3-way CI release gates."
+        "zh-CN": "校准预览正文编辑框字号与行高，消除纯链接预览下重复出现的快捷实体胶囊。",
+        "en-US": "Calibrated preview editor typography and removed duplicate quick-entity pills on pure link previews."
       },
       "highlights": {
         "zh-CN": [
-          "全链路安全纵深加固：后端默认拒绝式应用锁屏 IPC 中间件与暴力破解指数限流；锁屏密码与加密导出全面升级至 Argon2id（兼容旧版无缝迁移）；移除高危外部命令/PowerShell 调用与无校验上传代理，补齐 Zip Slip、DNS 固定防 SSRF、SMTP 严格证书校验、MCP 鉴权/Host 隔离与 Markdown 远程追踪像素拦截。",
-          "核心稳定性与 Windows 生命周期修复：解决睡眠/唤醒后剪贴板监听失灵、剪贴板并发写入与 260 字符路径截断、Rust 异常日志死锁、多字节 UTF-8 截断 panic 与后台阻塞 Tokio 线程问题；修复数据库内容哈希同步、元数据 FTS 实时检索与事务原子清理。",
-          "前端交互、筛选与状态竞态根治：修复 PreviewPanel Hook 崩溃、EditModal 截断覆写与列表加载乱序竞态；补齐开放日期区间、拼音筛选绕过、收藏区解耦、Ctrl+C 劫持与 Mini 模式分享弹层适配。",
-          "架构重构与极速瘦身：消除 Rust lib/bin 双重编译并拆分核心模块；前端修复 StrictMode 极性、按需懒加载次级面板与更新日志并清理 94 个死文件与冗余依赖，主包体积由 1,170 kB 降至 403.5 kB（-65.7%）。",
-          "质量防线与 Collector 服务端加固：补齐全部缺失中英文文案并强制 100% i18n 键值一致性校验；全仓 40 个 CSS 纳入样式守卫、核心 JS 接入真实 TypeScript 检查；Collector 服务端完成限流前置、常量时间鉴权、可信代理 XFF 与有界工作池加固并纳入 CI 竞态测试。"
+          "调整预览正文编辑框字体大小与行高，提升长文本阅读与编辑舒适度。",
+          "纯链接预览不再重复渲染相同的链接快捷实体胶囊。"
         ],
         "en-US": [
-          "End-to-End Security Hardening: Added default-deny backend AppLockState IPC gating with exponential brute-force rate limiting; upgraded lock passwords and encrypted exports to Argon2id (with seamless legacy migration); eliminated shell/PowerShell execution and dead SSRF upload proxies; hardened Zip Slip guards, DNS-pinned SSRF protection, strict SMTP TLS, MCP Host/Origin/Bearer auth, and Markdown tracking-pixel blocking.",
-          "Core Stability & Windows Lifecycle Fixes: Recovered Windows clipboard listening across sleep/wake cycles, serialized clipboard writes, lifted 260-char MAX_PATH limits, fixed panic-hook deadlocks and UTF-8 boundary panics, offloaded blocking I/O off Tokio workers, and fixed SQLite hash recomputation, metadata FTS re-indexing, and atomic transactional cleanup.",
-          "Frontend Races, Filters & UX Fixes: Resolved PreviewPanel Rules-of-Hooks crashes, EditModal truncation clobbering, loadItems revision races, open-ended date filter bugs, Pinyin filter bypasses, native Ctrl+C hijacking, Collection decoupling, and 320x450 Mini ShareModal layout.",
-          "Structural Refactoring & -65.7% Main Bundle Reduction: Eliminated duplicate Rust lib/bin compilation and extracted core modules; fixed inverted React StrictMode, lazy-loaded secondary panels & release notes, and purged 94 dead files and unused crates, shrinking the main JS chunk from 1,170 kB to 403.5 kB.",
-          "Quality Gates & Collector Hardening: Achieved 100% zh-CN/en-US locale key parity with automated tests, expanded CSS style guard across all 40 stylesheets, enabled real checkJs typechecking on core modules, hardened Go Collector rate-limiting/auth/XFF/bounded workers, and upgraded CI/Release parity gates."
+          "Calibrated preview body textarea font size and line height for cleaner reading and editing.",
+          "Skipped duplicate quick-entity pills when previewing pure link items."
         ]
       }
     },
     {
-      "version": "0.7.14",
-      "publishedAt": "2026-12-12",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-14",
+      "version": "1.4.2",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "彻底根治划词复制向输入框误输字符 c 的顽疾，修复后台过夜静默消失等 8 项长驻稳定性隐患，并全面建成系统诊断体检、脱敏轮转日志、后台熔断降级、数据库自动备份与前端崩溃防线。",
-        "en-US": "Eradicated stray 'c' input in editable fields, fixed 8 overnight stability bugs, and added built-in System Diagnostics, redacted rotating runtime logs, background circuit breakers, pre-migration DB backups, and a frontend ErrorBoundary."
+        "zh-CN": "串行化界面偏好持久化并修复抽屉动画点击漏判，统一搜索框、输入框与内嵌表面质感。",
+        "en-US": "Serialized ui_prefs persistence, fixed drawer animation click misses, and unified input/surface styling."
       },
       "highlights": {
         "zh-CN": [
-          "默认零按键划词复制，彻底杜绝误输入字母 c：修复焦点空选区反转漏洞与 16 层 UIA 祖先链/懒加载重试；默认关闭模拟 Ctrl+C 兜底（可在设置中按需开启旧版/自绘应用兼容开关），并对可编辑输入框、活跃光标、双击与远程桌面实施硬熔断。",
-          "根除过夜后台静默消失与启动秒死：解除 WebView2 64MB V8 堆硬上限等极端内存限制；降级 Windows 进程名探测权限避免杀软/EDR 误杀；退出前先执行 SQLite WAL checkpoint 并关闭连接池，启动数据库与头恢复新增退避重试及单配置独立降级。",
-          "系统诊断体检与 7 天脱敏黑匣子日志：在「设置 > 数据与安全」新增健康检查面板（支持数据库完整性 quick_check、WAL 体积、内存占用、一键复制脱敏诊断报告与日志查看），同步接入 Windows SEH 捕获与前端 ErrorBoundary / 全局未捕获异常自动落盘。",
-          "后台链路隔离、全参数化 SQL 与自动备份：为聊天上下文采集、输入监控与 Collector 同步引入指数退避熔断器；全量检索过滤迁至参数化 QueryBuilder 并转义 LIKE 通配符；数据库架构升级前自动创建回滚备份（保留最近 2 份）并补齐全链路双平台 CI 自动化测试门禁。"
+          "串行化 ui_prefs 写盘，避免并发覆盖，并修复抽屉过渡动画期间点击丢失问题。",
+          "统一搜索框、行内/弹窗输入框、内嵌背景层及备注/菜单/粘贴队列交互提示。",
+          "升级 zbus 依赖以修复 RUSTSEC-2026-0724 安全公告，并收紧本地/CI 分级测试门禁。"
         ],
         "en-US": [
-          "Zero-Keystroke Copy-on-Select Default (No More Stray 'c'): Fixed the inverted empty-selection guard and expanded UIA ancestor traversal to 16 levels with lazy-tree retry; synthetic Ctrl+C fallback is now off by default (opt-in in Settings) with hard fuses for editable inputs, active carets, double-clicks, and remote sessions.",
-          "Eliminated Silent Overnight Exits & Startup Crashes: Removed the restrictive 64MB WebView2 V8 heap cap and aggressive memory pressure flags; downgraded Windows process inspection from PROCESS_VM_READ to PROCESS_QUERY_LIMITED_INFORMATION; added clean WAL checkpoint + pool close before exit, startup DB retries, and per-config fault isolation.",
-          "System Diagnostics Doctor & 7-Day Redacted Logs: Added a Diagnostics card in Settings > Data & Security (SQLite quick_check, WAL/DB size, memory summary, one-click redacted report copy, crash/runtime log viewer) backed by Windows SEH hooks, rotating redacted runtime.log, and a React ErrorBoundary + global error reporter.",
-          "Fault Isolation, Parameterized SQL & Auto Backup: Added exponential-backoff circuit breakers to chat context capture, input capture, and Collector sync; migrated search filtering to parameterized sqlx QueryBuilder with strict LIKE escaping; added automatic pre-migration DB backups (retaining latest 2) and full Windows + Frontend CI gates."
+          "Serialized ui_prefs persistence to prevent race overwrites and prevented click misses during drawer transitions.",
+          "Unified search wells, inline/modal inputs, inset surfaces, and note/context-menu/queue affordances.",
+          "Upgraded zbus to address RUSTSEC-2026-0724 and tuned tiered CI gates."
         ]
       }
     },
     {
-      "version": "0.7.13",
-      "publishedAt": "2026-11-26",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-13",
+      "version": "1.4.1",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "重构 Windows 底层钩子与剪贴板监听架构：划词复制改为按需动态挂载/卸载低级键鼠钩子，剪贴板监听升级为原生 WM_CLIPBOARDUPDATE 事件驱动，显著降低云桌面与终端安全管控误报及后台开销。",
-        "en-US": "Hardened Windows background listeners for lower security false positives and idle overhead: Copy-on-Select now mounts and unmounts low-level keyboard/mouse hooks strictly on demand, and clipboard monitoring switched from 30ms polling to native WM_CLIPBOARDUPDATE event-driven wakeups."
+        "zh-CN": "双态图片卡片、多行搜索高亮、AA 对比度文本令牌与圆角防火墙落地。",
+        "en-US": "Shipped two-state image cards, multiline highlights, AA contrast text tokens, and a radius firewall."
       },
       "highlights": {
         "zh-CN": [
-          "划词复制低级钩子按需挂载与即时卸载：默认关闭划词复制时不再常驻安装全局 WH_MOUSE_LL / WH_KEYBOARD_LL 钩子，设置页开关实时挂载或安全退出释放，应用退出时同步清理，大幅降低企业安全软件/EDR 误判风险。",
-          "剪贴板监听升级为原生 WM_CLIPBOARDUPDATE 事件驱动：建立独立 HWND_MESSAGE 消息专用窗口直接消费系统剪贴板更新通知，取代原 30ms 高频死循环轮询，并保留 3 秒轻量级兜底以兼容远程桌面与云电脑场景。",
-          "修复事件驱动下内部写入跳过竞态：在应用自身写入剪贴板期间保持跳过哨兵直至序列号落定，避免触发重复回捕。",
-          "加固 Win32 消息循环健壮性：统一将多处 GetMessageW 循环条件修正为返回值 > 0，消除远程桌面会话异常返回 -1 时的空转隐患。"
+          "优化图片卡片双态展示与多行检索关键词高亮。",
+          "校准 AA 对比度文本令牌、短促动效节奏，并通过自动化防火墙锁定圆角一致性。"
         ],
         "en-US": [
-          "On-Demand Low-Level Hook Lifecycle: Global WH_MOUSE_LL and WH_KEYBOARD_LL hooks are no longer installed at startup when Copy-on-Select is disabled, and now mount or cleanly unhook in real time when toggled or on app exit to reduce EDR/antivirus false positives.",
-          "Event-Driven WM_CLIPBOARDUPDATE Clipboard Listener: Replaced the 30ms polling loop with a dedicated HWND_MESSAGE window and custom WndProc handling WM_CLIPBOARDUPDATE directly, with a lightweight 3s fallback check for remote-desktop resilience.",
-          "Eliminated Self-Write Skip Race Condition: Preserved the in-flight skip sentinel throughout internal clipboard writes until the final sequence number settles, preventing self-triggered duplicate captures.",
-          "Hardened Win32 Message Loops: Updated GetMessageW loops across clipboard, hook, and foreground tracker threads to check > 0 so -1 errors on session anomalies exit cleanly instead of spinning."
+          "Refined two-state image cards and multiline search result highlights.",
+          "Calibrated AA contrast text tokens, crisp animations, and enforced consistent corner radii via automated tests."
         ]
       }
     },
     {
-      "version": "0.7.12",
-      "publishedAt": "2026-11-22",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-12",
+      "version": "1.4.0",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "全链路根治卡片双击无法复制与一键自动粘贴高频失灵：解除正文与备注区的双击误拦截、新增 Windows 前台窗口实时追踪与合法焦点移交，并升级防丢键自动粘贴注入引擎。",
-        "en-US": "End-to-end fix for broken card double-click copy and unreliable auto-paste: unblocked double-click on card text/note areas, added continuous Windows foreground window tracking with proper focus handoff, and hardened Left-Ctrl+V paste injection."
+        "zh-CN": "架构与响应速度里程碑：零 SQLite 热唤醒、40ms 检索、直接打字搜索、Ctrl+1..9 瞬贴与统一几何令牌。",
+        "en-US": "Architecture & latency milestone: zero-SQLite clean wakeup, 40ms search, type-to-search, Ctrl+1..9 quick paste, and unified tokens."
       },
       "highlights": {
         "zh-CN": [
-          "修复卡片文字区双击失效：将正文与备注区的局部划选规则从双击拦截白名单中解耦，在保留拖选局部文字能力的同时，双击卡片任意非按钮区域均可稳定触发整条复制与自动粘贴。",
-          "消除历史流与收藏区单击/双击冲突：重构单击预览与双击防抖兜底协同（统一 320ms 预览延迟 + 450ms 双击兜底 + 350ms 防双发去重），彻底解决 Mini 模式单栏预览抢焦点与 WebView2 微抖吞双击问题。",
-          "全场景外部窗口实时追踪：接入 Windows EVENT_SYSTEM_FOREGROUND 事件钩子与 Z-Order 兜底查找，无论通过快捷键、托盘、任务栏还是置顶侧边栏直接双击，均能准确锁定上一个活跃目标窗口。",
-          "重构焦点移交与自动粘贴注入：在隐藏 Qollect 前先合法移交前台权限并按最小化状态恢复目标窗口，置顶模式粘贴后改用 SW_SHOWNOACTIVATE 静默恢复绝不抢焦点；粘贴按键改用具体左 Ctrl、循环等待鼠标左键抬起并延长 30ms 滞后保持。"
+          "实现零 SQLite 洁净唤醒、40ms 搜索防抖与回车即贴、唤出直接打字搜索、Ctrl+1..9 瞬贴与缓存虚拟列表尺寸。",
+          "WM_HOTKEY 迁至 UI 线程并统一 HUD 生命周期代次，动画收紧至 75–90ms；引入 SystemIntegrationPort 并将 UiLayoutPrefs 统一收口至 SQLite app_config。",
+          "以精选 QollectAssets 替换全量 AllAssets，建立几何/字号设计令牌与共享弹窗/按钮原语，清理未维护的 macOS 桩代码。"
         ],
         "en-US": [
-          "Fixed Dead Double-Click on Card Text: Decoupled selectable text/note regions from card double-click ignore rules so partial drag selection still works while double-clicking anywhere on card content reliably triggers copy/auto-paste.",
-          "Eliminated Click vs Double-Click Collisions: Unified History Stream and Collection Board with a 320ms preview delay, 450ms double-click fallback, and 350ms deduplication, preventing single-pane Mini Mode preview and WebView2 micro-drags from swallowing double clicks.",
-          "Continuous External Window Tracking: Added a zero-polling Windows EVENT_SYSTEM_FOREGROUND hook with Z-order fallback so auto-paste always targets the true last active external window regardless of how Qollect was opened or pinned.",
-          "Hardened Focus Transfer & Paste Injection: Transfers foreground authority before hiding Qollect, restores pinned windows via SW_SHOWNOACTIVATE without stealing focus, waits for physical left-click release, and emits staged concrete VK_LCONTROL+V with a 30ms trailing hold."
+          "Delivered zero-SQLite clean wakeup, 40ms search with instant Enter paste, type-to-search, Ctrl+1..9 quick paste, and cached virtual row sizes.",
+          "Moved WM_HOTKEY to the UI thread with unified lifecycle epochs and crisp 75–90ms animations; added SystemIntegrationPort and unified UiLayoutPrefs in SQLite app_config.",
+          "Replaced AllAssets with curated QollectAssets, established geometry/type tokens with shared modal/button primitives, and removed unmaintained macOS stub code."
         ]
       }
     },
     {
-      "version": "0.7.11",
-      "publishedAt": "2026-11-22",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-11",
+      "version": "1.3.2",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "五层纵深防御重构 Windows 划词自动复制：引入 UI Automation 零按键直读选区与非文本控件拦截、移除危险的 AttachThreadInput 注入，并重构带实测校验的串行分段 Ctrl+C 引擎，彻底根治误触打出字符 c 顽疾。",
-        "en-US": "Overhauled Windows Copy-on-Select with 5-layer defense-in-depth: added zero-keystroke UI Automation selection reading and non-text chrome filtering, removed unsafe AttachThreadInput injection, and rebuilt a serialized, verified staged Left-Ctrl+C engine to eradicate accidental 'c' keystrokes."
+        "zh-CN": "恢复模块化内网 SMTP 邮件中继（设为不可删减核心能力），补齐中英文全量国际化与浅色矿物调色盘精修。",
+        "en-US": "Restored the modular intranet SMTP email relay, completed full bilingual zh/en i18n, and polished the light mineral palette."
       },
       "highlights": {
         "zh-CN": [
-          "Windows UI Automation 零按键直读选区与控件拦截：在 Chrome、Edge、VS Code、新版记事本、Word 与 Electron 等现代应用中优先通过 UITextPattern 直接读取选中文本写入剪贴板（0 模拟按键），并自动过滤密码框、滚动条、标题栏、滑块、标签页与无选区空操。",
-          "根除 Win32 修饰键丢态根因：彻底移除 AttachThreadInput 改用无侵入 GetGUIThreadInfo 探测原生焦点与移动/菜单状态；修复底层键盘钩子 LLKHF_INJECTED 位掩码误判，并将管理员进程识别权限改为 PROCESS_QUERY_LIMITED_INFORMATION 补全远程桌面/虚拟机黑名单。",
-          "全时键盘打断与精准手势门禁：任何物理按键均立即取消等待期内的复制任务，杜绝“选完即打字”时撞车输入法；强化窗口未移动/客户区边界/光标形态校验与短促干净单击判定，过滤拖窗口、拖滚动条与双击非文本区域误触发。",
-          "串行化实测校验分段按键兜底：仅在非原生且无 UIA 桥接的遗留应用中互斥串行触发，按下具体左 Ctrl（VK_LCONTROL）后实测确认系统修饰态生效、焦点未变且无新输入才发 C 键，并增加 30ms 滞后保持与 RAII 防卡键保护，杜绝退化成裸 c。"
+          "恢复模块化内网办公 SMTP 邮件中继（TLS / STARTTLS / 无加密、RFC 2387 CID 内嵌图片）并写入架构防火墙防误删。",
+          "HUD、设置页、托盘菜单与错误提示全面接入中英文国际化，并建立零漏译棘轮校验。",
+          "精修浅色主题亮度层级、元数据字号、顶栏与搜索高亮，拆分 ai/ 与 settings/actions 模块。"
         ],
         "en-US": [
-          "Zero-Keystroke UI Automation Selection Reading: Directly reads selected text via UITextPattern in Chrome, Edge, VS Code, Notepad, Word, and Electron apps with zero synthetic keystrokes, while filtering out password fields, scrollbars, titlebars, sliders, tabs, and confirmed empty selections.",
-          "Eliminated Win32 Modifier Drop Root Causes: Replaced intrusive AttachThreadInput with GetGUIThreadInfo to inspect focus and move/menu states safely; fixed the KBDLLHOOKSTRUCT LLKHF_INJECTED flag bitmask bug and switched process inspection to PROCESS_QUERY_LIMITED_INFORMATION with expanded RDP/VM exclusions.",
-          "Real-Time Typing Cancellation & Strict Gesture Gates: Any physical keystroke immediately aborts pending copy tasks to prevent collisions during select-then-type workflows; added window rect stability, client-area bounds, cursor checks, and clean click validation.",
-          "Serialized Verified Staged Ctrl+C Fallback: Guarded fallback injection with a mutex lock, concrete VK_LCONTROL scan codes, pre-C OS modifier state verification, a 30ms trailing Ctrl hold for async/IME consumers, and an RAII release guard."
+          "Restored the modular intranet SMTP email relay (TLS / STARTTLS / none, RFC 2387 CID inline images) locked by an architectural guardrail.",
+          "Completed full zh/en localization across HUD, Settings, tray menus, and errors with a zero-leak ratchet.",
+          "Refined light theme luminance hierarchy, metadata scale, top bar, and search highlights; modularized ai/ and settings/actions."
         ]
       }
     },
     {
-      "version": "0.7.10",
-      "publishedAt": "2026-11-15",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-10",
+      "version": "1.3.1",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "彻底根除全局样式碰撞导致的弹窗大面积空白与文字截断缺陷、打通详情预览页（含 Mini 模式单栏）F2 备注编辑闭环，并实现物理卡片零间距贴合。",
-        "en-US": "Eradicated popover CSS class collisions that caused full-height blank gaps and truncated footer hints, unlocked global F2 shortcut support inside PreviewPanel (including single-pane Mini Mode), and tightened physical card bounding alignment."
+        "zh-CN": "新增 AI 视觉 OCR 引擎，加固 Alt+X 前台激活与窗口尺寸原子缩放。",
+        "en-US": "Added AI Vision OCR engine, hardened Alt+X foreground activation, and fixed atomic window resizing."
       },
       "highlights": {
         "zh-CN": [
-          "根除全局 CSS 类名污染：将轻量弹窗所有类名完整升级为 .quick-note-popover-* 隔离作用域，彻底摆脱全局 .quick-note-card 继承导致的 100vh 高度拉满大面积空白与 100vw 布局溢出，右侧快捷键“取消”提示完整呈现且带有舒适呼吸间距。",
-          "详情预览页与 Mini 模式打通 F2 闭环：修复在 Mini 模式下单击卡片进入单栏详情预览后 F2 快捷键失灵的断层问题，无论桌面端还是 Mini 模式，在预览页随时按 F2 即可直接展开并聚焦底部备注输入区，Ctrl+Enter 秒级落库。",
-          "卡片物理外框像素级对齐：历史流弹窗定位算法直接下探锚定 .compact-card 真实节点，彻底剥离虚拟列表行的 rowGap 底部外边距干扰；移除原生 scrollIntoView 规避视口错位，使弹窗上下紧密贴合卡片边缘。"
+          "新增 AI 视觉 OCR 引擎（默认可复用主 AI 接口配置）。",
+          "加固 Alt+X 前台激活与确定性显隐切换逻辑，修复 Normal 宽度钳位与原子缩放裁剪。",
+          "移除常驻底部快捷键提示条（改为 ? / F1 与设置页查看），并在筛选下拉与标签选择器排除纯 AI 自动标签。"
         ],
         "en-US": [
-          "Complete CSS Namespace Isolation: Fully namespaced popover classes under .quick-note-popover-*, eliminating global class inheritance that caused a full-screen 100vh blank gap and 100vw overflow; footer shortcut hints are now cleanly padded without truncating the Cancel button.",
-          "Unlocked F2 in PreviewPanel & Mini Mode: Fixed the dead F2 shortcut issue when drilling down into item details in single-pane Mini Mode; pressing F2 inside PreviewPanel now seamlessly activates and focuses the note textarea with Ctrl+Enter save support.",
-          "Pixel-Snug Physical Card Alignment: Refined History Stream anchor computation to target .compact-card directly, stripping out rowGap padding interference and removing native scrollIntoView to prevent layout displacement."
+          "Added an AI Vision OCR engine reusing main AI credentials by default.",
+          "Hardened Alt+X foreground activation and deterministic toggle-hide behavior, and fixed Normal width clamping and atomic resize clipping.",
+          "Removed the permanent bottom key-hint bar (kept in ? / F1 and Settings) and excluded AI-only tags from filter dropdowns."
         ]
       }
     },
     {
-      "version": "0.7.9",
-      "publishedAt": "2026-11-15",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-9",
+      "version": "1.3.0",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "全面打通历史流全场景 F2 盲操编辑、消除弹窗几何悬空与动画撕扯缺陷、实现关闭后搜索框焦点无缝归还，并支持卡片别名胶囊直点交互。",
-        "en-US": "Unlocked full F2 shortcut support across History Stream, eradicated popover floating gaps and CSS animation jitter with snug positioning, enabled auto focus restoration on dismiss, and added direct click interactions for alias tags."
+        "zh-CN": "完成四层单向硬边界隔离与单文件行数收口，补齐 JSON 备份、CF_HTML SourceURL 与四态托盘图标。",
+        "en-US": "Completed strict 4-crate architectural boundaries and <1,000 LOC splits; added JSON backup, CF_HTML SourceURL, and 4-state tray icons."
       },
       "highlights": {
         "zh-CN": [
-          "历史流搜索框态与浏览态 F2 全覆盖：彻底修复搜索框聚焦时输入事件对 F2 的阻断短路缺陷，无论光标位于搜索框打字、卡片列表方向键浏览还是鼠标聚焦卡片，随时按下 F2 均能毫秒级定位目标卡片呼出快速编辑。",
-          "弹窗物理定位容器与动画解耦：将快速备注彻底重构为外层 positioner 与内层 card 分离架构，根除 CSS 关键帧 transform 强行覆写内联定位导致的弹窗瞬移抽搐。",
-          "严丝合缝的卡片紧密贴合几何算法：重构视口碰撞翻转计算，彻底消灭旧版向上翻转减去 170px 造成的 80px 悬空虚空，实现上下翻转均保持与卡片 6px 的紧凑间距，并针对历史流整行卡片智能内缩 8px 对齐内容。",
-          "零延迟即时聚焦与关闭自动归还焦点：改用 requestAnimationFrame 单帧对齐即时聚焦与文本全选；弹窗回车保存、Esc 取消或失焦关闭后，光标瞬间无缝归还给搜索框末尾，保障键盘盲操心流连贯。",
-          "卡片别名胶囊直点编辑：历史流与收藏看板中的别名与备注标签均增设 pointer 悬停高亮与单击事件，鼠标轻点别名胶囊亦可直接就地呼出快速备注编辑。"
+          "将 qollect-gpui 隔离在 presenter 门面之后，解除 qollect-host 对 core 的反向依赖，全仓生产文件收口至 1,000 非测试行以内。",
+          "补齐 JSON 导入/导出备份、CF_HTML SourceURL 提取、撤销提示、四态托盘图标与中键快捷手势。",
+          "迁移通用 controls 至 gpui-component 并清理冗余旧模块。"
         ],
         "en-US": [
-          "Full History Stream F2 Shortcut Coverage: Fixed the input event blocking bug in SearchBar, enabling instant F2 note editing regardless of whether focus is inside the search box, in the card list, or on a clicked item.",
-          "Decoupled Positioning and CSS Card Animation: Restructured the quick note popover into separate positioner and card elements, completely eliminating transform keyframe overrides that caused awkward screen shifts.",
-          "Snug Adaptive Card Anchoring: Rebuilt boundary flip logic to eliminate the 80px gap caused by hardcoded offsets, ensuring consistent 6px spacing both above and below cards with an 8px inset alignment.",
-          "Instant Focus & Zero-Friction Flow Retention: Switched to requestAnimationFrame for instant text selection without flicker; automatically restores keyboard focus to the search input upon popover dismissal.",
-          "Direct Click on Alias Pills: Added cursor pointers and click listeners to alias/note badges across both History Stream and Collection Board for 1-click in-place editing."
+          "Isolated qollect-gpui behind presenter facades, decoupled qollect-host from core, and split all production files under 1,000 non-test lines.",
+          "Added JSON backup import/export, CF_HTML SourceURL extraction, undo toast, 4-state tray icons, and middle-click gestures.",
+          "Adopted gpui-component controls and removed redundant legacy modules."
         ]
       }
     },
     {
-      "version": "0.7.8",
-      "publishedAt": "2026-11-15",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-8",
+      "version": "1.2.0",
+      "publishedAt": "2026-12-29",
       "summary": {
-        "zh-CN": "深度激活收藏区资产效能：重构触碰置顶与高频自然沉淀、打通别名四级精准打分与首位回车秒贴、支持 Tab 无缝穿梭视图，并落地 F2 就地轻量备注入库浮层。",
-        "en-US": "Overhauled Collection & Alias UX: introduced usage-driven auto-promotion for favorites, 4-tier exact alias scoring with instant Enter paste, Tab-based zero-mouse view switching, and F2 in-place quick note popovers."
+        "zh-CN": "统一响应式布局、真实透明度控制、零依赖 FTS5 与 R2 静默自动更新器。",
+        "en-US": "Unified responsive layout, true glass opacity, zero-dep FTS5, and silent R2 updater."
       },
       "highlights": {
         "zh-CN": [
-          "收藏区使用频次自然自愈沉淀（touch 机制）：重构 SQLite 与前端内存中收藏项的排序演化逻辑，卡片在被取用、复制或自动粘贴时，原子重置 favorite_order 晋升首位并顺推后续项，高频常用资产自动浮动在收藏看板顶部。",
-          "别名与备注独立召回与四级精准打分：在 SQLite FTS 基础上开辟独立 user_note LIKE 召回链路，彻底解决无空格与短符号别名漏检；建立“精确命中 > 前缀命中 > 包含命中 > 普通模糊”四级打分体系，输入别名命中即置顶，按下 Enter 直接上屏。",
-          "零鼠标双向视图极速穿梭（Tab 盲操）：在搜索框处于空字符状态下，按下 Tab 键即时在「历史流」与「收藏看板」之间往返切换；在卡片列表键盘导航态下按 Tab 同样触发切换并将焦点自动吸附至搜索框，实现纯键盘无缝流转。",
-          "F2 就地轻量备注入库浮层（QuickNotePopover）：彻底废弃全屏阻断式 EditModal 大弹窗，支持在卡片聚焦态按 F2 或右键菜单直达就地单行输入浮层；具备视口碰撞检测与自动选中文本，Enter 毫秒级乐观落库，Esc 安全取消。"
+          "落地统一响应式布局与真实透明窗口调控，移除重型旧依赖并改用零依赖 SQLite FTS5 检索。",
+          "接入 dl.zongqir.com 静默自动更新检查与流式 SHA-256 校验，清理旧版冗余分支。"
         ],
         "en-US": [
-          "Usage-Driven Auto-Promotion for Favorites (Touch Mechanism): Re-engineered SQLite favorite_order updating upon item retrieval or pasting, automatically promoting frequently used cards to the top of Collection Board while sequentially pushing back preceding items.",
-          "Dedicated Note Recall & 4-Tier Exact Scoring: Introduced a specialized SQL LIKE pathway for user_note to eliminate tokenization misses on compact aliases; enforced a 4-tier ranker (Exact > Prefix > Substring > Fuzzy) ensuring exact aliases take the top slot and paste instantly via Enter.",
-          "Zero-Mouse Bidirectional View Hopping (Tab Shortcut): Pressing Tab in an empty search box instantly alternates between History Stream and Collection Board; pressing Tab while navigating cards also switches views and refocuses the search bar for continuous keyboard flow.",
-          "In-Place Quick Note Popover (F2 Shortcut): Replaced the heavyweight EditModal with a compact, single-line QuickNotePopover; press F2 or use the context menu on any card to edit aliases/notes with viewport boundary detection, Enter to save optimistically, and Esc to dismiss."
+          "Shipped unified responsive layouts, real window opacity controls, and zero-dependency SQLite FTS5 search.",
+          "Added silent auto-update checks against dl.zongqir.com with streaming SHA-256 verification and cleaned up legacy branches."
         ]
       }
     },
     {
-      "version": "0.7.7",
-      "publishedAt": "2026-11-14",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-7",
+      "version": "1.1.0",
+      "publishedAt": "2026-12-28",
       "summary": {
-        "zh-CN": "新增物理顺序死锁模式（Freeze Order Mode），彻底解决置顶面板连续粘贴多字段时卡片意外置顶跳移痛点，配合 Alt+L 快捷键、独立锁图标与醒目状态胶囊保障 100% 几何稳定性。",
-        "en-US": "Introduced Physical Order Lock Mode to completely eliminate layout shifts and accidental top-bumping during sequential multi-field pasting, featuring an Alt+L shortcut, dedicated TitleBar lock toggle, and persistent visual status capsule."
+        "zh-CN": "首个原生 Rust + GPUI Windows 安装包正式发布：零 WebView2、Inno Setup 免 UAC 安装、四维标签体系与就地转换。",
+        "en-US": "First native Rust + GPUI Windows installer release: zero WebView2, zero-UAC Inno Setup, 4D tag system, and in-place smart transforms."
       },
       "highlights": {
         "zh-CN": [
-          "物理顺序死锁模式（Freeze Order Mode）：在标题栏引入显式锁定切换按钮（Lock/Unlock），并绑定全局与窗口级快捷键 Alt+L（macOS 为 Option+L），一键在“自由重排”与“物理顺序死锁”之间无缝切换。",
-          "点击与连续粘贴绝对几何静止：锁定状态下点击或自动粘贴卡片时，前端彻底拦截 mergeUniqueById 时间重排，仅在卡片内部触发微反馈打勾，卡片在 DOM 中的物理索引与屏幕绝对坐标纹丝不动。",
-          "Rust 后端短路防抖（skip_touch）：向 copy_item 底层注入 skip_touch 参数，锁定时直接绕过数据库 touch() 操作，不改动 SQLite updated_at 时间戳，根除窗口重新聚焦导致的迟发性跳排。",
-          "醒目视觉横幅与防呆生命周期：锁定激活时，在历史流顶端滑出专属紧凑胶囊条提示，支持单机任意位置一键解除锁定；采用会话级内存管理，窗口彻底退出重启后自动复原为未锁定状态，兼顾高频效率与防遗忘安全。"
+          "建立独立 GitHub Actions 发版流水线（release-gpui.yml），产免 UAC 的 Inno Setup 安装包并内嵌图标与版本信息。",
+          "实现不关窗就地智能转换预览、图标优先的紧凑 HUD、四维标签体系（Tag Picker、AND/OR 组合筛选、#tag 查询）。",
+          "恢复 AI 助手弹窗与一键自动打标，支持历史卡片行内标签/备注点击与近期搜索胶囊。"
         ],
         "en-US": [
-          "Physical Order Lock Mode: Added a dedicated lock/unlock toggle in TitleBar and registered global/window shortcut Alt+L (Option+L on macOS) to seamlessly switch between fluid sorting and frozen layout.",
-          "Absolute Geometric Stability on Click/Paste: While locked, copying or auto-pasting cards completely halts mergeUniqueById re-sorting, ensuring cards remain at their exact screen coordinates and DOM positions without shifting under cursor.",
-          "Rust Backend Short-Circuit (skip_touch): Injected skip_touch parameter into copy_item commands, bypassing database touch() calls and freezing SQLite updated_at timestamps to eliminate delayed jumps upon window focus.",
-          "Prominent In-Stream Capsule & Fail-Safe Lifecycle: Displayed a dedicated frosted lock capsule banner above history stream with one-click unlock; backed by session-scoped state that resets upon application restart to prevent accidental long-term lockouts."
+          "Launched the dedicated release-gpui.yml pipeline shipping zero-UAC Inno Setup Windows installers with embedded icon and version metadata.",
+          "Delivered non-closing in-place smart transform previews, an icon-first slim HUD, and a 4D tag system (Tag Picker, AND/OR facets, #tag query).",
+          "Restored the AI Assistant modal with one-click auto-tagging, inline clickable tags/notes, and recent search chips."
         ]
       }
     },
     {
-      "version": "0.7.6",
-      "publishedAt": "2026-11-14",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-6",
+      "version": "0.8.4",
+      "publishedAt": "2026-12-19",
       "summary": {
-        "zh-CN": "彻底根治划选复制意外打字覆写顽疾，筑牢密码管理器敏感忽略安全防线，引入原始像素矩阵去重与时间刷新置顶，并落地大文本 50KB 前端渲染降级门禁。",
-        "en-US": "Completely resolved accidental character overwrite in copy-on-select, integrated password manager sensitive clipboard exclusion, introduced raw pixel matrix deduplication with touch-to-top, and enforced a 50KB rendering truncation gate for massive text blocks."
+        "zh-CN": "【旧版 Tauri / WebView2 归档】legacy-tauri-final 最终归档版本，不再活跃维护；新用户请下载 GPUI 原生版。",
+        "en-US": "[Legacy Tauri / WebView2 Archive] Final archived legacy-tauri-final release; no longer maintained. New users should install the native GPUI edition."
       },
       "highlights": {
         "zh-CN": [
-          "划选复制稳定性根治：增加终端进程黑名单彻底杜绝 SIGINT 中断退出；引入 Win32 原生 Scintilla 与 Edit 控件 WM_COPY 消息直发，0 物理按键模拟，彻底终结打出字符 C 覆盖选中文字的顽疾；采用 4 按键原子 SendInput 消除输入法竞争，提升拖拽判定阈值至 12px 过滤微手抖。",
-          "密码管理器敏感数据防泄露：自动嗅探 Clipboard Viewer Ignore 与 ExcludeClipboardContentFromMonitor 标记，1Password、Bitwarden、KeePass 等密码凭据正常使用但绝不落盘持久化，提供前端独立配置开关。",
-          "卡片局部划选与右键文本清洗工具链：卡片文本解除限制支持任意片段自由划选；卡片右键菜单动态暴露 0ms 纯文本清洗工具链（合并硬换行、格式化 JSON、净化 URL 参数等），一键清洗并写入剪贴板。",
-          "图片原始像素矩阵去重与时间更新置顶：建立基于原始 RGBA 像素矩阵的统一 Blake3 哈希，跨截图、浏览器复制与本地图片实现 100% 确定性去重；落盘前短路查库，彻底消灭孤儿图片垃圾落盘；新增“连续重复项折叠与更新置顶”开关。",
-          "大文本 50KB 渲染降级门禁：在历史流卡片与预览面板硬性加入 50KB 截断门禁，超长文本默认渲染前 2000 字符，配合毛玻璃胶囊折叠横条与按需展开，彻底杜绝超大 SQL Dump / 日志造成的 DOM 重排卡死与语法高亮主线程冻结。"
+          "该版本为 Tauri + React + WebView2 架构的最后一次发布（仅保留旧客户端更新清单兼容性）。",
+          "后续所有功能演进与性能修复均在 Rust + GPUI 原生版（gpui-v1.x）持续交付。"
         ],
         "en-US": [
-          "Rock-Solid Copy-on-Select: Added terminal process exclusion to prevent SIGINT crashes; introduced native Win32 WM_COPY messaging for Scintilla and Edit controls with 0 simulated keystrokes, completely eradicating accidental 'C' overwrites; utilized atomic 4-event SendInput arrays and raised drag threshold to 12px.",
-          "Password Manager Sensitive Data Exclusion: Automatically sniffs Clipboard Viewer Ignore and ExcludeClipboardContentFromMonitor flags, seamlessly passing passwords and 2FA tokens through system clipboard while strictly preventing SQLite persistence.",
-          "Partial Card Text Selection & 0ms Text Transform Menu: Allowed free partial text selection on history cards with drag conflict immunity; dynamically exposed 0ms instant text transforms (unwrap hard linebreaks, prettify JSON, sanitize URLs) directly in card context menus.",
-          "Raw Pixel Matrix Image Deduplication & Touch-to-Top: Unified Blake3 image hashing across containers using decoded RGBA pixel matrices, eliminating duplicate cards across screenshots, browser copies, and local files; short-circuited database lookup before disk write to prevent orphan file accumulation.",
-          "50KB Frontend Rendering Truncation Gate: Enforced a 50KB render gate in history stream cards and preview panels, truncating massive text blocks to 2000 characters by default with frosted capsule expand bars, safeguarding 60fps frame rate against giant SQL dumps or log files."
-        ]
-      }
-    },
-    {
-      "version": "0.7.5",
-      "publishedAt": "2026-11-08",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-5",
-      "summary": {
-        "zh-CN": "彻底剥离 AI 助理顶栏伪药丸标签与刺眼塑料亮蓝，动作胶囊全面升级为高级 Solid Contrast 反色实体体系，统一 Bot 视觉符号并修复幽灵变量透明度缺陷。",
-        "en-US": "Overhauled AI Assistant Workspace with native header typography, solid contrast pill active states, unified Bot branding, and eliminated phantom CSS variables causing background transparency bleed."
-      },
-      "highlights": {
-        "zh-CN": [
-          "顶栏去标签化与符号统一：彻底拔除顶栏“AI 助手”蓝色假药丸外壳，恢复原生 Typography 标题排版；统一对齐外部入口的 Bot 矢量微标，终结图标割裂与心形碎星违和感。",
-          "动作胶囊 Solid Contrast 质感升级：取缔“核心要点 / 整理润色”等动作被选中时浑浊刺眼的塑料亮蓝底与发光外阴影，全面升级为黑白/反色实体胶囊体系，点击反馈沉稳干脆，极具科技高级感。",
-          "初态纯净无假激活：面板打开时动作列表保持干净素雅的中性常态，杜绝首项在未执行前强行染蓝假高亮的视觉困扰。",
-          "空状态中性微光底座：移除界面正中突兀的 50px 浅蓝大圈，升级为柔和通透的中性微边框底座与清晰辅助排版。",
-          "根除幽灵 CSS 变量：全面替换未声明的 --surface-primary 等变量为系统标准令牌，恢复根容器实底支撑，彻底解决底色泛白穿透与字体发虚。"
-        ],
-        "en-US": [
-          "Native Header Typography & Unified Bot Branding: Stripped out the tacky blue pill shell from the header title, restoring crisp desktop-grade typography paired with a cohesive Bot icon aligned with the preview panel entrance.",
-          "Solid Contrast Pill Active States: Replaced cheap plastic neon blue fills and glowing shadows on active chips (like Core Points & Polish) with sleek, high-contrast solid monochrome capsules for a professional, distraction-free aesthetic.",
-          "Clean Initial State Without False Highlights: All action chips remain in a quiet, neutral state upon launch, ending the jarring behavior of auto-highlighting the first item in bright blue before execution.",
-          "Subtle Neutral Empty State: Replaced the garish 50px blue ring with a soft, frosted neutral pedestal and harmonious secondary typography.",
-          "Eliminated Phantom CSS Variables: Replaced undeclared --surface-primary variables with compliant design tokens, ensuring solid opaque background protection and eliminating blurry translucent text rendering."
-        ]
-      }
-    },
-    {
-      "version": "0.7.4",
-      "publishedAt": "2026-11-08",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-4",
-      "summary": {
-        "zh-CN": "取缔死板水泥灰与前置装饰符号，标签全面升级为微晶通透胶囊体系，回归 Typography 纯文本排版，视觉焦点严格收敛于用户自定义主题强调色。",
-        "en-US": "Replaced flat slate gray and decorative icons with frosted crystal translucent capsules, restoring typography-first purity while strictly preserving the user's custom accent color."
-      },
-      "highlights": {
-        "zh-CN": [
-          "彻底拔除多余前置符号：全量剔除卡片标签与预览面板摘要内部的 Sparkles 矢量小图标，杜绝密集碎小图标切碎阅读视线，回归 Typography-first 纯净文本排版。",
-          "微晶通透胶囊质感（Frosted Crystal）：以极淡半透明薄雾（深色 5.5%、浅色 4%）与晶体微光边框替代死板不透明水泥灰，配合毛玻璃模糊与 19px 极纤圆角，彻底消除灰块的禁用态压抑感。",
-          "唯一视觉焦点法则：标签、类型与来源元数据自然退入背景，全界面唯一高光主角严格锁定为用户自定义的主题强调色（红/蓝等），选中态与核心操作同频联动。",
-          "全局元信息胶囊风格对齐：预览面板 AI 摘要与标签筛选下拉菜单徽标全量同步微晶设计令牌，整体视觉轻盈通透、呼吸感一致。"
-        ],
-        "en-US": [
-          "Eliminated Decorative Icons: stripped out all Sparkles vector icons inside item tags and preview summaries, ending visual clutter that disrupted the reading flow and restoring clean typography-first text.",
-          "Frosted Crystal Translucent Capsules: replaced opaque flat slate gray with airy translucent mist (5.5% in dark, 4% in light) and subtle crystalline borders, utilizing background blur and ultra-slim 19px pill geometry to erase disabled-like heaviness.",
-          "Strict Single Hero Accent Rule: all metadata badges recede gracefully into the backdrop, leaving the spotlight strictly on the user's custom accent color (red, blue, etc.) for selected tags and primary actions.",
-          "Unified Global Capsule Styling: preview panel AI summaries and tag filter dropdown badges are fully aligned with the frosted crystal design tokens for cohesive, breathable desktop aesthetics."
-        ]
-      }
-    },
-    {
-      "version": "0.7.3",
-      "publishedAt": "2026-11-08",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-3",
-      "summary": {
-        "zh-CN": "彻底取缔紫色与粗暴大色块设定，标签全面重构为轻量通透的高级中性微胶囊，AI 微标灵动静默，界面唯一视觉主角色系彻底归还用户自定义强调色。",
-        "en-US": "Completely eliminated intrusive purple blocks; overhauled all tags into refined, lightweight neutral capsules with quiet Sparkles icons, returning the visual focus entirely to the user's chosen accent color."
-      },
-      "highlights": {
-        "zh-CN": [
-          "拔除紫色主色系与抢戏色块：彻底取消将深紫罗兰与深石板灰作为实色主基调的错误设定；卡片标签与来源、类型统一收敛进素雅克制的中性暗调微质感与细边框体系，绝不在内容区争抢视觉注意力。",
-          "AI 标签轻量灵动化：保留纤细精致的 Sparkles 矢量微标，字色与外框随中性胶囊呼吸感呈现，安静服务于快速定位，杜绝调色盘污染。",
-          "全局唯一主角色系统一：界面高亮与激活焦点严格受控于用户自定义的主题强调色（红/蓝等），选中标签与核心操作同频联动，告别红配紫的违和杂乱感。",
-          "预览面板 AI 摘要同步中性化：由突兀实色块降级为与底部时间、来源浑然一体的极简中性胶囊，保持纯净内敛的高级工具质感。"
-        ],
-        "en-US": [
-          "Eliminated Jarring Purple Blocks: stripped out intrusive solid purple and dark slate badges; all tags, sources, and types are unified into an understated, lightweight neutral capsule aesthetic with subtle borders, eliminating visual clutter in card streams.",
-          "Quiet & Refined AI Badges: preserved the delicate Sparkles vector micro-icon while aligning the badge shell and text with the neutral capsule palette for effortless glancing without rainbow distractions.",
-          "Single Unified Accent Focus: interactive highlights and selected tags strictly follow the user's configured accent color (e.g. red, blue), ending jarring clashing combinations like red against purple.",
-          "Neutralized Preview AI Summary: transformed the preview summary from a heavy block into a minimalist neutral pill that seamlessly blends with the surrounding metadata stream."
-        ]
-      }
-    },
-    {
-      "version": "0.7.2",
-      "publishedAt": "2026-11-08",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-2",
-      "summary": {
-        "zh-CN": "取缔突兀紫色与深灰大色块，标签全面回归轻量通透的高级中性微胶囊，界面视觉焦点彻底收敛至用户自定义强调色；预览面板 AI 摘要升级为极简中性胶囊；全面夯实 AI 助手防误触穿透、下拉截断与主题色自热。",
-        "en-US": "Overhauled tags into refined lightweight neutral capsules, eliminating jarring purple and dark blocks to keep visual focus strictly on user accent colors; streamlined preview AI summary and hardened workspace interactions."
-      },
-      "highlights": {
-        "zh-CN": [
-          "轻量高级中性微胶囊体系（Refined Neutral Tags）：彻底拔除深紫色、深灰等抢戏大色块，标签整体回归素雅克制的中性暗调微质感与细边框；AI 标签以灵动精致的矢量微标（Sparkles）静默标示，来源与类型统一收敛，界面唯一的主色调完全归还给用户自定义的强调色（红/蓝等）。",
-          "预览面板 AI 摘要质感升级：剔除原先硬编码的操作系统原生 💡 黄灯泡，升级为精致矢量微标与极简中性药丸胶囊，在 mini 模式下自适应文本截断，浑然融入底部元数据流。",
-          "AI 助手防误触穿透与表单保护：在工作区与 Prompt 编辑弹窗增加根层事件隔离与未保存脏数据二次确认，彻底解决编辑提示词点偏导致整个工作区缩退消失的问题。",
-          "交互与布局细节打磨：修复“管理动作”下拉菜单被容器截断的显示缺陷；预设动作用语全面优化为更通俗的人话（核心要点、整理润色、大白话解释）；底部操作按钮全量升级为药丸胶囊风格，铅笔编辑图标支持 Hover 显隐与右键一键呼出。",
-          "主题色冷启动防闪烁：引入强调色本地持久化自热缓存，彻底消除非默认主题色在应用初次渲染时红变蓝的短暂闪烁。"
-        ],
-        "en-US": [
-          "Refined Neutral Capsule Tag System: eliminated jarring solid purple and heavy slate blocks; all metadata badges now adopt a restrained, lightweight neutral capsule aesthetic with subtle borders. AI tags are indicated solely by a crisp Sparkles vector icon, returning the spotlight entirely to the user's accent color.",
-          "Minimalist Preview AI Summary: replaced the orphan system 💡 emoji with a unified Lucide Sparkles vector icon and clean neutral pill capsule, supporting graceful single-line ellipsis in mini window mode.",
-          "AI Assistant Accidental Dismissal Guard: isolated root click events and added unsaved-changes protection to prevent the entire AI workspace from abruptly folding when clicking outside active prompt inputs.",
-          "Polished Actions & Dropdown Navigation: fixed action management dropdown clipping caused by container overflow, adopted natural preset naming, and upgraded workspace action buttons to modern rounded pills with hover-reveal edit triggers and right-click shortcuts.",
-          "Instant Accent Color Hydration: added local storage cache pre-warming to eliminate flash-of-default-blue on startup when using custom accent colors (e.g. red)."
-        ]
-      }
-    },
-    {
-      "version": "0.7.1",
-      "publishedAt": "2026-11-08",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-1",
-      "summary": {
-        "zh-CN": "AI 助手重构革新：彻底告别深层夹缝与固定死板的通用写作模板，上线全屏覆盖式智能工作台；动作显示名称与提示词全面解耦，支持自由增删与实时编辑，单行防膨胀滑动轨道完美适配迷你模式。",
-        "en-US": "Overhauled AI Assistant: replaced cramped nested drawer with a dedicated full-bleed workspace; decoupled action names and prompts with full customization and editing, and introduced single-row scrollable pill track tailored for mini mode."
-      },
-      "highlights": {
-        "zh-CN": [
-          "全屏覆盖式智能工作台（Full-Bleed Workspace）：点击 AI 助手时彻底覆盖右侧预览面板（替换原导航、标签栏与操作栏），高度 100% 垂直释放，告别上下夹击的压抑感，专注智能处理与结果呈现。",
-          "动作契约全面解耦与自定义（Custom Actions & Prompts）：彻底抛弃语气、长度等繁琐配置表单，将动作解耦为『显示名称 + 提示词』；用户可对任意按钮就地查看和修改 Prompt，支持新建专属自定义动作或恢复预设。",
-          "回归剪贴板真实高频场景：淘汰通用写作套话模板，默认收敛为 3 大高频刚需预设——『白话省流』（1~3句通俗白话直击结论）、『理清清单』（剔除废话整理 Markdown 待办要点）、『去水规整』（消除口语重复、语气词与断句错字）。",
-          "单行横滑轨道防膨胀设计：操作轨道物理高度严格锁定在 42px，采用单行平滑横向滚动，彻底阻断按钮增多带来的纵向挤压，在 Mini 模式（320x450）下依然保持大面积结果画布展示。",
-          "闭环落地操作：提供一键复制结果、就地替换当前卡片（同步持久化 SQLite 与全局 Store）以及另存为新剪贴板项三大快速出口。"
-        ],
-        "en-US": [
-          "Full-Bleed Dedicated Workspace: clicking AI Assistant now overlays the entire preview panel, hiding redundant headers and tag bars to maximize vertical canvas space for seamless output.",
-          "Decoupled Action Names & Prompts: removed tedious tone and length form controls; actions are now decoupled into custom display names and prompts, allowing users to inspect, edit, add, or delete prompts inline.",
-          "Clipboard-Native Default Presets: replaced generic drafting templates with 3 high-leverage presets: TL;DR (1-3 plain sentences delivering core conclusions), Action List (clean Markdown bullet points without filler), and Clean Text (removes spoken filler words, repairs broken line breaks, and polishes prose).",
-          "Anti-Expansion Single-Row Pill Track: track height is strictly locked at 42px with horizontal scrolling, preventing button proliferation from wrapping and eating up screen estate in Mini mode (320x450).",
-          "Complete Result Actions: instant one-click copy, replace original card in-place (updating SQLite and UI state), or save as a new clipboard record."
-        ]
-      }
-    },
-    {
-      "version": "0.7.0",
-      "publishedAt": "2026-11-08",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-7-0",
-      "summary": {
-        "zh-CN": "预览画卷体验重磅革新：全面告别多重卡片嵌套与沉重边框线条，上线顶底贯通一体化画卷；集成 9 大开发者高频文本转换规则与 YAML 生态支持，彻底修复终端 ~200 幽灵控制符与 Markdown 标题误判。",
-        "en-US": "Major preview experience overhaul: eliminated nested card boxes in favor of a clean, unified canvas; added 9 developer text transform rules and YAML support, and fixed terminal ~200 ghost codes."
-      },
-      "highlights": {
-        "zh-CN": [
-          "预览面板一体化画卷重塑（Unified Preview Canvas）：彻底剥离导航、标签、正文、备注与底部操作之间累赘的多重圆角卡片边框与内阴影，采用顶底贯通式停靠（Docked Header & Toolbar）与无界排版文档流，Mini 模式（320x450）下垂直净可视空间增加近 100px。",
-          "开发者高频文本转换中心全新上线：新增纯文本去转义（Unescape 还原多层转义 JSON）、SQL 关键字格式化美化、IDE复制代码单调行号剥离、URL Query参数转结构化JSON、离线安全 Base64 解码、离线 JWT 载荷分析与过期时间换算、TSV（Excel/网页复制表格）转 Markdown 表格、PDF/终端硬换行合并愈合、松散 JS 对象字面量转标准合法 JSON。",
-          "全面深度支持 YAML 生态：前端代码高亮自动识别 YAML 语法，后端智能探测并在剪贴板直接打标 yaml 类型，支持 YAML 与格式化 JSON 双向转换与 YAML 排版美化。",
-          "终端括号粘贴模式幽灵控制符清洗：精准识别并剥离跨终端/SSH/tmux复制时残留的 ~200、[200~、\\x1b[200~ 幽灵控制字符；重构命令清洗正则引擎，杜绝将 Markdown 一级标题误判为 Shell 终端命令。",
-          "所有新增文本转换能力均采用纯函数实现，随用随析，绝对零常驻后台内存开销。"
-        ],
-        "en-US": [
-          "Unified Preview Canvas: eliminated cluttered nested borders and floating card boxes for nav, tags, content, and toolbar; adopted clean docked headers and footers with a borderless reading flow, reclaiming nearly 100px vertical space in mini mode (320x450).",
-          "Developer Text Transform Suite: introduced multi-layer unescape, SQL beautifier, code line numbers stripping, URL query to JSON, safe offline Base64 & JWT payload decoding with local expiry calculation, TSV to Markdown table, PDF hard line-break healing, and JS object literal to valid JSON conversion.",
-          "Full YAML Ecosystem Support: automatic syntax highlighting and backend type detection for YAML content, with bidirectional YAML <-> JSON conversion and YAML formatting.",
-          "Bracketed Paste Mode Cleaner & Terminal Prompt Guard: accurately identifies and strips orphan ~200 and \\x1b[200~ control sequences from terminal copies, and overhauled command regex to prevent misidentifying Markdown headings as Shell prompts.",
-          "Zero Persistent Memory Footprint: all transforms operate strictly as stateless pure functions with zero background overhead."
-        ]
-      }
-    },
-    {
-      "version": "0.6.26",
-      "publishedAt": "2026-11-04",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-26",
-      "summary": {
-        "zh-CN": "邮件分享体验全面升级：彻底解除长文本截断与滚动高度限制，单图及多图文件自动升格为邮件正文内嵌大图展示，告别必须下载附件查看图片的痛点。",
-        "en-US": "Revamped email relay rendering: removed text truncation and height limits, and elevated image files to inline body previews without requiring attachment downloads."
-      },
-      "highlights": {
-        "zh-CN": [
-          "邮件正文解除截断与高度限制：移除 500px 高度限制与多余滚动条，取消超长文本的自动折叠截断与 2000 字符限制，无论是数百字、数千字还是数万字长文，均在邮件正文中完整、自然展开展示。",
-          "移除冗余 .txt 备份附件：纯文本邮件不再附带多余的 .txt 备份附件，正文标题精简为统一的『正文内容』，正文即是完整内容，界面更加干净纯粹。",
-          "图片及图片文件自动内嵌展示：复制单张或多张图片文件（PNG / JPG / GIF / WebP / BMP 等）进行邮件分享时，系统自动将其升格为邮件正文内嵌大图展示，收件人打开邮件即可直接查看，彻底告别必须下载附件的痛点。",
-          "主流邮件客户端全兼容格式转换：针对 WebP 与 BMP 格式自动转码为通用 PNG 内嵌，确保 Outlook 桌面端、企业微信邮箱、QQ 邮箱、各类移动端邮件 App 均能 100% 正常即开即显。"
-        ],
-        "en-US": [
-          "Removed email body truncation and height limits: eliminated the 500px container restriction and 2,000-character truncation, allowing short notes and tens of thousands of characters to expand fully and naturally in the body.",
-          "Eliminated redundant .txt backup attachments: text emails no longer generate superfluous .txt file attachments, keeping the email clean, lightweight, and focused.",
-          "Automatic inline preview for image files: copying image files (PNG, JPG, GIF, WebP, BMP, etc.) from chat or Explorer now renders them directly inside the email body instead of as downloadable attachments.",
-          "Universal client compatibility: automatically converts WebP and BMP to standard PNG for inline embedding, ensuring flawless display across Outlook desktop, WeCom, QQ Mail, Apple Mail, and mobile apps."
-        ]
-      }
-    },
-    {
-      "version": "0.6.25",
-      "publishedAt": "2026-11-04",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-25",
-      "summary": {
-        "zh-CN": "优化聊天上下文感知：支持切应用失焦即交与同窗口切会话秒级补录，防抖缩减至 3 秒，修复图片预览窗口大模型提取。",
-        "en-US": "Optimized chat context capture: added drain on blur and in-window chat switch, reduced debounce to 3s, and fixed vision AI extraction in image preview windows."
-      },
-      "highlights": {
-        "zh-CN": [
-          "失焦与切换会话秒级补录（Drain on Switch / Blur）：无论是切出微信到其他应用，还是在微信内切换不同联系人/群聊，系统均会在切换瞬间自动截取上一会话的最终画面并提交，彻底解决切走导致消息漏截的问题。",
-          "感知防抖缩短至 3 秒并引入 8 秒最大兜底：单句对话停顿 3 秒即刻同步，连续高频讨论满 8 秒强制落盘，彻底消除防抖饥饿。",
-          "优化图片/截图预览窗口识别：针对企业微信『预览』窗口动态切换针对性 Prompt，精准提取图片内部的聊天记录长图与文档要点，解决此前空回的问题。",
-          "客户端上传超时提升至 30 秒，画面变动采样排除区优化，避免误截断最新冒出的消息气泡。"
-        ],
-        "en-US": [
-          "Instant Drain on Blur & Chat Switch: auto-captures and flushes the final state of previous conversations when switching applications or changing chats in the sidebar, preventing missed context.",
-          "Reduced debounce to 3s with an 8s maximum flush ceiling: settles conversational turns faster while preventing debounce starvation during continuous rapid typing.",
-          "Enhanced Image Preview Extraction: dynamically adapts Vision AI prompts for 'Preview' image windows to accurately parse embedded chat screenshot dialogues and diagrams.",
-          "Increased client upload timeout to 30s and refined input box exclusion boundaries to ensure newest bubbles are detected immediately."
-        ]
-      }
-    },
-    {
-      "version": "0.6.24",
-      "publishedAt": "2026-11-01",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-24",
-      "summary": {
-        "zh-CN": "新增聊天上下文捕获可视化诊断面板与手动测试发送入口，支持自动切屏捕获、画面缩略图实时预览与全要素连通性诊断。",
-        "en-US": "Added interactive diagnostic tools and a manual 'Test Capture & Send' action for chat context perception, complete with live snapshot previews and target detection."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增『测试捕获并发送当前聊天窗口』快捷入口：点击后窗口自动隐藏 2.5 秒，即刻捕获前台活动窗口并执行完整上报链路，无需依赖后台 10 秒静止等待。",
-          "新增捕获诊断面板：实时展示前台应用名称、窗口标题与白名单命中判定（精准识别微信/企业微信）。",
-          "新增截获画面微缩图预览：直观呈现截获的聊天界面截图，毫秒级肉眼排查硬件加速黑屏或截图异常。",
-          "新增全链路连通性与提取诊断：直观反馈图片尺寸体积、本地 OCR 识别行数或服务端大模型上传状态与错误提示。"
-        ],
-        "en-US": [
-          "Added 'Test Capture & Send Current Chat Window' button in Settings: auto-hides window for 2.5s, immediately captures active chat app and triggers upload without waiting for background debounce.",
-          "Introduced real-time diagnostic panel: displays active window application name, window title, and whitelist matching status for WeChat and WeCom.",
-          "Added live snapshot thumbnail preview: renders captured screenshot directly in Settings for instant visual verification against hardware-accelerated black screens.",
-          "Full-link upload and extraction feedback: reports window dimensions, payload size, OCR extracted lines, or vision AI upload responses."
-        ]
-      }
-    },
-    {
-      "version": "0.6.23",
-      "publishedAt": "2026-11-01",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-23",
-      "summary": {
-        "zh-CN": "新增聊天上下文双引擎架构（本地原生 OCR 与服务端大模型双模式），引入 10 秒自然对话防抖与输入光标闪烁过滤。",
-        "en-US": "Introduced dual-engine chat context capture (Local Native OCR and Server Vision AI modes) with a 10-second conversational lull debounce and input cursor flicker rejection."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增双引擎模式单选：支持『本地 OCR 模式』（Windows 原生 OCR，0 费用、极速 30ms、绝密隐私直传纯文本）与『服务端大模型模式』（上传截图由服务端 Qwen-VL 深度解析角色）。",
-          "将聊天上下文沉淀防抖时间科学调整为 10 秒，完美贴合人与人之间一问一答的真实节奏，既完整保留回合上下文，又防止早先消息滚出可视区域。",
-          "画面指纹采样自动剔除底部 20% 输入框区域，杜绝打字光标闪烁引发的误报与重复无效截屏。",
-          "Collector 服务端同步升级：支持直接接收本地 OCR 提炼的对话流并即刻入库，跳过云端模型调用，彻底节省 Token 消耗。"
-        ],
-        "en-US": [
-          "Added dual-engine mode selector in Settings: choose between 'Local OCR Mode' (Windows Native OCR, 0 cost, 30ms instant, privacy-first text stream) and 'Server Vision AI Mode' (screenshot uploaded for deep dialogue parsing).",
-          "Tuned conversational settle debounce to 10 seconds, matching natural human back-and-forth cadence to preserve full Q&A context before messages scroll out of viewport.",
-          "Excluded bottom 20% input region from hash diff calculation, eliminating false-positive triggers caused by blinking input cursors.",
-          "Upgraded Collector server to accept pre-extracted dialogue message streams directly, bypassing cloud vision APIs to save tokens."
-        ]
-      }
-    },
-    {
-      "version": "0.6.22",
-      "publishedAt": "2026-11-01",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-22",
-      "summary": {
-        "zh-CN": "修复 Windows 平台下多线程跨线程窗口句柄生命周期问题，通过数值化句柄传递保证 Tokio 阻塞线程池安全调度。",
-        "en-US": "Resolved Tokio thread boundary Send constraint on Windows window handles by passing raw integer identifiers across asynchronous workers."
-      },
-      "highlights": {
-        "zh-CN": [
-          "彻底解决 Win32 HWND 裸指针未实现 Send 导致的 tokio::task::spawn_blocking 编译错误。",
-          "将前台窗口抓取句柄转化为安全标量传递，在截屏子任务内部恢复原生上下文，保证高频截屏不阻塞 Tokio 异步运行时主线程。"
-        ],
-        "en-US": [
-          "Eliminated tokio::task::spawn_blocking compilation errors caused by non-Send raw pointer representation of Win32 HWND.",
-          "Serialized foreground window handles into thread-safe integer values across worker boundaries, ensuring responsive non-blocking background monitoring."
-        ]
-      }
-    },
-    {
-      "version": "0.6.21",
-      "publishedAt": "2026-11-01",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-21",
-      "summary": {
-        "zh-CN": "修复 Windows 平台下聊天截屏探针的 Win32 FFI 与字段访问控制编译错误，保证构建与发版流程顺畅运行。",
-        "en-US": "Fixed Windows Win32 FFI binding and visibility constraints in chat context capture monitor, ensuring clean compilation across CI/CD release pipelines."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复 Win32 PrintWindow 系统调用与 GDI 兼容性，采用原生系统符号绑定，提升全版本 Windows 兼容性。",
-          "修复 ClipboardManager 内部仓储访问权限，确保聊天上下文监控守护线程正常读取 Collector 服务端上传配置。",
-          "统一图片缓冲内存写入管道，通过 Cursor 内存流直写 JPEG，避免高频截帧内存抖动。"
-        ],
-        "en-US": [
-          "Fixed Win32 PrintWindow FFI linkage and GDI compatibility with direct system symbol declarations for reliable Windows desktop execution.",
-          "Exposed configuration repository accessor in ClipboardManager to ensure the context capture monitor seamlessly loads collector sync credentials.",
-          "Streamlined memory buffer encoding via Cursor-backed JPEG streams to eliminate memory jitter during high-frequency diff checks."
-        ]
-      }
-    },
-    {
-      "version": "0.6.20",
-      "publishedAt": "2026-11-01",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-20",
-      "summary": {
-        "zh-CN": "新增聊天上下文感知实验性功能（微信/企微快照与 Collector 同步），并在 Collector 服务端深度集成硅基流动 Qwen-VL 视觉大模型以实现连续对话自动解析归档。",
-        "en-US": "Added experimental chat context perception for WeChat/WeCom snapshots in Qollect, and empowered Collector with SiliconFlow Qwen-VL multimodal integration for automated dialogue extraction and archival."
-      },
-      "highlights": {
-        "zh-CN": [
-          "客户端聊天上下文感知（微信/企微快照同步）：在通用设置中提供独立开关，当停留在微信或企业微信聊天窗口时，自动感知新消息变动并在静止 1.5 秒后完成截帧并异步同步至 Collector 服务端。",
-          "极低配无感运行设计：离开聊天窗口时探针线程彻底休眠（0% CPU 占用）；采用 32x32 灰度指纹与 blake3 秒级比对，单次检测开销微秒级，内存占用小于 15MB。",
-          "Collector 视觉大模型深度集成：服务端新增 /v1/context-snapshots 端点，全面支持硅基流动（SiliconFlow）Qwen-VL 系列多模态大模型，智能识别聊天界面截屏并提取为结构化连续对话 JSON，按天自动归档。",
-          "多语言与凭据安全隔离：客户端设置开关与文案完整覆盖中英文 i18n 多语言；服务端新增针对大图片请求的安全尺寸保护与环境配置隔离。"
-        ],
-        "en-US": [
-          "Client Chat Context Perception: Added an optional toggle under settings to passively detect message changes in WeChat / WeCom windows, capturing settled snapshots and syncing them to Collector asynchronously.",
-          "Ultra-low Footprint Daemon: Idles with 0% CPU when outside chat windows; uses 32x32 grayscale stride sampling and blake3 hashing taking microseconds per frame with under 15MB memory footprint.",
-          "Collector Multimodal Vision Integration: Added /v1/context-snapshots endpoint with SiliconFlow Qwen-VL integration, parsing chat UI screenshots into structured dialogue JSON and archiving under daily logs.",
-          "I18n & Safeguards: Full bilingual zh-CN and en-US localization, alongside image payload size safeguards and secure credential isolation."
-        ]
-      }
-    },
-    {
-      "version": "0.6.19",
-      "publishedAt": "2026-11-01",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-19",
-      "summary": {
-        "zh-CN": "重构收藏高频快捷输入体验：搜索结果中收藏项绝对置顶、支持纯英文状态下拼音首字母/全拼盲打过滤、卡片备注提权为主标题，并新增 Ctrl+N/P 键盘极速游标导航。",
-        "en-US": "Revamped quick snippet input: strictly prioritize favorited items in search results, support instant Pinyin initials/full pinyin filtering, promote notes to card headlines, and add Ctrl+N/P keyboard cursor navigation."
-      },
-      "highlights": {
-        "zh-CN": [
-          "搜索收藏绝对置顶：常态下保留最新剪贴首位展示，一旦敲字过滤，命中的收藏项（常用语/模板）无条件锁定排在第 1 行，按回车直接秒贴上屏。",
-          "拼音首字母/全拼无感盲打：引入轻量拼音检索能力，在编写代码或英文输入法状态下无需按 Shift 切中文，直接打 fp（发票）、dz（地址）、yx（邮箱）等拼音缩写即可瞬间高亮命中中文常用语。",
-          "卡片备注（Note）提权为醒目标题：有备注的内容在卡片内容区顶部以专属别名徽章呈现，一眼辨识内容用途，降低扫描晦涩长字符串的心智负担。",
-          "搜索结果键盘主区极速导航：支持在搜索输入框与主列表中使用 Ctrl+N / Ctrl+P（及 Ctrl+J / Ctrl+K）上下移动选中光标，双手不离打字主键盘区即可快速完成选条与 Enter 发射。"
-        ],
-        "en-US": [
-          "Search Favorited Snippet Prioritization: Recent clipboards stay at top during idle browsing, while active search queries unconditionally prioritize matched favorites at index 0 for immediate Enter-to-paste execution.",
-          "Pinyin Initials & Full Pinyin Filtering: Integrated lightweight pinyin matching allowing users in English IME state to type shorthand initials like fp (发票), dz (地址), or yx (邮箱) without cumbersome IME toggling.",
-          "Promote Card Notes to Headline Badges: Items with user notes now display prominent alias badges directly above content previews, eliminating visual clutter when recognizing arbitrary numbers or templates.",
-          "Home-Row Keyboard Cursor Navigation: Added Ctrl+N / Ctrl+P (and Ctrl+J / Ctrl+K) cursor movement in search input and stream list so users can navigate and paste without reaching for arrow keys."
-        ]
-      }
-    },
-    {
-      "version": "0.6.18",
-      "publishedAt": "2026-10-30",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-18",
-      "summary": {
-        "zh-CN": "紧急修复搜索框点击展开最近搜索时被副作用意外自动收起的缺陷，恢复搜索历史下拉弹窗正常呼出与交互。",
-        "en-US": "Hotfix for search box recent searches dropdown immediately self-closing upon click due to effect dependency loop."
-      },
-      "highlights": {
-        "zh-CN": [
-          "解耦下拉收起依赖闭环：使用 dismissOpenDropdownsRef 彻底切断 useEffect 对下拉协调器函数引用的直接依赖，消除打开下拉框时触发依赖改变导致的自杀死锁，使点击搜索框时最近搜索列表稳定秒开。",
-          "状态翻转精准响应：对 mini 模式与收藏视图切换引入前值保护（prevRef），只在模式真正切换时执行下拉收起，避免普通重新渲染时误伤展开状态。",
-          "精简窗口事件监听：移除易产生误判的 window blur 监听，仅在窗口由外部重新激活（focus）时收起旧浮层并重定光标。"
-        ],
-        "en-US": [
-          "Decoupled Dropdown Dismissal Dependency Loop: Leveraged dismissOpenDropdownsRef to decouple useEffect hooks from coordinator function instances, eliminating self-closing deadlocks and restoring instant search history dropdown expansion.",
-          "State Toggle Precise Triggering: Introduced previous value refs for mini mode and collection view transitions so dropdowns are only dismissed on genuine state flips rather than routine re-renders.",
-          "Streamlined Window Focus Handling: Removed volatile window blur listeners, ensuring stale dropdowns are dismissed only when refocusing from external apps."
-        ]
-      }
-    },
-    {
-      "version": "0.6.17",
-      "publishedAt": "2026-10-30",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-17",
-      "summary": {
-        "zh-CN": "彻底加固 Windows 双击自动粘贴前台激活与光标恢复机制，全面优化搜索下拉框在窗口重开、缩放和滚动时的自动收起体验。",
-        "en-US": "Robustly fortified Windows auto-paste foreground window activation and caret restoration, and fully polished search dropdown auto-dismiss behavior on window reactivation, resize, and scroll."
-      },
-      "highlights": {
-        "zh-CN": [
-          "破解 Windows 前台激活锁定，根治自动粘贴光标丢失：通过临时借调输入线程权限确保目标应用 100% 真正激活置顶，彻底杜绝任务栏闪黄光与粘贴击空；移除不兼容的子控件暴力介入，由应用原生事件循环自然点亮输入光标。",
-          "时序缓冲与按键防抖优化：增加前台切换就绪确认与 30ms 光标平稳重绘缓冲，并在模拟 Ctrl+V 前增加鼠标左键物理释放防抖，避免双击手势与按键冲突。",
-          "外部窗口精准记录与桌面过滤：呼出时自动过滤桌面（Progman/WorkerW）与任务栏（Shell_TrayWnd），只锁定真实前台工作窗口。",
-          "搜索下拉框唤醒重开自动收起：主窗口从后台唤醒、重新聚焦或可见性切换时，自动收起遗留的搜索下拉框，恢复清爽视图。",
-          "窗口缩放与 mini 模式切换自适应收起：窗口 resize 或切换 mini 模式时自动收起下拉列表，避免浮层错位或过度遮挡。",
-          "搜索历史统一下拉协调与 Esc 收起：将最近搜索纳入统一状态协调器，与标签、类型筛选实现双向互斥，并支持按 Esc 统统一键收回。"
-        ],
-        "en-US": [
-          "Bypass Windows Foreground Lock Timeout: Temporary thread input attachment guarantees target windows are brought to genuine foreground instead of blinking in taskbar; eliminated invasive child SetFocus calls so applications naturally restore their native caret via WM_ACTIVATE.",
-          "Focus Settle Buffer & Mouse Debounce: Added foreground confirmation polling with 30ms caret repaint buffer, plus physical left-click release debounce before simulating Ctrl+V to prevent double-click input races.",
-          "Desktop & Taskbar Filtering: Automatically filters out desktop (Progman/WorkerW) and taskbar (Shell_TrayWnd) windows to only track valid user applications.",
-          "Search Dropdown Auto-Dismiss on Reactivation: Cleans up lingering search dropdowns whenever Qollector is reactivated, refocused, or unhidden from tray/background.",
-          "Adaptive Dismiss on Resize & Mini Mode: Automatically collapses dropdowns when resizing or switching between normal and mini modes, preventing misplaced or oversized floating panels.",
-          "Unified Dropdown Coordination & Esc Dismiss: Recent searches is now integrated into the filter coordinator, enabling mutual exclusion with tag/type filters and universal Escape key dismissal."
-        ]
-      }
-    },
-    {
-      "version": "0.6.16",
-      "publishedAt": "2026-10-30",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-16",
-      "summary": {
-        "zh-CN": "紧急修复 Windows 平台原生剪贴板格式探测类型断言错误，清理 OCR 模块未引用依赖警告，恢复 Release 编译构建与分发链路。",
-        "en-US": "Hotfix for Windows native clipboard format sniffing type assertion error in release builds and cleaned up unused imports in OCR modules."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复 Win32 IsClipboardFormatAvailable 编译错误：适配 windows 0.58 版本的 Result 规范，将 .as_bool() 修正为 .is_ok()，恢复跨平台 CI/CD 自动构建。",
-          "清理 OCR 模块未引用导入：移除 deepseek 与 siliconflow 模块中冗余的 base64 依赖引入，消除编译器 Warning。"
-        ],
-        "en-US": [
-          "Fixed Win32 IsClipboardFormatAvailable compilation error by adjusting to windows 0.58 crate Result semantics (.is_ok()), restoring automated CI/CD builds.",
-          "Cleaned up unused imports in OCR modules (deepseek and siliconflow) to ensure zero warnings in rustc."
-        ]
-      }
-    },
-    {
-      "version": "0.6.15",
-      "publishedAt": "2026-10-30",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-15",
-      "summary": {
-        "zh-CN": "系统级加固剪贴板图片捕获链路（补齐 Win32 原生 CF_DIB 解码、格式优先级反转与通用单图片文件提升），全面重构双击自动粘贴机制（锁定目标前台窗口、清理残留修饰键、解除图片与文件类型限制）。",
-        "en-US": "Fortified clipboard image capture pipeline with native Win32 CF_DIB decoding, image-first format sniffing and universal file promotion; overhauled auto-paste reliability with target window focus restoration, modifier cleanup, and lifted type limitations."
-      },
-      "highlights": {
-        "zh-CN": [
-          "补齐 Win32 原生 CF_DIB (8) 与注册 PNG 回退解码器：利用 image 原生免头 BMP 解码器补齐 Windows 传统位图支持，彻底打破 arboard 仅支持 CF_DIBV5 的局限，杜绝截图与绘图软件复制位图时静默丢弃。",
-          "图文检测优先级反转（Image-First 策略）：在 Windows 与 macOS 端嗅探图像格式，当网页或富文本复制图片携带 URL 或 alt 文本时，优先提取并保存图片资产，防止被文本通道截胡。",
-          "解除 PixPin 白名单硬编码，通用化单图片文件提升：凡剪贴板 CF_HDROP 仅含单张合法图片文件（无论是微信临时截图、Snipaste、还是文件管理器中复制），均自动提升为可预览、可 OCR 的图片资产。",
-          "剪贴板排他锁容错退避扩容：将重试扩容至 8 次并引入线性退避（总窗口约 385ms），从容应对大图编码与写盘延迟。",
-          "前台目标窗口（Target HWND）焦点恢复：在 Qollector 呼出前实时捕获目标前台窗口，双击自动粘贴时显式归位并等待焦点接管，根治输入框未激活导致的 Ctrl+V 击空。",
-          "物理残留修饰键安全清理：模拟按键前主动释放处于物理按下状态的 Alt、Shift 与 Win 键，杜绝快捷键呼出残留导致的组合键变形。",
-          "解除图片与文件自动粘贴限制：前端与核心动作层放开类型封锁，双击图片可直接输入粘贴到微信、飞书、Word 等目标应用中。"
-        ],
-        "en-US": [
-          "Native Win32 CF_DIB & PNG Fallback Decoder: Implemented headerless DIB decoding via image crate to overcome arboard's limitation of only handling CF_DIBV5, eliminating dropped captures from legacy tools and drawing apps.",
-          "Image-First Priority Format Sniffing: Sniffs image formats before text on Windows and macOS, ensuring browser/rich-text image copies with URLs or alt text are captured as image assets rather than hijacked into text items.",
-          "Universal Single Image File Promotion: Removed hardcoded app restrictions so any single image file copied in Windows/macOS file managers or temp screenshot folders is promoted to a full image item with thumbnails and OCR.",
-          "Extended Clipboard Lock Backoff Window: Expanded retry attempts to 8 with linear backoff (~385ms), resolving race conditions during heavy image encoding.",
-          "Target HWND Focus Restoration: Tracks external foreground window prior to activation and explicitly calls SetForegroundWindow before simulated paste, completely eliminating dropped Ctrl+V inputs.",
-          "Modifier Key Cleanup: Safely releases physically pressed Alt/Shift/Win keys before sending Ctrl+V to prevent keyboard shortcut distortion.",
-          "Lifted Auto-Paste Type Restrictions: Removed artificial roadblocks preventing image and file types from auto-pasting, enabling direct double-click pasting for images into chat apps and documents."
-        ]
-      }
-    },
-    {
-      "version": "0.6.14",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-14",
-      "summary": {
-        "zh-CN": "解除 AI 与云端视觉大模型 OCR 的 30 秒短超时限制，引入 120 秒长任务独立客户端与大图尺寸预处理下采样，并升级硅基流动默认视觉模型配置。",
-        "en-US": "Lifted the 30-second hard timeout for AI and multimodal OCR with a dedicated 120-second client, introduced smart pre-upload image downsampling to prevent VLM queue bloat, and updated default SiliconFlow model settings."
-      },
-      "highlights": {
-        "zh-CN": [
-          "解除多模态 OCR 与 AI 推理 30 秒硬超时：Rust 后端为 AI 与云端 OCR 任务独立配置长任务 HTTP 客户端（超时放宽至 120 秒），根治调用 32B/72B 等大参数视觉模型或遇到云端排队时客户端在 30 秒主动掐断连接并报错的问题。",
-          "视觉大模型图像预处理与智能下采样：在图片 Base64 编码上传前新增智能预处理流水线，对长边超过 2048px 的超大截图进行等比缩放并转换为标准 JPEG，大幅降低传输体积与云端 ViT 视觉切片开销，减少排队等待时间并自带格式降级保障。",
-          "超时诊断错误信息友好化：区分网络断连与服务端推理超时，请求超限时向用户呈现明确的超时提示，避免误导为网络故障。",
-          "硅基流动（SiliconFlow）默认模型升级：将底层默认模型与设置项占位符同步更新为最新在线的 Qwen/Qwen3-VL-32B-Instruct。"
-        ],
-        "en-US": [
-          "120s Dedicated Client for Multimodal OCR & AI: Decoupled AI analysis and OCR operations from the global 30-second HTTP client, introducing a dedicated 120-second long-running client to completely prevent premature connection resets during heavy 32B/72B VLM inference or cloud GPU queuing.",
-          "Smart Image Preprocessing & Downsampling for VLMs: Added an automatic pre-upload processing pipeline that downsamples high-resolution screenshots (>2048px) and encodes them as standard JPEG, significantly slashing Base64 payload size and server-side ViT token overhead with safe fallbacks.",
-          "Enhanced Timeout Error Diagnostics: Differentiated transport-level connection failures from server-side inference timeouts, providing clear human-readable timeout feedback when requests exceed limits.",
-          "SiliconFlow Default Model Modernization: Updated the default model and settings placeholder to the currently available Qwen/Qwen3-VL-32B-Instruct."
-        ]
-      }
-    },
-    {
-      "version": "0.6.13",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-13",
-      "summary": {
-        "zh-CN": "修复截图工具（PixPin）位图捕获防丢机制，预览面板底栏新增主动 OCR 识别入口与就地注水，精简顶栏操作区，并加固图标加载异常防护。",
-        "en-US": "Enhanced screenshot (PixPin) delayed rendering capture reliability, added an active on-demand OCR trigger in the preview bottom bar with in-place hydration, streamlined preview top actions, and fortified favicon error handling."
-      },
-      "highlights": {
-        "zh-CN": [
-          "截图软件位图捕获防丢机制：重构 Windows 剪贴板底层轮询策略，消除延迟渲染（Delayed Rendering）就绪前遇到 UnsupportedType 导致的短路退出，提供完整的 150ms 异步缓冲重试；并在空白文本但含位图时优先提取图片，拓宽临时截图文件路径提升规则，彻底解决 PixPin 等工具复制截图漏记问题。",
-          "预览面板底栏主动 OCR 识别入口与就地注水：图片资产未识别时在底栏分享旁新增「识别文字」按钮，支持一键主动触发 OCR 并呈现旋转加载反馈；识别完成后立即将结果就地注水到当前预览项与上下文，免去重新选中卡片的繁琐交互。",
-          "预览面板顶栏动作精简：精简顶栏操作栏，移除冗余且使用频率不当的邮件发送按钮，使操作核心聚焦于复制、收藏、查看大图与删除。",
-          "链接图标异步加载异常安全守卫：修复虚拟列表快速滚动解挂时 Favicon 触发网络异常导致 onError 空指针解引用崩溃（Cannot read properties of null），保障界面极端滑动下的绝对稳定性。"
-        ],
-        "en-US": [
-          "Screenshot Delayed Rendering Capture Guard: Overhauled Windows clipboard polling logic to prevent early aborts on UnsupportedType during asynchronous delayed rendering by third-party tools like PixPin; added bitmap-priority fallback over empty text and broadened temp screenshot filename elevation rules to completely prevent dropped captures.",
-          "On-Demand Preview OCR Trigger & In-Place Hydration: Added an active 'Recognize Text' button in the preview bottom bar for unparsed image items with real-time spin animation; successfully extracted text is immediately hydrated in-place into the active preview state for instant copy and viewing.",
-          "Streamlined Preview Top Actions: Removed the redundant email share button from the preview top bar, keeping the primary toolbar clean, focused, and intuitive with Copy, Favorite, [Expand], and Delete.",
-          "Favicon Loading Crash Guard: Hardened image error fallback in CompactCard using safe element navigation and optional chaining, eliminating null-pointer exceptions (Cannot read properties of null) during rapid virtual list scrolling and unmounts."
-        ]
-      }
-    },
-    {
-      "version": "0.6.12",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-12",
-      "summary": {
-        "zh-CN": "重构 AI 检索回溯意图词与 FTS5 倒排索引虚表，优化邮件模板无脚本环境一击全选与完整正文呈现，并支持 SiliconFlow/DeepSeek OCR 自定义模型配置。",
-        "en-US": "Overhauled AI retrospective retrieval with intent query indexing in FTS5, reinforced email template zero-JS click-to-select copy UX, and added custom model configuration for SiliconFlow/DeepSeek OCR."
-      },
-      "highlights": {
-        "zh-CN": [
-          "AI 检索回溯意图词与 FTS5 索引重构：将机械的 AI 打标彻底转向面向未来的情境回溯提词（动作情境摘要 + 预测检索意图词），并将窗口标题与预测词无缝织入 SQLite FTS5 倒排索引，实现基于意图的模糊召回，同时配备敏感凭据与垃圾文本启发式拦截门禁。",
-          "邮件分享模板无脚本全选与正文保真：针对邮件客户端安全沙箱强制禁用 JS 的铁律，全面升级为纯 CSS 一击全选体验（单击框内立即全选整段，Ctrl+C 秒复制），移除 400 字符残缺截断，保障无脚本环境下正文完整呈现与秒级复制可用。",
-          "SiliconFlow / DeepSeek OCR 自定义模型名支持：在核心设置集成中开放 SiliconFlow 与 DeepSeek 的自定义 OCR 模型配置，允许用户自主指定最新视觉模型识别端点。"
-        ],
-        "en-US": [
-          "Intent-driven AI Retrieval & FTS5 Indexing: Replaced mechanical AI tagging with retrospective action summaries and predictive search queries, indexing both window titles and intent queries into SQLite FTS5 for seamless fuzzy recall while blocking sensitive credentials with smart heuristic guards.",
-          "Email Share Template Zero-JS Click-to-Select & Full Text Fidelity: Solved script-disabled webmail client limitations with pure CSS click-to-select containers, eliminated the 400-char truncation, and added clear visual copy badges for zero-friction copying across all desktop and mobile mail apps.",
-          "Custom OCR Model Names for SiliconFlow & DeepSeek: Enabled user-defined OCR model configuration in Settings for SiliconFlow and DeepSeek integrations, allowing flexible routing to modern multimodal and vision endpoints."
-        ]
-      }
-    },
-    {
-      "version": "0.6.11",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-11",
-      "summary": {
-        "zh-CN": "新增 Markdown 预览排版渲染与编辑源码无缝回退，邮件分享模板集成一键复制，并全面优化标签管理多选与操作确认交互。",
-        "en-US": "Added rich in-place Markdown rendering with source editor rollback, integrated one-click copy buttons into email templates, and overhauled tag management with multi-selection and confirm actions."
-      },
-      "highlights": {
-        "zh-CN": [
-          "Markdown 就地排版渲染与编辑源码回退：预览面板对 Markdown 文本及 .md 文件默认提供优美的结构化排版（标题、表格、引用与列表），支持「渲染排版 / 原始源码」自由切换；编辑时无缝回退为原始纯文本，双击与工具栏复制始终 100% 复制原始 Markdown 源码，并配备 80KB 性能熔断与 XSS 安全过滤。",
-          "邮件分享模板集成一键复制：在邮件 HTML 模板中为正文文本、超长文本全文、图片资产、OCR 文本及文件列表新增专用「一键复制」按钮，并提供「已复制 ✓」动态反馈与无脚本客户端双击全选保底。",
-          "标签管理浮层多选与确认优化：补齐 common.close 国际化缺失，新增底部「确定 / 取消」操作栏；候选标签支持点击连续多选与反选（带高亮勾选反馈），并彻底根除选新标签覆盖旧标签的引用失效缺陷。"
-        ],
-        "en-US": [
-          "In-place Markdown Preview & Source Editor Rollback: PreviewPanel now renders formatted Markdown for text items and .md files by default, with a quick 'Preview / Source' toggle; seamlessly reverts to raw textarea upon editing while keeping all copy actions strictly copying raw Markdown source (safeguarded by an 80KB circuit breaker and XSS sanitizer).",
-          "One-Click Copy in Email Share Template: Added convenient 'Copy Content', 'Copy Image', and 'Copy OCR' buttons to outgoing HTML email templates, featuring visual feedback and pure-CSS select-all fallbacks for script-disabled webmail clients.",
-          "Tag Popover Multi-Select & Confirm Actions: Fixed the untranslated close button tooltip, introduced explicit Confirm / Cancel footer actions, enabled multi-tag toggling on frequent chips, and eliminated stale item reference overwrites."
-        ]
-      }
-    },
-    {
-      "version": "0.6.10",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-10",
-      "summary": {
-        "zh-CN": "修复右键菜单渲染时遗漏的 isCollectionScope 变量定义，彻底消除启动时的 ReferenceError。",
-        "en-US": "Hotfix for missing isCollectionScope identifier in HistoryContextMenu, eliminating runtime ReferenceError."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复右键菜单头部渲染异常：在右键上下文菜单组件中补全 isCollectionScope 定义，彻底解决启动加载及右键交互时抛出 ReferenceError: isCollectionScope is not defined 的阻断错误。"
-        ],
-        "en-US": [
-          "Fix Context Menu Scope Identifier: Declared isCollectionScope in HistoryContextMenu, resolving the critical ReferenceError: isCollectionScope is not defined during boot and right-click interaction."
-        ]
-      }
-    },
-    {
-      "version": "0.6.9",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-9",
-      "summary": {
-        "zh-CN": "紧急修复 HistoryStream 依赖项遗留导致的启动运行时异常，彻底清除已废弃的提示状态引用。",
-        "en-US": "Hotfix for runtime ReferenceError on startup caused by leftover collection hints dependency."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复启动运行时异常：彻底清理了 HistoryStream 组件内部遗留的已废弃 setCollectionHintsDismissed 依赖项引用，解决打包后启动抛出 ReferenceError 的致命错误。"
-        ],
-        "en-US": [
-          "Fix Startup Runtime Exception: Thoroughly removed leftover legacy setCollectionHintsDismissed dependency from HistoryStream, resolving the fatal ReferenceError thrown on application boot."
-        ]
-      }
-    },
-    {
-      "version": "0.6.8",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-8",
-      "summary": {
-        "zh-CN": "修复客户端升级后开机自启动与安全存储密钥丢失的隐秘缺陷，彻底净化收藏流界面并移除拥挤的说教式提示与冗余标签操作行。",
-        "en-US": "Fixed autostart and secure store credential loss upon app updates, and cleaned up the collection stream by eliminating cluttered hint rows and redundant tag bars."
-      },
-      "highlights": {
-        "zh-CN": [
-          "开机自启升级纠偏与持久化：启动时以本地数据库配置为唯一真源，单向纠偏刷新 Windows 注册表 Run 键，彻底终结每次更新后必须手动重新开关自启动的隐秘缺陷。",
-          "安全存储（SecureStore）路径平滑迁移：主加密密钥与权威数据目录强绑定，并自动完成历史环境变量路径平滑迁移，解决应用更新拉起后凭证与邮件配置丢失的问题。",
-          "邮件中继状态内存常驻直出：重构邮件中继配置为常驻内存态，启动即预加载，消除配置读取延迟与静默失效缺陷。",
-          "收藏流彻底告别视口挤压与说教式提示：删除低价值的隐藏/快捷长文案提示，并修复选择标签时强制展开次级面板引发的卡片列表抖动（Layout Shift），回归克制优雅。",
-          "标签清空交互收敛：移除多余的「已选 X 个标签」与次级清空按钮，统一由标签轨首项「全部」芯片与标签自身点击取消闭环。"
-        ],
-        "en-US": [
-          "Autostart Update Reconciliation: Established SQLite as the single source of truth to reconcile Windows Run registry entries on boot, eliminating the bug requiring manual toggling after updates.",
-          "SecureStore Seamless Path Migration: Bound encryption keys directly to the authoritative database directory with automatic legacy path migration, preventing credential loss across installer updates.",
-          "In-Memory Email Relay State: Preloaded email relay configuration into thread-safe memory on startup, ensuring zero-latency config retrieval and rock-solid dispatch reliability.",
-          "Clean Collection Stream & Zero Layout Shift: Completely eliminated verbose novice hint messages and avoided annoying card grid shifts when toggling tag filters.",
-          "Unified Tag Clearing Interaction: Removed redundant selected tag count badges and secondary clear buttons in favor of the clean 'All' rail chip and active tag toggles."
-        ]
-      }
-    },
-    {
-      "version": "0.6.7",
-      "publishedAt": "2026-10-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-7",
-      "summary": {
-        "zh-CN": "重构标签管理交互体系：右键菜单解耦独立标签项与快捷键 T 直达、推出就地轻量打标浮层与 AI 标签一键转正机制，并彻底净化搜索栏筛选器。",
-        "en-US": "Overhauled the tagging experience: decoupled tags from notes in the context menu with shortcut key 'T', introduced an inline QuickTagPopover with AI tag promotion, and cleansed the search bar tag filter."
-      },
-      "highlights": {
-        "zh-CN": [
-          "右键菜单解耦与键盘 T 直达：将原「编辑备注和标签」拆分为独立的「标签 (T)」与「编辑备注」，在历史流与收藏区列表高亮卡片时直接按键盘单键 T 就地呼出打标面板，交互链路缩短 80%。",
-          "轻量就地打标浮层 (QuickTagPopover)：彻底替换全屏重型编辑弹窗，提供当前标签胶囊展示（一键移除）、单行输入即时回车保存（乐观更新零延迟）以及常用标签芯片快捷点选。",
-          "AI 标签转正推荐机制：后台大模型生成的 AI 关键词不再污染用户个人标签体系，而是以候选虚线徽标呈现在打标面板中，用户点击即可一键「转正」为人工正式标签。",
-          "搜索栏标签筛选彻底净化：搜索框旁标签筛选器严格剔除所有 AI 标签与干扰项，确保筛选列表 100% 仅由人类显式确认的分类与系统来源构成，大幅提升筛选信噪比。",
-          "窄屏与 Mini 模式完美自适应：打标浮层在窗口宽度 ≤420px 或 Mini 模式下自动降级为贴底紧凑面板，杜绝小窗溢出或滚动条跳动缺陷。"
-        ],
-        "en-US": [
-          "Context Menu Decoupling & 'T' Shortcut: Split 'Edit Note & Tags' into standalone 'Tags (T)' and 'Edit Note' items; pressing 'T' on focused cards opens the tag popover immediately with zero mouse friction.",
-          "Inline QuickTagPopover: Replaced bulky full-screen modal with a lightweight popover featuring removable tag chips, instant Enter-to-save with optimistic zero-latency feedback, and frequent tag chips.",
-          "AI Tag Suggestion & Promotion: AI-extracted keywords no longer contaminate personal tag pools; instead, they appear as dashed suggestion chips that users can promote to official tags with a single click.",
-          "Purified Search Bar Filter: Completely excluded raw AI tags from the search dropdown filter, ensuring that only human-verified tags and source apps populate the list for high signal-to-noise filtering.",
-          "Adaptive Mini Mode Support: The tag popover automatically docks as a bottom sheet in Mini mode or viewports ≤420px, preventing layout clipping or horizontal scrollbar glitches."
-        ]
-      }
-    },
-    {
-      "version": "0.6.6",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-6",
-      "summary": {
-        "zh-CN": "支持邮件内嵌图片直接渲染预览（RFC 2387 CID），优化邮件卡片与排版设计，并修复预览面板点击发邮件时工具栏布局跳动折叠缺陷。",
-        "en-US": "Added RFC 2387 CID inline image rendering for immediate email viewing with enhanced HTML template, and fixed preview toolbar layout shift on sending email."
-      },
-      "highlights": {
-        "zh-CN": [
-          "邮件图片内嵌直显 (CID)：遵循 RFC 2387 MIME 规范，将图片资产通过 cid:qollect_img_asset 直接内嵌至邮件正文中排版展示，开信即可直接查阅高清图片，同时完整保留原始附件便于一键另存。",
-          "精致自适应邮件模版：全新构建响应式 HTML 邮件卡片，集成来源应用、资产类型、条目备注、标签以及 OCR 文本识别高亮块，兼备纯文本 fallback 兼容。",
-          "预览工具栏布局防跳变：修复点击「发到邮箱」时按钮文案膨胀触发 ResizeObserver 导致底部工具栏意外折叠隐藏的视觉跳动缺陷，按钮状态平滑切换为旋转加载微动效。"
-        ],
-        "en-US": [
-          "RFC 2387 CID Inline Image Embedding: Embedded image assets directly into the HTML email body using standard Content-ID references, enabling immediate visual viewing upon opening while maintaining full attachment downloadability.",
-          "Responsive HTML Email Template: Built a modern card-based email template displaying source app, asset type, item notes, tags, and OCR text recognition blocks alongside plain text fallbacks.",
-          "Preview Toolbar Layout Stabilization: Prevented toolbar collapse and button jumping caused by label resizing during email dispatch, seamlessly swapping icons to an animated spinner while keeping toolbar dimensions stable."
-        ]
-      }
-    },
-    {
-      "version": "0.6.5",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-5",
-      "summary": {
-        "zh-CN": "修复集成设置保存及邮件中继切换时 useAppStore 未导入导致的运行时 ReferenceError 崩溃，确保邮件功能完整可达。",
-        "en-US": "Fixed runtime ReferenceError crash caused by unimported useAppStore when saving integration settings or toggling email relay, ensuring email dispatch availability."
-      },
-      "highlights": {
-        "zh-CN": [
-          "解决集成设置保存运行时崩溃：补齐 `useIntegrationsSettings` 中漏掉导入的 `useAppStore`，彻底消除点击「保存」或切换邮件中继开关时的 `ReferenceError: useAppStore is not defined` 阻断异常。",
-          "状态同步与邮件入口恢复：修复因保存抛错导致全局状态未更新的连锁反应，使邮件中继开启后能正确在卡片右键、预览抽屉及分享弹层中实时显现邮件发送入口。"
-        ],
-        "en-US": [
-          "Integration Settings Save Crash Fix: Added the missing `useAppStore` import in `useIntegrationsSettings`, eliminating the blocking `ReferenceError: useAppStore is not defined` when saving settings or toggling email relay.",
-          "State Synchronization & UI Availability: Restored proper state synchronization to prevent failed saves from hiding email dispatch triggers in card context menus, preview drawer, and share modal."
-        ]
-      }
-    },
-    {
-      "version": "0.6.4",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-4",
-      "summary": {
-        "zh-CN": "修复邮件中继配置持久化与保存门禁缺陷，上线全资产（文本/图片/文件）收集箱邮件分享与卡片右键分享联动。",
-        "en-US": "Fixed email relay persistence and validation gates, introducing universal collection asset sharing (text/image/file) via email and card context menu share actions."
-      },
-      "highlights": {
-        "zh-CN": [
-          "邮件中继配置持久化修复：彻底解决集成设置中邮件中继漏掉保存的严重缺陷，并放宽后端保存门禁，杜绝开关打开时因字段未填满被拒收而导致入口完全隐匿的现象。",
-          "全资产（文字/图片/文件）邮件分发：打通纯文本（正文/长文txt附件）、图片（原图附件+OCR正文）及本地文件（小文件自动打包附件）全类型邮件派发链路，不再局限于单一资产类型。",
-          "收集箱标准化邮件模版：规范化统一默认邮件主题（`[Qollect] 收集箱文字分享 | 文本摘要`、`[Qollect] 收集箱分享 | 图片资产_时间戳`）与结构化正文模版，自动呈现资产类型、条目备注与标签。",
-          "卡片右键快捷分享对齐：在历史流与收藏区卡片自定义右键菜单中正式新增「分享」入口，与「发到邮箱」对齐，提升多端分享触达效率。"
-        ],
-        "en-US": [
-          "Email Relay Persistence Fix: Resolved the critical bug where email relay settings were omitted during integration save, and eliminated restrictive backend validation gates on draft save to prevent UI menu disappearance.",
-          "Universal Multi-Asset Email Dispatch: Enabled seamless email sharing for plain text (in-body / .txt attachment for >1000 chars), images (lossless attachments + OCR text), and local files (automatic <=20MB attachment packaging).",
-          "Standardized Collection Email Template: Established clear default subject lines (`[Qollect] Collection Text Share | Snippet`, `[Qollect] Collection Share | Image Asset_Timestamp`) and structured body formats containing asset metadata, tags, and user notes.",
-          "Card Context Menu Share Alignment: Added direct \"Share\" action to the card context menu across history stream and collections, aligning with \"Send to Email\" for frictionless multi-channel sharing."
-        ]
-      }
-    },
-    {
-      "version": "0.6.3",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-3",
-      "summary": {
-        "zh-CN": "重构 GitHub Actions 发布构建管线，建立基准依赖热缓存与优化链接性能，并包含大文本预览注水优先级修复。",
-        "en-US": "Refactored GitHub Actions release pipeline with warm base dependency caching and optimized linking, including full-text preview hydration priority fix."
-      },
-      "highlights": {
-        "zh-CN": [
-          "CI 构建管线深度提速：建立 dev-fav 默认分支专属的 Rust 依赖热缓存预热机制，解除 Tag 跨分支隔离障碍，关闭全模块 ThinLTO 链接重负，大幅压缩发版等待时间。",
-          "发布权限与孤儿缓存治理：修复 GitHub Actions 仓库级工作流写权限配置，全面清理历史无用 Tag 缓存，杜绝发版临界报错与存储配额挤压。",
-          "预览抽屉全量注水优先级保障：保证异步全量注水（Hydration）拉取到的 100% 完整原文优先于历史流 4000 字符轻量缓存，消除长文本截断隐患与分卷派发异常。"
-        ],
-        "en-US": [
-          "CI Build Pipeline Acceleration: Implemented a dedicated Rust dependency warm-cache workflow on the dev-fav branch, eliminating Tag cross-ref isolation bottlenecks and turning off ThinLTO link overhead to drastically reduce release time.",
-          "Release Permission and Orphan Cache Cleanup: Fixed repository-level GitHub Actions workflow write permissions and purged legacy orphan Tag caches to prevent release-stage 403 errors and cache quota exhaustion.",
-          "Preview Drawer Full-Text Hydration Assurance: Guaranteed that 100% full content retrieved via asynchronous hydration takes strict precedence over the 4000-character light cache, eliminating text truncation and chunk dispatch anomalies."
-        ]
-      }
-    },
-    {
-      "version": "0.6.2",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-2",
-      "summary": {
-        "zh-CN": "修复预览抽屉中大文本被列表 4000 字符轻量缓存覆盖截断的关键缺陷，彻底保障长脚本与大文档全量预览、分卷派发及无损复制。",
-        "en-US": "Fixed a critical issue where preview drawer full-text was overridden by the 4000-character list query cache, ensuring lossless preview, chunk dispatch, and full copy for large scripts and documents."
-      },
-      "highlights": {
-        "zh-CN": [
-          "预览抽屉全量注水优先级修复：彻底修复 PreviewPanel 中预览项缓存覆盖逆序的缺陷，确保异步全量注水（Hydration）拉取到的 100% 完整原文优先于历史流 4000 字符轻量缓存。",
-          "大文本分卷派发不再提前截断：解决超长文本（如万字代码、排障文档）在分卷派发时因轻量缓存被提前截断至 4000 字符以内的缺陷，保证所有分卷覆盖全量文档。",
-          "消除分卷临界异常导致的双卡片假象：修复由于原内容被截断至 4000 字符而导致刚好产生 2 卷且内容不全的体验盲区，全量复制与跨端重组链路完全闭环。"
-        ],
-        "en-US": [
-          "Preview Drawer Full-Text Hydration Priority: Fixed an inverted cache-merging bug in PreviewPanel, guaranteeing that fully-hydrated content retrieved from database takes strict precedence over the 4000-character light list cache.",
-          "Prevent Premature Truncation in Chunk Dispatch: Ensured large scripts and documents (tens of thousands of characters) are split across the entire content rather than being clipped at 4000 characters.",
-          "Eliminate Truncation-Induced Dual-Chunk Confusion: Resolved the edge-case where truncated 4000-character payloads produced incomplete 2-chunk sequences, restoring robust full-text streaming and reassembly."
-        ]
-      }
-    },
-    {
-      "version": "0.6.1",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-1",
-      "summary": {
-        "zh-CN": "新增跨端分卷一键流式派发与自动凑整重组协议，消除远程桌面反弹回声与丢包盲区，并将分卷器纳管为可选功能模块。",
-        "en-US": "Added sequential chunk streaming and auto-reassembly protocol across remote desktops, eliminated clipboard echo reflection loops and drop timeouts, and integrated feature module toggle."
-      },
-      "highlights": {
-        "zh-CN": [
-          "跨端分卷流式派发（Sequential Chunk Dispatch）：支持外网/宿主机一键以 800ms 安全节流节奏将大文本各分卷顺序推入剪贴板，内网/对端 Qollector 自动监听并根据 QC1 协议在内存完成无损拼装入库。",
-          "阻断 RDP 双向剪贴板回声风暴：对端拼装完成后直接落库 SQLite 与历史流顶部，不再反向覆写操作系统剪贴板，彻底消除远程桌面（RDP/VDI）双向同步导致的万字大文本镜像反弹与重复记录。",
-          "12 秒看门狗丢包超时告警：接收端引入异步会话看门狗，若网络抖动或丢包导致 12 秒内未集齐全部卷片，自动清理残卷并弹出错误 Toast 告知缺失情况，杜绝静默挂起与数据蒸发。",
-          "功能模块灵活启闭：在【设置 > 功能模块】中正式将【长文本安全分卷器】纳管为独立可选开关，默认关闭，满足极简轻量与复杂跳板机场景的双向需求。",
-          "右键菜单邮件中继直达：在历史流卡片右键菜单直接接入【发送到邮箱】通道，优化图片资产与文本跨网投递路径。"
-        ],
-        "en-US": [
-          "Sequential Chunk Dispatch Protocol: Enables one-click throttled (800ms) streaming of multi-part chunks via clipboard; remote Qollector automatically detects and reassembles chunks seamlessly via QC1 header protocol.",
-          "Anti-Echo Reflection Protection: Reassembled full text is committed directly to SQLite and history stream without writing back to the OS clipboard, completely eliminating RDP/VDI bidirectional reflection loops.",
-          "12-Second Chunk Timeout Watchdog: Asynchronous watchdog alerts user via error Toast if parts are dropped or network stalls, preventing silent memory hangs and packet loss blackholes.",
-          "Feature Module Modular Toggle: Text Chunk Splitter is now a dedicated toggle in Settings > Feature Modules (disabled by default), tailoring to both minimalist and complex bastion scenarios.",
-          "Context Menu Email Relay: Integrated 'Send to Email' directly into the card context menu, streamlining picture and text asset delivery across network boundaries."
-        ]
-      }
-    },
-    {
-      "version": "0.6.0",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-6-0",
-      "summary": {
-        "zh-CN": "全新发布企业受限网络协作生产力套装：支持长文本智能语义分卷突破跳板机 4096 字符限制，新增企业内部邮件中继一键发给自己，通过 Webmail 轻松跨越网闸提取图片资产。",
-        "en-US": "Major release introducing enterprise restricted-network productivity suite: smart text chunk splitting to conquer 4096-char bastion limits, and internal email relay for effortless self-delivery and Webmail asset retrieval."
-      },
-      "highlights": {
-        "zh-CN": [
-          "长文本智能语义安全分卷器：针对跳板机、深信服 aDesk VDI、堡垒机单次 4096 字符截断痛点，基于代码结构与自然断行算法以 3500 字符安全阈值智能分卷，100% 保证无损可逆重组。",
-          "就绪顺延连续复制交互（Ready Next Flow）：复制前一分卷后自动激活并推荐下一卷，带行号范围与字符统计，支持盲操连续过关，小窗与 Mini 模式排版自适应。",
-          "企业内部邮件中继（Internal Email Relay）：在【设置 > 功能模块】中提供独立可选的邮件中继通道，支持内网端口 25 明文、内网 IP 免密白名单、自签证书 TLS 与工号认证，密码强制采用 AES-GCM 密文存储。",
-          "一键发给我自己（Send to Self 闭环）：收发件人均锚定为自身企业邮箱，本域路由零外发阻断与 DLP 违规风险；在图片预览面板与操作栏提供一键发送入口，外网电脑登录企业 Webmail 即可秒级提取原图附件。",
-          "零违规样式门禁防护：全局强化 CSS 令牌治理，通过自动化 strict style guard 门禁断言，确保全平台视觉一致性与毛玻璃层级稳定性。"
-        ],
-        "en-US": [
-          "Smart Text Chunk Splitter: Overcomes the strict 4096-character clipboard limit of bastion hosts and VDI environments with a 3500-char safe threshold, natural line-break heuristics, and 100% deterministic reassembly.",
-          "Ready Next Continuous Copy Flow: Automatically activates and highlights the subsequent chunk upon copying, complete with line ranges and character metrics, fully responsive in standard and Mini modes.",
-          "Internal Enterprise Email Relay: Placed under Settings > Feature Modules as an optional toggle; supports internal port 25, IP whitelist relay, self-signed TLS, and credential authentication with AES-GCM encrypted persistence.",
-          "One-Click Send-to-Self Workflow: Routes exclusively within corporate domain to eliminate DLP security triggers; provides one-click picture delivery from preview drawer for effortless retrieval via external Webmail.",
-          "Strict Style Guard Enforcement: Standardized design token compliance across all components with zero style guard violations, maintaining visual fidelity and responsive robustness."
-        ]
-      }
-    },
-    {
-      "version": "0.5.17",
-      "publishedAt": "2026-10-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-17",
-      "summary": {
-        "zh-CN": "新增选中即复制原地粘贴智能替换保护，解决高亮覆盖时冲刷原剪贴板的根本痛点，并修复抽屉组件状态残留异常。",
-        "en-US": "Introduced smart in-place replace protection for copy-on-select to prevent clipboard overwrite loss, and fixed residual state error in preview drawer."
-      },
-      "highlights": {
-        "zh-CN": [
-          "原地粘贴智能替换保护：利用底层键盘与鼠标双低级钩子（WH_KEYBOARD_LL / WH_MOUSE_LL）协同，在划选文字后若直接按 Ctrl+V 覆盖粘贴，毫秒级还原此前剪贴板资产并完成无缝替换，彻底告别原剪贴板被冲刷的焦虑。",
-          "意图场景自适应识别：单次点击移动光标、按键打字或切换应用窗口时，系统自动安全解除武装，确保正常信息摘抄与跨应用搬运 100% 顺畅生效。",
-          "通用设置与快捷开关：在设置 > 通用中新增【原地粘贴智能替换保护】开关，支持用户按需自定义启用状态并全局持久化。",
-          "抽屉组件稳定性修复：彻底移除 PreviewPanel 中历史重构遗留的未定义状态重置副作用，消除卡片切换时的运行时 ReferenceError 崩溃。"
-        ],
-        "en-US": [
-          "Smart In-Place Replace Protection: Employs synchronized low-level hooks (WH_KEYBOARD_LL / WH_MOUSE_LL) to preserve previous clipboard content; pressing Ctrl+V immediately after selection automatically restores original assets for seamless overwrite, eliminating unexpected clipboard loss.",
-          "Context-Aware Intent Detection: Automatically disarms replace mode upon cursor deselection click, keyboard typing, or window switching to guarantee frictionless cross-app copying.",
-          "General Settings Integration: Added a dedicated toggle for 'Smart in-place replace protection' under Settings > General with instant persistence.",
-          "Preview Drawer Stability Fix: Removed obsolete state reset effect in PreviewPanel, resolving runtime ReferenceError on item selection."
-        ]
-      }
-    },
-    {
-      "version": "0.5.16",
-      "publishedAt": "2026-10-23",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-16",
-      "summary": {
-        "zh-CN": "重构抽屉为高拓展性文本转换注册表架构，新增 Unicode 还原、终端清洗、路径转义等 8 大高频防报错动作与双模态明文预览。",
-        "en-US": "Refactored preview drawer into an extensible transform registry architecture, introducing 8 deterministic sanitization actions including Unicode decode, terminal prompt cleanup, path conversion, and inline decoded preview."
-      },
-      "highlights": {
-        "zh-CN": [
-          "插件化转换注册表架构：解耦 UI 渲染与转换规则，所有特征识别与文本清洗均以确定性纯函数规则声明，后续可零侵入无限拓展新模式。",
-          "高频防报错清洗规则：新增终端提示符（$、#、>）剥离、Windows 路径反斜杠转 POSIX 正斜杠、Token/密文隐形断行脱水、URL 百分号解码、Git 40位短 Hash 提取与环境变量 export 剥离。",
-          "JSON 压缩与时间戳整合：补齐多行 JSON 压缩为单行（专供 CLI 与环境变量），时间戳在抽屉底部常态清晰可见，一键复制格式化日期。",
-          "所见即所得双模态内联预览：针对 Unicode 转义（\\uXXXX）和 URL 乱码，支持在抽屉内一键切换【原始文本】与【解码明文】，双击直出明文。"
-        ],
-        "en-US": [
-          "Extensible Transform Registry: Decoupled UI components from text transformation rules, enabling declarative pure-function rule matching and zero-touch extensibility for future formats.",
-          "Deterministic Error-Prevention Actions: Introduced terminal prompt stripping ($, #, >), Windows backslash to POSIX slash conversion, token whitespace/break sanitization, URL percent-decode, 7-char Git short SHA extraction, and export prefix stripping.",
-          "JSON Compact & Timestamp Integration: Added multi-line JSON compaction to single-line for CLI/env usage, and embedded permanent formatted timestamp display in the preview metadata bar.",
-          "WYSIWYG Dual-Mode Inline Preview: Support instant toggling between [Raw] and [Decoded] views for Unicode escape sequences (\\uXXXX) and URL percent-encoding, with double-click copying the decoded text directly."
-        ]
-      }
-    },
-    {
-      "version": "0.5.15",
-      "publishedAt": "2026-10-23",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-15",
-      "summary": {
-        "zh-CN": "优化去重与缩进保护，下线自然语言 AI 搜索回归极速本地检索，并收敛 AI 标题信息密度准入门槛。",
-        "en-US": "Refined hash deduplication with indentation preservation, retired natural language AI search in favor of instant local FTS, and established an information-density threshold for AI titles."
-      },
-      "highlights": {
-        "zh-CN": [
-          "代码缩进保护与去重净化：哈希去重时保留代码和制表符缩进，避免代码格式被破坏；当重复命中更纯净的文本时，自动原地清洗数据库脏空格并刷新全文索引。",
-          "下线自然语言 AI 搜索：移除高延迟且繁琐的自然语言搜索面板与重排分支，检索体验全面回归毫秒级纯本地 SQLite FTS5 引擎，减少冗余开销。",
-          "AI 标题信息密度准入门槛：短文本（中文少于10字、英文少于25字符）及单行琐碎代码坚决不打标题，杜绝空洞标题噪音；多行复杂代码、结构化定义与完整备忘保持清晰提炼。"
-        ],
-        "en-US": [
-          "Code Indentation & Cleaner Deduplication: Code and tab indentation are preserved during hash normalization to avoid format loss, and cleaner text automatically replaces dirty whitespace upon duplicate detection.",
-          "Retired Natural Language AI Search: Removed the slow planning/reranking natural language search panel, restoring full focus on instant local SQLite FTS5 querying.",
-          "Information Density Gate for AI Titles: Trivial single-line code and short snippets (<10 CJK chars, <25 Western chars) no longer generate noisy placeholder titles, while structural code and memos retain high-value summaries."
-        ]
-      }
-    },
-    {
-      "version": "0.5.14",
-      "publishedAt": "2026-10-21",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-14",
-      "summary": {
-        "zh-CN": "加强临时分享安全防御，对接专属客户端鉴权与防刷机制，修复 403 客户端未授权拦截问题。",
-        "en-US": "Enhanced ephemeral share security with dedicated client authentication and rate-limiting integration, resolving 403 unauthorized client errors."
-      },
-      "highlights": {
-        "zh-CN": [
-          "客户端专属安全指纹：临时分享上传请求携带专属客户端认证标识，与边缘 WAF 和 Worker 联动，阻断未授权的恶意爬虫和自动化探测脚本。",
-          "分享中继配额防护与体积熔断：加密中继负载上限收敛至 2MB，结合 Cloudflare 边缘 Rate Limiting（10 秒 5 次），彻底消除共享中继被异常高频并发刷穿配额的隐患。",
-          "修复 403 未授权拦截：修复桌面端在发起中继分享时因未携带合法客户端凭据而被云端拦截（Relay upload failed: 403）的问题。",
-          "自建部署指引云端化：设置中的自建部署文档链接全面迁移至 Cloudflare 全球边缘托管页（https://qollect-share.zongqir.com/docs），去除私有服务器依赖与地址暴露。"
-        ],
-        "en-US": [
-          "Dedicated Client Security Fingerprint: Ephemeral share upload requests now carry dedicated client authentication headers to coordinate with Cloudflare edge WAF and Worker defenses, blocking unauthorized scraping bots and probe scripts.",
-          "Relay Quota Defense & Payload Limit: Refined the encrypted relay payload ceiling to 2MB, combined with Cloudflare edge rate limiting (5 requests per 10s) to completely safeguard against quota exhaustion.",
-          "Fix 403 Unauthorized Relay Errors: Resolved the 403 Forbidden failure when uploading encrypted payloads to the share relay by establishing authenticated desktop client transmission.",
-          "Cloudflare-Hosted Deployment Docs: Migrated the self-hosting setup guide to the Cloudflare Anycast edge endpoint (https://qollect-share.zongqir.com/docs), removing reliance on private file hosts."
-        ]
-      }
-    },
-    {
-      "version": "0.5.13",
-      "publishedAt": "2026-10-20",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-13",
-      "summary": {
-        "zh-CN": "重构跨设备分享架构，根除扫码乱码与心智负担，上线端到端加密（E2EE）10分钟阅后即焚中继服务。",
-        "en-US": "Overhauled cross-device sharing with end-to-end encryption (E2EE) and ephemeral relays, eliminating QR scanning corruption and configuration friction."
-      },
-      "highlights": {
-        "zh-CN": [
-          "二维码底层重构与乱码根治：彻底移除干扰现代扫码器的 ECI 声明，采用标准原生 UTF-8 字节流；容错率降为 Level L，大幅稀疏化点阵，消除屏幕摩尔纹干扰，微信与主流手机相机原生秒扫直读文本。",
-          "分级分享策略与零心智负担：≤150 汉字短文本强制走纯离线原生二维码（0 流量、秒出、数据不出设备）；长文本与多媒体自动走端到端加密中继；彻底废除复杂的“Unicode 文本兼容模式”勾选框。",
-          "端到端加密（E2EE）跨网分享：淘汰不稳定的第三方匿名图床和 S3，上线基于 Cloudflare Workers 的开源临时中继架构；数据在本地通过 AES-256-GCM 硬件级加密，解密 Key 仅存在于二维码 URL Hash 中，服务器无权解密，10 分钟后物理自动销毁。",
-          "极简设置与自建指引：设置页全面精简，默认内置极速中继服务（qollect-share.zongqir.com），支持自定义端点与一键连通性测试，并内置提供一键直达的自建部署开源文档。"
-        ],
-        "en-US": [
-          "QR Code Overhaul & Corruption Fix: Removed legacy ECI headers in favor of clean native UTF-8 byte streams; switched to EcLevel::L to reduce module density and prevent screen moiré interference, allowing instant recognition on WeChat and system cameras.",
-          "Size-Based Adaptive Sharing: Short text (≤150 Chinese chars) renders as pure offline QR codes with zero network traffic; long text and media automatically trigger E2EE relay. Dropped the redundant Unicode compatibility checkbox to remove cognitive friction.",
-          "End-to-End Encrypted (E2EE) Ephemeral Relay: Retired unstable public file hosts and heavy S3 configurations in favor of a lightweight Cloudflare Worker relay. Content is encrypted locally via AES-256-GCM with keys isolated in the URL hash, physically purged in 10 minutes.",
-          "Streamlined Settings & Self-Hosting Guide: Cleaned up the settings interface with built-in default relay (qollect-share.zongqir.com), custom endpoint support, connectivity testing, and a direct link to the 3-minute self-hosting deployment guide."
-        ]
-      }
-    },
-    {
-      "version": "0.5.12",
-      "publishedAt": "2026-10-19",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-12",
-      "summary": {
-        "zh-CN": "引入时间戳与日期时间卡片时钟语义化图标，精简右键上下文菜单并移除表层冗余操作。",
-        "en-US": "Introduced semantic clock icons for timestamps and date-time items, and streamlined the context menu by removing redundant surface actions."
-      },
-      "highlights": {
-        "zh-CN": [
-          "时间戳与日期时间智能识别与时钟图标：建立精确的离散时间格式门禁（覆盖 10/13 位 Unix 时间戳、ISO 8601、年月日时分秒等标准格式），历史流、工作区与收藏区卡片类型图标智能升级为时钟（Clock3），预览面板同步识别展示为“时间”类型。",
-          "右键上下文菜单深度降噪：移除与卡片表层交互重叠的“收藏”和“预览详情”菜单项，右键菜单高度缩减 68px，降低 Mini 窄窗模式下的翻折遮挡风险，聚焦纯文本复制、多选、编辑备注/标签等核心二级特化操作。"
-        ],
-        "en-US": [
-          "Smart Timestamp & Date-Time Recognition: Added discrete datetime detection covering 10/13-digit Unix timestamps, ISO 8601, and standard date formats. Card icons in history, workbench, and collections now dynamically display a Clock3 icon, and the preview panel accurately labels them as Time.",
-          "Streamlined Right-Click Context Menu: Removed redundant Favorite and Preview items that duplicate card-surface actions, reducing menu height by 68px to prevent overflow in Mini mode and keeping focus on specialized actions like plain text copying, multi-selection, and note editing."
-        ]
-      }
-    },
-    {
-      "version": "0.5.11",
-      "publishedAt": "2026-10-19",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-11",
-      "summary": {
-        "zh-CN": "新增 cURL Cookie 一键提取与调试器浅色模式对比度修复，优化翻译卡片视觉去噪与编辑备注视口抬升交互。",
-        "en-US": "Added one-click cURL Cookie extraction and fixed runner theme contrast, alongside translation card visual cleanup and auto-elevating edit modal inputs."
-      },
-      "highlights": {
-        "zh-CN": [
-          "cURL Cookie 一键提取与解析：支持智能解析 -b / --cookie 参数与请求头中的 Cookie，并在调试面板快捷操作栏增加一键复制 Cookie 按钮。",
-          "cURL 调试器主题对比度与设计令牌修复：彻底重构输入框与调试面板的背景与文字配色，清除深色硬编码回退，全面适配浅色与深色模式，杜绝黑底黑字问题。",
-          "翻译卡片视觉去噪与类型图标升级：移除历史流与收藏流卡片顶部突兀的独立文字药丸及空余留白，含译文条目的类型图标智能提升为多语言 Languages 图标，呈现更自然清爽。",
-          "编辑备注与标签视口自动平滑抬升：当长文本卡片打开编辑弹窗时，表单编辑区自动平滑滚动并抬升至舒适视野，彻底消除长文本下操作区域被挤出屏幕底部的困扰。"
-        ],
-        "en-US": [
-          "cURL Cookie Extraction: Parses -b / --cookie arguments and Cookie headers from cURL commands, providing a dedicated one-click Copy Cookie button in the action bar.",
-          "cURL Runner Theme Contrast Fix: Overhauled CSS variables with standardized design tokens, eliminating dark-on-dark text in light mode and ensuring crystal-clear readability.",
-          "Translation UI Polish & Semantic Icons: Removed excessive translation pill badges and redundant whitespace on cards, elevating item type icons to a Languages icon when translations are present.",
-          "Auto-Scrolling & Form Elevation in Edit Modal: Automatically scrolls and lifts the note and tag editing section into optimal view on long-content cards, preventing inputs from being pushed off-screen."
-        ]
-      }
-    },
-    {
-      "version": "0.5.10",
-      "publishedAt": "2026-10-18",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-10",
-      "summary": {
-        "zh-CN": "新增剪贴板静默 AI 智能翻译与语言守卫过滤机制，并引入 cURL 命令行智能识别与轻量请求执行器。",
-        "en-US": "Added background silent AI translation with smart code/command guards, along with cURL command detection and a mini request runner."
-      },
-      "highlights": {
-        "zh-CN": [
-          "剪贴板静默 AI 翻译：后台无缝异步翻译复制的文本内容并写入条目元数据，在历史流与收藏区卡片提供一键切换原文/译文及快速复制译文功能。",
-          "智能翻译守卫机制：自动识别并跳过代码片段、Shell 指令、URL 链接、文件路径、驼峰/下划线标识符及哈希值，精准保护技术文本，杜绝误翻与 Token 浪费。",
-          "预览面板多语言呈现：在详情预览区内原生挂载译文卡片与语言方向指示器，支持快速复制译文到剪贴板。",
-          "cURL 命令智能识别与 Mini 请求调试：剪贴板检测到 cURL 命令时自动解析出请求方法、URL、Headers 与 Body，支持在界面中快速执行请求并直观查看响应结果与耗时。",
-          "集成设置能力扩充：在设置面板的 AI 模块中新增静默自动翻译开关及自定义源语言与目标语言配置。"
-        ],
-        "en-US": [
-          "Silent AI Clipboard Translation: Seamlessly translates copied text in the background, offering quick toggle between original and translated text and instant translation copying on history and collection cards.",
-          "Smart Translation Guard: Automatically identifies and filters out code snippets, shell commands, URLs, file paths, camelCase/snake_case identifiers, and hashes, preventing erroneous translations and token waste.",
-          "Preview Panel Translation View: Displays a dedicated translation card with language pair indicators inside the preview panel for easy reading and one-click translation copying.",
-          "cURL Detection & Mini Runner: Automatically parses cURL commands into structured methods, headers, and payloads, enabling quick request execution and inline response inspection.",
-          "Enhanced AI Settings: Added configurable silent auto-translation toggles along with customizable source and target language pairs in the Integrations panel."
-        ]
-      }
-    },
-    {
-      "version": "0.5.9",
-      "publishedAt": "2026-10-18",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-9",
-      "summary": {
-        "zh-CN": "修复文本对比在 Mini 模式与收藏区下的调用阻断，重构对比数据源持久化与多选栏布局遮挡问题。",
-        "en-US": "Resolved text comparison blockages in Mini and Collection modes, and rebuilt source item persistence to eliminate lookup failures."
-      },
-      "highlights": {
-        "zh-CN": [
-          "Mini 模式对比全屏自适应：解禁 Mini 模式下点击对比与快捷键的拦截阻断，全屏沉浸呈现对比面板，并针对窄窗优化单列上下滚动阅读与紧凑操作栏。",
-          "收藏区多选对比无缝打通：修复多选对比候选池脱离收藏流的问题，支持在收藏区直接勾选卡片秒开差异对比。",
-          "搜索与异步条目对比数据零丢失：在状态机中引入对比源条目全局持久化，彻底消除因全局索引未收录导致对比面板找不到条目的缺陷。",
-          "对比界面层级与退出还原优化：对比模式激活时自动隐退多选浮动底栏杜绝遮挡操作，返回时精准还原进入前的单栏或双栏布局预设。"
-        ],
-        "en-US": [
-          "Mini Mode Fullscreen Comparison: Eliminated hardcoded mini-mode interception, enabling responsive full-panel comparison with single-column scrolling and compact action controls.",
-          "Collection Stream Compare Integration: Fixed candidate selection pool decoupling from collection items, allowing multi-selected favorite cards to launch side-by-side diffing seamlessly.",
-          "Zero Data Loss for Dynamic & Search Items: Introduced persistent source item caching in the store to eliminate missing item errors when comparing search results or lazy-loaded cards.",
-          "Clean Overlay Layering & Layout Restoration: Automatically dismissed floating multi-select bar during comparison to prevent action obstruction, with precise single/dual-pane layout restoration on exit."
-        ]
-      }
-    },
-    {
-      "version": "0.5.8",
-      "publishedAt": "2026-10-18",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-8",
-      "summary": {
-        "zh-CN": "彻底修复预览面板返回按钮状态死锁，优化 Windows 划词复制按键时序以杜绝输入法拦截冲突。",
-        "en-US": "Completely resolved preview back button deadlock, and optimized Windows copy-on-select key event timing to prevent IME interception."
-      },
-      "highlights": {
-        "zh-CN": [
-          "预览返回列表死锁彻底根治：修复在 Mini 模式与单栏模式下点击返回按钮无法退出预览界面的严重缺陷；首帧同步响应内容关闭，即刻卸载空预览并恢复主列表挂载。",
-          "退出预览精准还原视图布局：重构预览返回调度机制，自动根据进入前的单栏（纯历史流）、双栏或右栏工作区状态无缝恢复窗口布局。",
-          "划词复制按键时序与输入法解耦：重构 Windows 原生按键发送链路，引入硬件扫描码与时序微延迟，杜绝选中文本或双击触发复制时向输入法误敲字母「c」的痛点。"
-        ],
-        "en-US": [
-          "Eliminated Preview Back Button Deadlock: Fixed a critical state-lock issue where clicking back from preview failed to return to the history stream in Mini and single-column modes; enforced synchronous unmounting of empty preview panes and immediate restoration of the card stream.",
-          "Accurate View Layout Restoration: Rebuilt the preview exit pipeline to seamlessly restore the previous layout mode (single-column stream, dual-pane, or right workbench) upon leaving preview.",
-          "Decoupled Copy-on-Select from IME Interception: Rebuilt native Windows key event dispatching with hardware scan codes and precision timing separation, eliminating stray 'c' keystroke pollution into active input methods."
-        ]
-      }
-    },
-    {
-      "version": "0.5.7",
-      "publishedAt": "2026-10-18",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-7",
-      "summary": {
-        "zh-CN": "历史流虚拟列表冷启动防塌陷与卡片白屏死锁彻底修复，优化收藏流与历史流紧凑度一致性体验。",
-        "en-US": "Completely eliminated history stream virtual list blank screen deadlock & flex collapse, and aligned compact layout density between collection and history streams."
-      },
-      "highlights": {
-        "zh-CN": [
-          "历史流虚拟列表白屏死锁根治：彻底修复在冷启动、搜索/收藏模式快速切换或 Flex 容器初始高度计算为 0 时导致 Virtuoso 陷入零条目永久白板的严重缺陷；通过预设 initialItemCount 与容器 100% 高度约束，确保卡片首帧即刻稳定直出。",
-          "虚拟滚动内部组件与视口预加载优化：静态化与记忆化 Virtuoso 核心组件配置（Scroller / Footer / increaseViewportBy），消除由于 Store 状态变动触发的内联对象重评估与滚动抖动。",
-          "收藏夹与历史流疏密紧凑度完全对齐：统一调优收藏列表在全模式下的行高、条目间隙与信息层级，使收藏列表与常规历史流具备高度一致的高密度阅读与极速操作质感。"
-        ],
-        "en-US": [
-          "Eliminated History Virtual List Blank Screen Deadlock: Resolved a critical issue where initial flex container height collapse or rapid view switching caused react-virtuoso to deadlock with zero items; enforced 100% height and initialItemCount seeding for instant, resilient first-frame card rendering.",
-          "Optimized Virtual Scroller Components & Viewport Preloading: Memoized core Virtuoso component bindings and hoisted viewport margins to prevent unnecessary object churn and scroll stutter during Store updates.",
-          "Aligned Compact Density Across Collections and History: Standardized item padding, row gap, and typographic hierarchy between collection and history lists, ensuring consistent information density and swift ergonomics."
-        ]
-      }
-    },
-    {
-      "version": "0.5.6",
-      "publishedAt": "2026-10-16",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-6",
-      "summary": {
-        "zh-CN": "收藏流极简纯净与预览交互增强：收藏夹全尺寸统合为紧凑列表形态并移除冗余卡片网格，卡片操作栏极致瘦身，彻底修复备注编辑导致的误退出与空白缺陷。",
-        "en-US": "Pure collection list stream & enhanced preview UX: Standardized collection board into a unified compact list across all modes, streamlined card action toolbar, and eliminated preview dismissal & blank gaps during note editing."
-      },
-      "highlights": {
-        "zh-CN": [
-          "收藏夹体验全面极简化：无论在 Mini 模式还是普通窗口模式下，收藏区彻底废除分散且冗余的卡片网格/瀑布流模式，固定采用单列紧凑列表，移除顶部多余的视图切换按钮，信息呈现与浏览体验更加专注高质。",
-          "历史流卡片操作极致瘦身：单击卡片已具备直达全量预览抽屉能力，移除了卡片右上角重复冗余的放大展开图标，视觉负担进一步减负。",
-          "预览抽屉编辑备注防退出与空白消除：彻底解决预览界面添加/编辑备注时遮罩穿透误判导致抽屉意外退出的交互缺陷；重构备注编辑容器布局，条目内容始终自适应居于常驻可视区，彻底杜绝空白遮挡。"
-        ],
-        "en-US": [
-          "Standardized Pure Collection List Stream: Completely phased out the redundant multi-column card grid/masonry mode across both Mini and normal views, standardizing on a clean single-column list and removing unnecessary view toggle buttons.",
-          "Streamlined Compact Card Actions: With single-click already opening full rich preview, eliminated the redundant expand/preview badge icon on card headers to minimize visual clutter.",
-          "Fixed Note Edit Dismissal & Blank Overlap in Preview: Prevented unexpected preview drawer dismissal caused by mask click-through during note editing; refactored the note editor layout to keep content fully visible without awkward blank viewports."
-        ]
-      }
-    },
-    {
-      "version": "0.5.5",
-      "publishedAt": "2026-10-16",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-5",
-      "summary": {
-        "zh-CN": "体验统合与视觉净化：Mini 模式点击卡片直达完整高保真预览，彻底消除右上角背景泛黄渐变，精简全局设置认知负担。",
-        "en-US": "Unified preview & visual cleanup: Mini mode cards now open full rich preview directly, removed warm yellow background gradient tint, and streamlined settings."
-      },
-      "highlights": {
-        "zh-CN": [
-          "Mini 模式预览体验大统合：彻底废除狭窄拥挤的行内折叠预览与「小眼睛」二次跳转，点击卡片直接切入全量高保真预览抽屉，长文本、代码高亮、OCR 与大图一目了然，点返回或按 ESC 即可退回。",
-          "背景视觉氛围彻底净化：拔除面板背景网格光在右上角硬编码的暖黄警告色径向渐变，彻底解决深色及浅色模式下右上角脏黄渐进色溢出的视觉痛点，质感恢复纯净通透。",
-          "设置页精简与默认体验优化：将「窗口自适应自动切换」与「图片文字识别 (OCR)」收敛为默认常开核心能力，全面移除旧版本残留的「暂存」废弃概念，界面更加清爽专注。"
-        ],
-        "en-US": [
-          "Unified Mini Mode Preview Experience: Replaced cramped inline accordion preview and redundant 'eye' icon button with direct full-pane rich preview, supporting deep text scrolling, syntax highlighting, OCR, and instant ESC/back navigation.",
-          "Purified Ambient Background Lighting: Completely removed the hardcoded warm yellow radial gradient from the top-right corner in ambient overlay tokens, eliminating the murky yellowish tint across dark and light themes.",
-          "Streamlined Settings & Core Defaults: Standardized adaptive window switching and OCR text recognition as always-on default capabilities, while thoroughly purging legacy staging concept leftovers."
-        ]
-      }
-    },
-    {
-      "version": "0.5.4",
-      "publishedAt": "2026-10-15",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-4",
-      "summary": {
-        "zh-CN": "交互与视觉优化：彻底消除未选中条目时的空占位大黑框，实现列表常驻全宽与按需抽屉预览的流畅闭环体验。",
-        "en-US": "UX & visual refinement: eliminated empty placeholder black box, restoring full-width stream layout with clean on-demand drawer preview."
-      },
-      "highlights": {
-        "zh-CN": [
-          "彻底消除空占位大黑框：未选中条目且无对比/时间轴任务时，右侧多态面板自动收起，历史流与收藏板自然撑满视口，视野通透无割裂。",
-          "纯净按需抽屉预览流转：选中条目即时从侧方滑出高保真预览抽屉；点击返回、ESC 或背景遮罩立即平滑收起，不再残留无效空白占位。",
-          "空状态样式规范化重构：彻底剥离内联 style 属性并迁移至 CSS 类规范，根除 CSP 安全策略拦截报错，修复返回列表操作的响应闭环。"
-        ],
-        "en-US": [
-          "Eliminated Empty Placeholder Box: Right polymorphic panel auto-collapses when no active item is selected, allowing history and collection boards to utilize 100% viewport width.",
-          "Seamless On-Demand Drawer Preview: Clicking an item smoothly slides out the rich preview drawer; dismissing via back, ESC, or mask neatly hides it with zero orphaned layout residue.",
-          "Refactored Empty State Styles: Migrated all inline styles to standardized CSS classes to eliminate CSP policy blocks and ensure consistent fallback presentation."
-        ]
-      }
-    },
-    {
-      "version": "0.5.3",
-      "publishedAt": "2026-10-14",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-3",
-      "summary": {
-        "zh-CN": "紧急修复：拔除初始化已废弃方法调用引起的未捕获异常，彻底恢复剪贴板变动与手动添加的前端事件监听响应。",
-        "en-US": "Urgent bugfix: removed dead method call in app init that caused unhandled TypeError, fully restoring clipboard change and manual add event listeners."
-      },
-      "highlights": {
-        "zh-CN": [
-          "根除前端事件监听挂载死锁：移除重构遗留的无效 loadWorkbenches 调用，消除初始化 TypeError 阻断异常，确保 clipboard-changed 与 quick-note-saved 监听百分之百挂载生效。",
-          "剪贴板变动实时展示恢复：剪贴板复制及手动创建内容后，界面无需手动刷新，即时响应并实时渲染至历史流最顶部。",
-          "暴露应用全局状态调试接口：window.__QOLLECT_STORE__ 挂载就绪，支持通过 DevTools 直接排查组件数据流与状态变动。"
-        ],
-        "en-US": [
-          "Fixed App Init Event Listener Deadlock: Eliminated orphaned loadWorkbenches invocation that halted useEffect execution, ensuring clipboard-changed and quick-note-saved event listeners mount reliably.",
-          "Restored Real-Time Stream Rendering: Copying to system clipboard or manually adding notes now instantly updates the UI at the top of the history stream without requiring manual reloads.",
-          "Exposed Global Store Debug Anchor: App store is now bound to window.__QOLLECT_STORE__ for transparent inspection via DevTools console."
-        ]
-      }
-    },
-    {
-      "version": "0.5.2",
-      "publishedAt": "2026-10-14",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-2",
-      "summary": {
-        "zh-CN": "内建开发者调试工具、历史流时间戳自愈与列表更新容灾机制，全面强化数据加载稳定性。",
-        "en-US": "Built-in developer DevTools, automatic timestamp healing for history stream, and resilient data loading fallback."
-      },
-      "highlights": {
-        "zh-CN": [
-          "内建开发者调试支持：正式版支持通过系统托盘菜单「开发者工具」及全局快捷键（F12 / Ctrl+Shift+I）一键呼出 DevTools 控制台，便于排查异常与数据状态。",
-          "历史流时间戳自动清洗归位：数据库启动时自动检测并修复历史数据中的毫秒级及未来异常时间戳，防止新记录被脏数据挤出首屏列表。",
-          "聚焦与可见性状态感知自愈：当窗口重新获得焦点或显示状态变更时，自动平滑触发剪贴板增量刷新，保障列表与底层数据实时同步。",
-          "数据加载容灾平滑降级：轻量查询接口遇到解析异常时，自动平滑 fallback 至全量接口并输出诊断日志，杜绝静默失败。"
-        ],
-        "en-US": [
-          "Built-in DevTools Debugger: Release builds now support opening DevTools via tray menu 'Developer Tools' or shortcuts (F12 / Ctrl+Shift+I) for immediate runtime diagnostics.",
-          "Automatic Timestamp Healing: Automatically normalizes legacy millisecond and abnormal future timestamps in SQLite on startup to prevent new entries from being displaced.",
-          "Focus & Visibility Sync Healing: Re-focusing or unhiding the application window now triggers an incremental data refresh to ensure UI stays in sync with local storage.",
-          "Resilient Data Loading Fallback: If lightweight query decoding encounters an issue, data loading seamlessly falls back to full item query with diagnostic logging."
-        ]
-      }
-    },
-    {
-      "version": "0.5.1",
-      "publishedAt": "2026-10-12",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-1",
-      "summary": {
-        "zh-CN": "深度减负与体验重构：精简视图模式、修复预览交互闭环，物理移除悬浮窗、局域网同步及许可证模块，轻装上阵。",
-        "en-US": "Deep simplification & UX refinement: streamlined view modes, resolved preview flow deadlocks, physically removed floating widget, LAN sync, and license modules."
-      },
-      "highlights": {
-        "zh-CN": [
-          "模式精简与紧凑常驻：统一为迷你模式与多功能模式双态流转，彻底移除宽松模式，默认并唯一保持紧凑视图。",
-          "预览交互深度闭环：修复详情返回与小窗切换死锁，预览恢复为按需抽屉浮层唤起，返回彻底关闭抽屉，不再进入空白占位。",
-          "彻底物理移除悬浮窗：完全拔除悬浮小球与桌面气泡窗口全部代码及入口，大幅减少后台常驻进程与渲染开销。",
-          "彻底物理移除局域网同步：清理局域网设备发现、配对握手与底层网络服务，精简网络模块依赖。",
-          "全面解除付费与限制逻辑：彻底移除许可证激活与付费门槛，Beta 版全功能保持纯净无扰、即开即用。"
-        ],
-        "en-US": [
-          "Streamlined Modes & Compact Default: Window modes unified into Mini Mode and Full Mode, eliminating cozy density and fixing compact view as the single crisp standard.",
-          "Closed-Loop Preview UX: Fixed return navigation and mini-mode transition deadlocks; preview is now an on-demand drawer overlay that dismisses cleanly.",
-          "Complete Removal of Floating Widgets: Fully excised the floating widget ball and desktop bubble window to trim background runtime footprint.",
-          "Complete Removal of LAN Device Sync: Cleaned out mDNS discovery, device pairing, and background sync services for leaner networking.",
-          "Decoupled License & Paywall Logic: Stripped license activation and paywall checks, delivering a pure, distraction-free Beta experience."
-        ]
-      }
-    },
-    {
-      "version": "0.5.0",
-      "publishedAt": "2026-10-09",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-5-0",
-      "summary": {
-        "zh-CN": "大版本重构：全面剥离画布与复杂工作台，架构净减负 1.2 万行，回归极速“全量历史流 + 精选收藏夹”双流模型与常驻高保真深度预览。",
-        "en-US": "Major v0.5.0 redesign: completely removed canvas and heavy workbench for 12k+ LOC reduction, returning to lightning-fast history stream + favorites collection with persistent rich preview."
-      },
-      "highlights": {
-        "zh-CN": [
-          "轻量架构全面回归：物理拔除 ReactFlow 画布、手柄连线及独立工作台系统，卸载重型依赖，应用冷启动与内存占用显著改善。",
-          "经典双流高效交互：主视口收敛为极简的“全量历史流（滚动淘汰）”与“精选收藏板（长期留存）”，一键切换无认知负担。",
-          "常驻高保真深度预览：右侧面板重构为专属 PreviewPanel，支持长文本快速滚动、代码语法高亮、大图缩略与 OCR 文本提取，未选中条目时呈现精致毛玻璃空态。",
-          "数据无损平滑迁移：内置 SQLite Schema V9 原子迁移，历史工作台中的钉选内容与便签 100% 自动安全平移至收藏夹，老用户资产零丢失。",
-          "便签与拖拽直达收藏：快捷便签录入与外部文件拖入默认标记为收藏保存，避免被历史清理规则误淘。"
-        ],
-        "en-US": [
-          "Lightweight Core Refactor: Completely eliminated ReactFlow canvas whiteboard, bezier flowlines, and heavy workbench, slashing 12k+ LOC and optimizing startup memory.",
-          "Dual-Stream Simplicity: Main view refined into high-frequency History Stream (auto-pruned) and Curated Favorites Board (permanent assets) with zero cognitive friction.",
-          "Dedicated Rich Preview Panel: Right pane transformed into permanent high-fidelity PreviewPanel with syntax highlighting, deep text scrolling, image lightbox, and OCR text tools.",
-          "Zero-Loss Database Migration: Automated SQLite Schema V9 migration safely promotes all legacy workbench and sticky note items into favorites without data loss.",
-          "Direct Asset Persistence: Quick Notes and external dropped files are automatically favorited by default, immune to history auto-cleanup."
-        ]
-      }
-    },
-    {
-      "version": "0.4.9",
-      "publishedAt": "2026-09-16",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-9",
-      "summary": {
-        "zh-CN": "编辑卡片体验全新升级，工作台便签与多画布数据分桶彻底修复，画布置顶居中全貌灵动反馈。",
-        "en-US": "Revamped card editing workflow with prominent text editor, robust workbench canvas board data isolation, and organic fit-view focal feedback."
-      },
-      "highlights": {
-        "zh-CN": [
-          "原文优先编辑弹窗：编辑弹窗全面重构，原文内容置顶为主编辑区并支持字符统计，备注与标签轻量收拢，小窗及极窄迷你模式自适应排版。",
-          "工作台多画布数据分桶修复：彻底解决便签在默认工作台与自定义画板之间的归属判定、关联丢失与去重问题，画布状态更可靠稳定。",
-          "便签正文直接持久化：便签内容支持独立更新通道，修改直接落库与即时同步，免去整卡重建开销。",
-          "居中全貌灵动视野反馈：画布居中全览增加触觉动效与卡片微弹聚焦反馈，重置视野一目了然。",
-          "图片预览支持：编辑卡片弹窗支持图片类型条目的原图缩略预览。"
-        ],
-        "en-US": [
-          "Content-First Card Editor: Redesigned modal prioritizes direct content editing with live character count, compact notes and tags, and full mini-window responsiveness.",
-          "Workbench Board Isolation: Resolved data scoping and bucket deduplication across default and custom canvas boards, ensuring notes stay in place.",
-          "Direct Note Persistence: Added dedicated fast-path persistence for note content edits without full card reloads.",
-          "Dynamic Fit-View Feedback: Center View now delivers tactile button bounce, node pulse feedback, and clear state acknowledgment.",
-          "Image Preview Support: Card editor now supports native thumbnail previews for image items."
-        ]
-      }
-    },
-    {
-      "version": "0.4.8",
-      "publishedAt": "2026-09-13",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-8",
-      "summary": {
-        "zh-CN": "工作台便签画布交互大升级：支持点击卡片即刻就地编辑、平滑贝塞尔流线、窄窗智能折叠与全内联画布管理。",
-        "en-US": "Major canvas UX upgrade: inline note editing, smooth Bezier flowlines, responsive toolbar folding, and inline canvas management."
-      },
-      "highlights": {
-        "zh-CN": [
-          "卡片即点即编：便签正文接入原生内联文本框，点击即可直接输入与编辑，支持防抖自动保存与失焦保存。",
-          "平滑贝塞尔曲线：连线升级为自然柔和的贝塞尔流线，告别机械直角折线。",
-          "智能拓扑整理与字号保护：自动排列感知连线流向与先后逻辑，自适应排布列数，并防止缩放过小影响阅读。",
-          "全内联画布管理：新建、重命名、删除画布以及清除连线均在界面就地交互完成，彻底告别系统原生弹窗。",
-          "窄窗与迷你模式自适应：底部浮动工具栏支持容器感知，次要操作智能收拢为图标胶囊，小窗下依然整齐不挤压。"
-        ],
-        "en-US": [
-          "Direct Inline Note Editing: Click into any note on the canvas to write and edit instantly with auto-save.",
-          "Smooth Bezier Curves: Card connections now flow through graceful, organic Bezier curves instead of sharp step lines.",
-          "Topology-Aware Arrange & Font Protection: Smart arrangement preserves connection flow order and balances column density.",
-          "100% Inline Canvas Management: Create, rename, delete canvases and clear edges inline without native browser prompts.",
-          "Responsive Toolbar Folding: Bottom controls adapt intelligently in narrow and mini window modes."
-        ]
-      }
-    },
-    {
-      "version": "0.4.7",
-      "publishedAt": "2026-09-13",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-7",
-      "summary": {
-        "zh-CN": "全新上线灵动便签无限画布（Workbench Canvas）与双向拖拽，支持自由排版、多画布管理及磁吸连线。",
-        "en-US": "Introduced infinite Sticky Notes Canvas with bidirectional drag-and-drop, multi-canvas management, and magnetic card connectors."
-      },
-      "highlights": {
-        "zh-CN": [
-          "全新灵动便签画布（Workbench Canvas）：支持无限空间漫游、自由拖拽布局与角标缩放，打造 Apple Freeform / Miro 式的灵感整理台。",
-          "多画布管理系统：底部悬浮工具栏支持一键切换、新建、重命名与删除画布，便签位置与连线关系实时自动持久化。",
-          "双向无缝拖拽：支持从右侧历史流直接拖拽卡片落入画布指定位置，也可从画布拖出手柄快速移出至历史流。",
-          "卡片磁吸连线与视觉重构：支持四向磁吸连接线构建知识关系，精简卡片头部视觉，去除突兀底色与抢眼圆点。"
-        ],
-        "en-US": [
-          "New Sticky Notes Canvas (Workbench Canvas): Infinite canvas workspace with freeform dragging, tactile resizing, and grid auto-arrange.",
-          "Multi-Canvas Board Manager: Seamlessly switch, create, rename, and delete canvas boards with real-time auto-saving for layouts and edges.",
-          "Bidirectional Drag & Drop: Drag any item from History Stream directly onto the Canvas at drop coordinates, or drag off to unpin.",
-          "Magnetic Card Connectors: Connect cards across 4 directions with clean static flow lines, accompanied by a refined, distraction-free header design."
-        ]
-      }
-    },
-    {
-      "version": "0.4.6",
-      "publishedAt": "2026-08-29",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-6",
-      "summary": {
-        "zh-CN": "新增划选快捷动作气泡（时间戳/链接/算式/色值/外文），精简 CI 发版流程并提速 3 倍。",
-        "en-US": "Added contextual quick action bubble for selections, streamlined CI release workflow for 3x faster builds."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增「划选快捷动作气泡」可选特性，划选时间戳、链接、数学算式、色值或外文词句时在光标旁展示极简毛玻璃微气泡。",
-          "零打扰智能模式：普通中文与常规文本完全静默无弹窗，一键操作后平滑淡出，支持 ESC 立即销毁与边缘防溢出。",
-          "精简 GitHub Actions 发版流水线，优化 Windows 专属打包构建，发布流程提速 3 倍以上。"
-        ],
-        "en-US": [
-          "Added optional 'Quick Action Bubble' on text selection, showing contextual frosted glass action pills for timestamps, URLs, math, colors, and translation.",
-          "Zero-interruption design: stays completely silent for ordinary text, provides one-click actions, and dismisses smoothly on escape or outside clicks.",
-          "Streamlined CI release workflow focused on Windows release packaging, speeding up build times by over 3x."
-        ]
-      }
-    },
-    {
-      "version": "0.4.5",
-      "publishedAt": "2026-08-29",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-5",
-      "summary": {
-        "zh-CN": "新增 Windows 平台可选的鼠标划选及双击选词自动复制功能。",
-        "en-US": "Added optional copy-on-select and double-click word selection copy for Windows."
-      },
-      "highlights": {
-        "zh-CN": [
-          "在 Windows 上支持开启「鼠标划选自动复制」，选中文本并松开鼠标后自动复制到剪贴板。",
-          "支持可选的「双击选词自动复制」子项，双击选中单词时自动触发复制。",
-          "内置防误触保护，自动排除 Qollect 自身窗口与修饰键组合操作，并复用全局 Hash 去重管道。"
-        ],
-        "en-US": [
-          "Added optional 'Copy on text selection' on Windows to auto-copy highlighted text upon mouse release.",
-          "Added optional 'Copy on double-click selection' sub-toggle for quick word copying.",
-          "Built-in accidental trigger prevention: ignores Qollect's own window, modifier keys, and leverages global Hash deduplication."
-        ]
-      }
-    },
-    {
-      "version": "0.4.4",
-      "publishedAt": "2026-08-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-4",
-      "summary": {
-        "zh-CN": "更新分发与自动更新源切换至 dl.zongqir.com，优化全球下载稳定性。",
-        "en-US": "Migrate updater and distribution endpoints to dl.zongqir.com for improved download reliability."
-      },
-      "highlights": {
-        "zh-CN": [
-          "分发与自动更新源统一接入 dl.zongqir.com，保障客户端更新直连与下载体验。",
-          "优化 Cloudflare 边缘静态分发与 WAF 质询放行策略，提升跨地区访问稳定性。"
-        ],
-        "en-US": [
-          "Migrated distribution and updater endpoints to dl.zongqir.com for reliable client updates.",
-          "Optimized Cloudflare edge distribution and WAF challenge bypass rules for improved global availability."
-        ]
-      }
-    },
-    {
-      "version": "0.4.3",
-      "publishedAt": "2026-08-23",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-3",
-      "summary": {
-        "zh-CN": "新增可选输入补录，并完善自托管分析收集的同步状态、失败提示和输入法文本去重。",
-        "en-US": "Added optional input capture and improved self-hosted collector sync status, failure feedback, and IME text deduplication."
-      },
-      "highlights": {
-        "zh-CN": [
-          "在 Windows 上可选补录未进入剪贴板的已稳定输入内容，并提供一次性输入框支持检测；密码框和 Qollect 自身会自动跳过。",
-          "输入法逐步更新的文本会在同一条历史记录中就地更新，避免 A、A+B、A+B+C 形成多条重复记录。",
-          "自托管分析收集现显示最近同步时间；立即同步会汇总失败原因，便于定位服务器或网络问题。"
-        ],
-        "en-US": [
-          "On Windows, optionally capture settled text that never reaches the clipboard, with a one-time input-field support check; password fields and Qollect itself are skipped automatically.",
-          "Incremental IME text updates now revise one history item in place, preventing A, A+B, and A+B+C from becoming duplicate records.",
-          "The self-hosted collector now shows the latest sync time, and Sync now summarizes failure reasons to make server and network issues easier to diagnose."
-        ]
-      }
-    },
-    {
-      "version": "0.4.2",
-      "publishedAt": "2026-08-22",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-2",
-      "summary": {
-        "zh-CN": "移除截图复制入口，并让自托管分析收集按批次携带本地 AI 标签。",
-        "en-US": "Removed screenshot copy and added batched self-hosted analysis uploads with local AI tags."
-      },
-      "highlights": {
-        "zh-CN": [
-          "移除截图识别复制入口与专用后台调用，保留图片条目 OCR。",
-          "自托管分析收集改为每 5 分钟批量上传，避免抢占本地 AI 标签生成。",
-          "上传事件可包含本地 AI 标签；用户手动标签不会上传。"
-        ],
-        "en-US": [
-          "Removed screenshot-to-copy entry points and dedicated backend calls while preserving image OCR.",
-          "Self-hosted analysis uploads now run in five-minute batches so local AI tagging can complete first.",
-          "Upload events can include local AI tags; manually added tags are not sent."
-        ]
-      }
-    },
-    {
-      "version": "0.4.1",
-      "publishedAt": "2026-08-22",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-1",
-      "summary": {
-        "zh-CN": "为自托管分析收集补充可观测上传状态与手动同步。",
-        "en-US": "Added observable upload status and manual sync for the self-hosted analysis collector."
-      },
-      "highlights": {
-        "zh-CN": [
-          "设置页显示今日成功上传数和最近 24 小时待上传数，不展示剪贴板正文。",
-          "新增立即同步操作，返回本次成功、失败和剩余待上传数量。",
-          "修正关闭或未完整配置收集服务时，新的剪贴板条目被误记为已上传的问题。"
-        ],
-        "en-US": [
-          "Settings now show today's successful uploads and pending uploads from the last 24 hours without exposing clipboard content.",
-          "Added a Sync now action with uploaded, failed, and remaining counts for the current run.",
-          "Fixed new clipboard items being marked as uploaded when the collector is disabled or incomplete."
-        ]
-      }
-    },
-    {
-      "version": "0.4.0",
-      "publishedAt": "2026-08-22",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-4-0",
-      "summary": {
-        "zh-CN": "新增自托管剪贴板文本分析收集能力，支持后台上传、隐私提示和轻量 Collector 服务部署。",
-        "en-US": "Added self-hosted clipboard text collection for background analysis with privacy notices and a lightweight Collector deployment."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增自托管分析收集设置，可配置服务器地址和访问密码。",
-          "仅上传文本和链接，图片、文件和二进制内容不会上传。",
-          "后台只处理最近 24 小时记录，失败不会形成长期积压。",
-          "提供连接测试、按天归档的 Go Collector 和 Docker Compose 部署方式。",
-          "支持 GHCR 镜像发布，并提供已有 Caddy/独立 Caddy 两种部署模式。"
-        ],
-        "en-US": [
-          "Added self-hosted collector settings with a configurable endpoint and access token.",
-          "Only text and link records are uploaded; images, files, and binary content are skipped.",
-          "Background retries are limited to the latest 24 hours without a long-lived failed queue.",
-          "Added a lightweight Go Collector with daily JSONL archives and Docker Compose deployment.",
-          "Added GHCR image publishing with existing-proxy and standalone-Caddy deployment modes."
-        ]
-      }
-    },
-    {
-      "version": "0.3.12",
-      "publishedAt": "2026-06-27",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-12",
-      "summary": {
-        "zh-CN": "修复语音输入等“临时复制再恢复原剪贴板”场景下的排序异常，让真正的新内容稳定留在历史顶部。",
-        "en-US": "Fixed recency ordering for clipboard rollback flows such as voice input tools that temporarily copy new text and then restore the previous clipboard content."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增短时 A -> B -> A 剪贴板回滚识别，避免输入法恢复旧内容时把旧条目错误顶回第一。",
-          "语音输入、输入法上屏等“借用剪贴板再恢复”的流程里，真正的新文本会更稳定地保留在历史流顶部。",
-          "保留正常重复复制的既有行为，手动重新复制旧内容时仍然会按最近活动更新时间回到前面。",
-          "补充后端单元测试，覆盖短时回滚抑制、正常双击复制保持有效、超时回退不误判等场景。"
-        ],
-        "en-US": [
-          "Added short-window A -> B -> A clipboard rollback detection so restored older content no longer jumps back to the top by mistake.",
-          "In voice input and IME flows that temporarily borrow the clipboard, the real newly produced text now stays at the top more reliably.",
-          "Preserved the existing behavior for normal repeated copies, so intentionally copying an older item again still refreshes its recency.",
-          "Added backend unit tests covering rollback suppression, preserved double-copy behavior, and late-return cases that should not be suppressed."
-        ]
-      }
-    },
-    {
-      "version": "0.3.11",
-      "publishedAt": "2026-05-27",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-11",
-      "summary": {
-        "zh-CN": "优化隐藏后重开体验，默认保留主窗口壳，并让低内存模式先释放重内容再按需重建窗口。",
-        "en-US": "Improved reopen behavior after hiding the app by keeping the main window shell by default and making low memory mode release heavy content before rebuilding the window only when needed."
-      },
-      "highlights": {
-        "zh-CN": [
-          "普通模式下关闭到托盘后不再 30 秒销毁主 WebView，减少再次打开时看到启动转圈的概率。",
-          "低内存模式改为分阶段释放：先清理历史流、收藏区、工作区和预览缓存，长时间后台后才释放窗口壳。",
-          "将低内存模式的窗口壳释放延迟从 12 秒调整为 120 秒，短时间重开优先保持快速恢复。",
-          "收藏区和工作区现在会响应内存挂起与恢复，避免只释放历史流导致状态和内存策略不一致。",
-          "更新中英文设置说明，让用户更清楚低内存模式会在内存占用与唤起速度之间做取舍。"
-        ],
-        "en-US": [
-          "In normal mode, hiding to tray no longer destroys the main WebView after 30 seconds, reducing the chance of seeing the startup spinner on reopen.",
-          "Low memory mode now releases memory in stages: history, collection, workbench, and preview caches are cleared before the window shell is released after longer background time.",
-          "The low-memory window-shell release delay increased from 12 seconds to 120 seconds so short reopens prioritize fast restore.",
-          "Collection and Workbench now respond to memory suspend and resume signals, keeping their state cleanup aligned with History.",
-          "Updated bilingual settings copy so users can better understand the tradeoff between lower idle memory and wake-up speed."
-        ]
-      }
-    },
-    {
-      "version": "0.3.10",
-      "publishedAt": "2026-04-25",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-10",
-      "summary": {
-        "zh-CN": "优化文本去重判定，减少同一句内容因空格、换行或零宽字符差异被拆成多条的问题。",
-        "en-US": "Improved text deduplication so the same sentence is less likely to split into multiple history items because of whitespace, line-ending, or zero-width character differences."
-      },
-      "highlights": {
-        "zh-CN": [
-          "文本判重改为先做安全规范化，再参与 content_hash 计算，统一处理首尾空白、换行风格、行尾空白和常见零宽字符。",
-          "保留正文内部空格差异，避免代码、命令、表格等内容被过度合并。",
-          "统一剪贴板监听、手动新增文本和当前内容定位的 hash 口径，未来新入库数据的判重结果更一致、更稳定。"
-        ],
-        "en-US": [
-          "Text deduplication now uses a safer normalization step before computing content_hash, covering outer whitespace, line endings, trailing line whitespace, and common zero-width characters.",
-          "Internal spacing differences are still preserved so code, commands, and tabular content are not merged too aggressively.",
-          "Clipboard monitoring, manual text insertion, and current-content lookup now share the same hash rule, making future deduplication more consistent and predictable."
-        ]
-      }
-    },
-    {
-      "version": "0.3.9",
-      "publishedAt": "2026-04-24",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-9",
-      "summary": {
-        "zh-CN": "修正 mini 模式默认落点，并让重新复制旧内容时刷新最近活动时间，列表排序终于更符合真实使用习惯。",
-        "en-US": "Adjusted the default mini-mode landing view and refreshed recent activity timestamps when older items are copied again so sorting better matches real usage."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复 mini 模式默认落到工作区的问题，常规场景下进入 mini 会优先回到历史流，只有预览、对比、时间线或工作区独占视图才保留面板语义。",
-          "当用户从历史流、收藏区或工作区重新复制一条已有内容时，会同步刷新该条记录的 updated_at，后续按最近活动排序时会更贴近真实使用轨迹。",
-          "前端在复制成功后会立即更新本地列表顺序，不需要等待下一次全量刷新，重新使用过的内容会更快回到前面。"
-        ],
-        "en-US": [
-          "Fixed the default mini-mode landing target so regular mini entry returns to the history stream, while preview, compare, timeline, and panel-only workbench views still keep their panel-first behavior.",
-          "When an existing item is copied again from history, collection, or workbench, its updated_at timestamp is refreshed so recency-based sorting better reflects actual reuse.",
-          "The frontend now reorders the local list immediately after a successful copy, so reused items move forward without waiting for a full reload."
-        ]
-      }
-    },
-    {
-      "version": "0.3.8",
-      "publishedAt": "2026-04-20",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-8",
-      "summary": {
-        "zh-CN": "轮换更新签名密钥并同步官网回退下载版本，确保后续自动更新与官网分发重新回到同一条稳定链路。",
-        "en-US": "Rotated the updater signing keys and aligned the website fallback download version so automatic updates and site distribution are back on the same reliable path."
-      },
-      "highlights": {
-        "zh-CN": [
-          "重新生成并切换 Tauri updater 签名密钥，修复发布流程中私钥签名与仓库公钥验签不一致的问题。",
-          "同步更新 GitHub Release workflow 使用的签名 secrets，后续构建产物会使用新的签名链路生成更新元数据。",
-          "将应用版本提升到 0.3.8，并补齐本次中英文更新说明，保持客户端弹窗、latest.json、GitHub Release 与官网 changelog 继续共用同一数据源。",
-          "同步推进官网下载区的 fallback 版本，避免 latest.json 临时不可用时页面仍回落到过旧安装包。"
-        ],
-        "en-US": [
-          "Regenerated and switched the Tauri updater signing keys to fix the mismatch between the signing secret and the repository public key during release verification.",
-          "Updated the signing secrets used by the GitHub Release workflow so future builds generate updater metadata through the new signing chain.",
-          "Bumped the app to 0.3.8 and added bilingual release notes so the in-app prompt, latest.json, GitHub Release, and website changelog continue sharing one source of truth.",
-          "Moved the website download fallback forward as well, so the page no longer drops back to an outdated installer when latest.json is temporarily unavailable."
-        ]
-      }
-    },
-    {
-      "version": "0.3.7",
-      "publishedAt": "2026-04-19",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-7",
-      "summary": {
-        "zh-CN": "默认开启开机自启，并继续打磨历史流与工作区的窄窗界面，让整体布局更紧凑也更顺眼。",
-        "en-US": "Enabled autostart by default and continued refining narrow-window history and workbench layouts so the interface feels tighter and more visually consistent."
-      },
-      "highlights": {
-        "zh-CN": [
-          "默认开启开机自启，并在首次启动时持久化设置，新安装后无需额外配置即可随系统启动。",
-          "收紧标题栏、顶部筛选区与快速记录相关样式，统一紧凑和宽松密度下的顶部节奏。",
-          "历史流顶部搜索筛选区与下方卡片重新对齐，mini 与正常模式同步弱化卡片边框、阴影和卡片间分隔线。",
-          "工作区在窄窗和单列场景下进一步压缩卡片内边距、字号和列宽约束，减少右侧内容被截断的问题。"
-        ],
-        "en-US": [
-          "Enabled autostart by default and persisted the setting on first launch, so fresh installs can start with the system without extra setup.",
-          "Tightened the title bar, top filter rail, and quick-note styling to keep a more consistent top rhythm across compact and cozy densities.",
-          "Realigned the history search rail with the cards below it, and softened card borders, shadows, and separators in both normal and mini modes.",
-          "Further compacted workbench cards in narrow and single-column layouts by reducing padding, type scale, and column constraints so the right side is less likely to feel clipped."
-        ]
-      }
-    },
-    {
-      "version": "0.3.6",
-      "publishedAt": "2026-03-26",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-6",
-      "summary": {
-        "zh-CN": "继续收紧顶部标题栏占位，并优化工作区空态在窄窗下的展示，让界面更紧凑也更易读。",
-        "en-US": "Further tightened the title-bar footprint and improved narrow workbench empty-state presentation so the interface stays compact without losing readability."
-      },
-      "highlights": {
-        "zh-CN": [
-          "继续压缩标题栏高度、按钮尺寸和左右留白，降低顶部菜单区域的整体视觉占用。",
-          "工作区空态移除普通状态下的内圈虚线框，缓解窄窗与 mini 模式下的文字拥挤和截断感。",
-          "保留工作区错误态的边框语义，确保加载失败或筛选异常时仍有明确状态反馈。",
-          "同步收敛 compact 密度下的标题栏比例，让 mini 与正常模式的顶部节奏更一致。"
-        ],
-        "en-US": [
-          "Further reduced title-bar height, button sizes, and horizontal padding to make the entire top menu area feel lighter.",
-          "Removed the inner dashed frame from the normal workbench empty state so narrow and mini layouts no longer squeeze the guidance text as aggressively.",
-          "Kept the bordered treatment for workbench error states so load or filtering failures still remain visually explicit.",
-          "Aligned compact-density title-bar proportions with the updated layout so normal and mini modes keep a more consistent top rhythm."
-        ]
-      }
-    },
-    {
-      "version": "0.3.5",
-      "publishedAt": "2026-03-21",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-5",
-      "summary": {
-        "zh-CN": "继续打磨标题栏与顶部操作区细节，统一默认态视觉层级并修复透明度调节时的布局挤压问题。",
-        "en-US": "Continued refining the title bar and top controls by unifying default visual hierarchy and fixing layout shifts during transparency adjustment."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复标题栏透明度调节指示器在不同百分比下挤压布局、下沉到下一层的问题。",
-          "收紧标题栏工具条体积，降低顶部控件的视觉占用，让界面更克制。",
-          "统一标题栏按钮默认态的深浅层级，仅在 hover / 激活态保留语义差异。",
-          "移除左上角品牌图标与名称，标题栏改为更纯粹的工具条布局。",
-          "继续优化卡片与快速记录区域的文本可选规则，减少非正文内容被误选中。"
-        ],
-        "en-US": [
-          "Fixed the title-bar transparency indicator so different percentage values no longer push layout or spill into the next row.",
-          "Tightened the visual size of the title-bar tool groups to make the top controls feel lighter and more restrained.",
-          "Unified the default icon tone across title-bar buttons while keeping semantic differences for hover and active states.",
-          "Removed the top-left brand logo and title to simplify the title bar into a cleaner tool-focused layout.",
-          "Further refined text-selection behavior in cards and the quick-note area to reduce accidental selection outside main content."
-        ]
-      }
-    },
-    {
-      "version": "0.3.4",
-      "publishedAt": "2026-03-15",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-4",
-      "summary": {
-        "zh-CN": "继续优化历史流与工作区性能，降低收起后重开的等待感，并修复相关布局回归。",
-        "en-US": "Continued improving history/workbench performance, reduced reopen latency after collapsing, and fixed the related layout regression."
-      },
-      "highlights": {
-        "zh-CN": [
-          "历史流、工作区与收藏区继续减少整表扫描，改为更多索引读取与按需计算。",
-          "优化工作区 pinned 数据链路，降低筛选、排序和批量操作时的重渲染成本。",
-          "优化窗口隐藏后的恢复路径，减少快速收起再打开时的等待感。",
-          "修复桌面布局切换过程中的界面回归，恢复列表与右侧面板的正常显示。",
-          "继续拆分低频弹层资源，降低主包压力与非必要加载。"
-        ],
-        "en-US": [
-          "Further reduced full-list scans across history, workbench, and collection by using indexed reads and more on-demand computation.",
-          "Optimized the pinned-item data path in Workbench to cut rerender cost during filtering, sorting, and batch actions.",
-          "Improved the restore path after hiding the window to reduce perceived delay during quick reopen flows.",
-          "Fixed the desktop layout regression introduced during panel-toggle optimization and restored normal list/panel rendering.",
-          "Continued splitting low-frequency overlays out of the main bundle to reduce unnecessary startup cost."
-        ]
-      }
-    },
-    {
-      "version": "0.3.3",
-      "publishedAt": "2026-03-15",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-3",
-      "summary": {
-        "zh-CN": "聚焦预览编辑回写与多工作区切换体验，继续统一列表交互显隐规则并收敛样式 token。",
-        "en-US": "Focused on preview edit persistence and multi-workbench switching while further unifying list hover behavior and tightening style token usage."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复预览区正文编辑后保存但内容未即时刷新的问题，编辑结果会立即回写到当前预览与列表状态。",
-          "继续优化多工作区与面板切换体验，补齐默认工作台、切换入口和工作区标注等交互细节。",
-          "统一列表卡片的信息显隐规则，来源信息与工具操作按悬浮展示，固定或收藏状态不再长期占用注意力。",
-          "修复历史流单行内容下双击复制与自动粘贴的边界问题，减少窄窗和特殊内容场景下的误判。",
-          "清理快速记录与收藏区相关样式 token，恢复严格样式守卫为零告警状态。"
-        ],
-        "en-US": [
-          "Fixed the case where saving edited preview text did not refresh immediately, and now write back changes to both the active preview and list state right away.",
-          "Continued refining multi-workbench and panel switching with clearer default workspace behavior, switch entry points, and workbench labeling details.",
-          "Unified list-card visibility rules so source labels and tool actions appear on hover instead of staying persistent after pinning or favoriting.",
-          "Resolved edge cases around double-click copy and auto-paste for single-line history items, especially in narrow layouts and special-content scenarios.",
-          "Cleaned up style tokens for quick note and collection UI so strict style-guard checks return to zero warnings."
-        ]
-      }
-    },
-    {
-      "version": "0.3.2",
-      "publishedAt": "2026-03-12",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-2",
-      "summary": {
-        "zh-CN": "进一步收敛历史流与收藏区信息密度，补齐模式切换反馈并优化工作区排序入口体验。",
-        "en-US": "Further tightened history/collection information density, added clearer mode-switch feedback, and refined workbench sort entry behavior."
-      },
-      "highlights": {
-        "zh-CN": [
-          "切换紧凑/宽松密度时新增全局 toast 提示，当前模式状态更明确。",
-          "工作区长按进入排序时会自动展开筛选区，并给出“上方完成、下方拖拽”的操作提示。",
-          "移除历史流日期导航与分组头（如“今天 88”），减少重复信息占位。",
-          "收藏区移除仅展示总数的独立行，只有存在筛选/状态信息时才展示元信息行。"
-        ],
-        "en-US": [
-          "Added global toasts when switching Compact/Cozy density so the active mode is always explicit.",
-          "Long-press sorting in Workbench now auto-expands filters and shows a clearer \"finish above, drag below\" hint.",
-          "Removed history date navigation and group headers (for example \"Today 88\") to reduce redundant vertical usage.",
-          "Removed the collection-only count row and now render the meta row only when there is actual filter/status information."
-        ]
-      }
-    },
-    {
-      "version": "0.3.1",
-      "publishedAt": "2026-03-11",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-1",
-      "summary": {
-        "zh-CN": "聚焦工作区效率与稳定性，修复关键竞态问题并优化筛选与操作反馈交互。",
-        "en-US": "Focused on workbench efficiency and stability with critical race-condition fixes and smoother filtering/action feedback."
-      },
-      "highlights": {
-        "zh-CN": [
-          "修复快速记录窗口在高频开关下的竞态锁死问题，避免无法再次打开或关闭。",
-          "工作区置顶排序调整为“最新置顶优先”，新增项默认出现在前面，符合近期优先的使用习惯。",
-          "工作区筛选入口并入快速笔记输入区，并支持折叠状态记忆，减少顶部空间占用。",
-          "工作区“操作”升级为可配置主操作，一键执行常用动作，减少二次点击路径。",
-          "操作反馈改为悬浮 toast，不再挤压底部按钮区域，交互过程更稳定。"
-        ],
-        "en-US": [
-          "Fixed a rapid open/close race in Quick Input that could lock the window state and block reopen/close actions.",
-          "Updated workbench pin ordering to recency-first so newly pinned items appear at the top by default.",
-          "Merged workbench filter entry into the quick-note input area and persisted collapsed state to save vertical space.",
-          "Upgraded workbench \"Actions\" to a configurable primary action with one-click execution for common tasks.",
-          "Switched operation feedback to floating toasts to prevent bottom action-bar layout jumps."
-        ]
-      }
-    },
-    {
-      "version": "0.3.0",
-      "publishedAt": "2026-03-09",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-3-0",
-      "summary": {
-        "zh-CN": "围绕筛选链路、工作区交互与预览体验完成一轮系统升级，稳定性与可控性显著提升。",
-        "en-US": "Delivered a system-wide upgrade across filtering, workbench interactions, and preview ergonomics with stronger reliability and control."
-      },
-      "highlights": {
-        "zh-CN": [
-          "统一历史流、收藏区、工作区的筛选策略，默认优先走后端查询，结果一致性更高。",
-          "新增并完善内部来源复制控制：可关闭 Qollect 来源回流，后端采集链路增加来源拦截兜底。",
-          "删除与移出等高风险操作补齐首击提示与二次确认，显著降低误触删除概率。",
-          "窄窗口与 mini 模式下优化工作区筛选栏、标题栏按钮对齐与触控尺寸，拥挤和错位问题得到修复。",
-          "图片预览体验增强：新增“仅看图片”入口、缩放提示与灯箱滚轮缩放/拖拽，查看大图更顺手。"
-        ],
-        "en-US": [
-          "Unified filtering behavior across history, collection, and workbench with backend-first querying for stronger result consistency.",
-          "Added and hardened internal-source copy controls, including backend ingestion guards when Qollect-origin capture is disabled.",
-          "Improved destructive-action safety with first-click toasts and second-click confirmation for delete/remove flows.",
-          "Refined narrow-window and mini-mode usability by fixing crowded workbench filters, titlebar alignment, and tap-target sizing.",
-          "Enhanced image preview with an \"Image only\" entry, clearer zoom guidance, and lightbox wheel-zoom plus drag panning."
-        ]
-      }
-    },
-    {
-      "version": "0.2.7",
-      "publishedAt": "2026-03-05",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-2-7",
-      "summary": {
-        "zh-CN": "聚焦收藏区体验，补齐视图切换与交互细节，收藏管理更清晰顺手。",
-        "en-US": "Focused on favorites/workbench experience with view switching and interaction refinements for clearer, smoother collection management."
-      },
-      "highlights": {
-        "zh-CN": [
-          "收藏区新增视图切换能力，支持按不同浏览偏好切换展示方式。",
-          "继续优化收藏栏结构与操作路径，常用动作更集中、反馈更直接。",
-          "完善收藏项的交互处理细节，减少状态切换时的困惑与误触。",
-          "同步优化相关历史流文件展示细节，收藏与历史协同更顺滑。"
-        ],
-        "en-US": [
-          "Added view switching in the favorites/workbench area for different browsing preferences.",
-          "Further refined favorites panel structure and action flow for clearer, faster operations.",
-          "Improved favorite-item interaction handling to reduce confusion and mis-taps during state changes.",
-          "Polished related history-file presentation details for smoother flow between history and favorites."
-        ]
-      }
-    },
-    {
-      "version": "0.2.6",
-      "publishedAt": "2026-03-03",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-2-6",
-      "summary": {
-        "zh-CN": "新增可选的截图识别入口，并补齐拖动成文件、多选与小屏编辑增强，整体更稳更顺手。",
-        "en-US": "Added an optional Smart Copy entry plus drag-to-file, multi-select, and small-screen editing enhancements for a cleaner, more reliable workflow."
-      },
-      "highlights": {
-        "zh-CN": [
-          "设置中新增“显示截图识别按钮”开关，默认关闭，主界面更简洁。",
-          "开启后会在设置页给出触发位置提示，明确可从标题栏左侧入口启动。",
-          "截图识别入口图标升级为更直观的扫描样式，降低识别路径理解成本。",
-          "智能复制在 Windows 下改为系统 Native OCR 优先，云端/当前配置作为失败兜底。",
-          "即使云端 OCR 短暂异常，也能优先依赖本地 OCR 保证可用性。",
-          "新增“拖动文字生成文件”能力，可将文本内容直接拖出为文件用于跨应用交付。",
-          "多选流程持续优化，批量操作路径更清晰，组合处理更高效。",
-          "小屏幕下编辑区按钮可用性增强，避免窄窗场景按钮拥挤或难以点击。"
-        ],
-        "en-US": [
-          "Added a \"Show Smart Copy Button\" setting and turned it off by default to keep the main UI cleaner.",
-          "When enabled, Settings now shows a clear hint for where to trigger Smart Copy from the title bar.",
-          "Updated the Smart Copy entry icon to a more intuitive scan-style visual.",
-          "On Windows, Smart Copy now prioritizes native OCR first, with configured/cloud OCR as fallback.",
-          "If cloud OCR is temporarily unavailable, local OCR still keeps Smart Copy usable.",
-          "Added drag-to-file for text so clipboard content can be dragged out directly as a file across apps.",
-          "Further refined multi-select flows with clearer batch actions and more efficient combined operations.",
-          "Improved edit-action buttons on small screens to avoid cramped layouts and preserve tap targets."
-        ]
-      }
-    },
-    {
-      "version": "0.2.5",
-      "publishedAt": "2026-03-03",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-2-5",
-      "summary": {
-        "zh-CN": "新增历史右键菜单与升级提示板，并优化工作区检索链路与编辑体验。",
-        "en-US": "Added a richer history context menu and in-app release notes, with better workspace search/favorites coverage and editing flow."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增历史卡片右键菜单，支持复制/纯文本复制、置顶、编辑备注标签、删除等快捷操作。",
-          "多选场景加入右键批量动作（合并复制、批量删除二次确认），批处理效率更高。",
-          "新增版本更新提示板：升级后自动展示本次更新，并可一键跳转完整更新日志。",
-          "优化编辑弹窗交互与视觉细节，快速新增、保存反馈与操作路径更顺滑。",
-          "优化工作区数据检索：搜索与收藏筛选走后端过滤，低内存窗口下结果更完整、更稳定。"
-        ],
-        "en-US": [
-          "Added a context menu for history cards with quick actions for copy/copy as plain text, pin, note/tag editing, and delete.",
-          "Extended right-click support to multi-select actions, including merged copy and guarded batch delete confirmation.",
-          "Introduced an in-app What's New panel that appears after upgrades and links directly to the full changelog.",
-          "Refined edit modal interactions and visual details to make quick add, save feedback, and editing flows smoother.",
-          "Improved workspace retrieval: search and favorites now use backend filtering for more complete and stable results under low-memory windows."
-        ]
-      }
-    },
-    {
-      "version": "0.2.4",
-      "publishedAt": "2026-03-02",
-      "changelogUrl": "https://qollect.zongqir.com/changelog#v0-2-4",
-      "summary": {
-        "zh-CN": "优化右键菜单与窗口交互，日常操作更顺手。",
-        "en-US": "Refined context-menu and window interactions for smoother daily workflows."
-      },
-      "highlights": {
-        "zh-CN": [
-          "新增并优化右键菜单设计，常用操作更直观",
-          "增加窗口置顶能力，便于跨应用快速粘贴",
-          "改进快速预览与面板交互，提升整体易用性"
-        ],
-        "en-US": [
-          "Redesigned and refined the context menu for clearer common actions.",
-          "Added always-on-top support for faster cross-app copy/paste workflows.",
-          "Improved quick preview and panel interactions for better usability."
+          "Final release of the legacy Tauri + React + WebView2 architecture (kept solely for old updater manifest compatibility).",
+          "All ongoing features and performance improvements ship in the native Rust + GPUI line (gpui-v1.x)."
         ]
       }
     }

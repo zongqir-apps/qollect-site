@@ -8,83 +8,84 @@ export const enUS = {
   },
   hero: {
     title: 'Keep what you copy within reach',
-    subtitle: 'Qollect is a local-first clipboard manager: event-driven history, a dedicated Collection Board for reusable snippets, a unified preview canvas with developer transforms, and optional E2EE sharing.',
+    subtitle: 'A native Windows 10/11 clipboard manager built with Rust + GPUI — zero WebView2, zero Electron. Instant hotkey, millisecond SQLite FTS5 search, paste & go, low-memory resident.',
     downloadPrimary: 'Download for Windows',
     readGuide: 'Read the Guide',
-    platformNote: 'Available for Windows · macOS & Linux coming soon',
+    platformNote: 'Built for Windows 10/11 · Native Rust + GPUI · Zero WebView2 / Electron',
+    shots: {
+      mini: 'Light · Mini (320×450)',
+      dark: 'Dark · Normal (480×560)',
+      light: 'Light · Normal (480×560)',
+    },
   },
   features: {
-    sectionTitle: 'Find faster. Switch less. Repeat less.',
+    sectionTitle: 'Instant hotkey. Millisecond search. Paste & go.',
     history: {
-      title: 'History Stream & Instant Search',
-      description: 'Silently captures text, images, links, and files through native OS clipboard events with automatic deduplication and password-manager filtering. SQLite FTS5 indexing powers instant search with Pinyin, prefix, type, tag, and date filters—plus Alt+L Freeze Order Mode so pinned sequential pasting never jumps.',
-    },
-    collection: {
-      title: 'Collection Board & Alias Recall',
-      description: 'Organize recurring replies, commands, colors, and references in a dedicated card grid with a horizontal tag rail, drag sorting, and color markers. Frequently used cards float to the top; assign short aliases with F2 to rank exact matches first for one-key Enter paste—or start in Collection view with the Calm Preset.',
+      title: 'Native Event Stream & Instant Search',
+      description: 'Captures text, images, links, and files via native OS clipboard events with automatic deduplication, noise filtering, and password-manager skipping. SQLite FTS5 powers instant search with inline #tag autocomplete, type & AND/OR tag facets, date buckets (Alt+1..4), quick notes (F2), Ctrl+1..9 paste, Alt+Q paste queues (FIFO/LIFO), and Ctrl+Shift+M merge paste.',
     },
     preview: {
-      title: 'Unified Preview, Dev Transforms & Diff',
-      description: 'Inspect syntax-highlighted code, rendered Markdown, color swatches (HEX/RGB/HSL), timestamps, cURL commands, PDFs, folders, and multi-file bundles in one clean canvas. Includes 20+ developer text transforms (JSON/YAML/SQL/JWT/Base64/URL), a long-text chunk splitter for VDI/jump hosts, and side-by-side Diff compare.',
+      title: 'Syntax Preview, Transforms & Quick Entities',
+      description: 'Zero-dependency lightweight code highlighting and live color swatches. Thumbnails cap at 640px and full-resolution images decode only inside the Lightbox. Includes 5 deterministic local transforms (JSON Pretty/Compact, Timestamp Convert, URL Decode, Base64 Decode) and quick-entity pills for OTP codes, emails, meeting IDs, and links.',
+    },
+    themes: {
+      title: 'Dual Densities & Mineral Themes',
+      description: 'Toggle between Normal (480×560) and Mini (320×450) with Ctrl+M or Alt+D, and hop between History and Favorites with Tab (optionally opening in Favorites). Features calibrated Light & Dark mineral palettes, instant bilingual UI & tray switching, multi-DPI clamping, and Windows 11 DWM styling with clean Win10 fallbacks.',
     },
   },
   grid: {
-    sectionTitle: 'Enhance when needed',
-    subtitle: 'AI, OCR, E2EE sharing, MCP, and self-hosted archiving live in Optional Features—ready when your workflow grows, silent when you do not need them.',
-    miniMode: {
-      title: 'Mini Floating Mode',
-      description: 'Toggle a compact 320×450 window with Ctrl+M, pin it on top, and scroll the title bar to tune frosted opacity.',
-    },
-    copyFlow: {
-      title: 'Copy-on-Select & Auto Paste',
-      description: 'Opt-in zero-keystroke UI Automation Copy-on-Select on Windows, plus reliable double-click auto-paste for text, images, and files.',
-    },
-    keyboardFirst: {
-      title: 'Keyboard-First Flow',
-      description: 'Alt+X to summon, / to search, Tab to hop between History and Collection, F2 for inline notes, T for tags, and ? for shortcut help.',
-    },
-    aiWorkspace: {
-      title: 'AI Assistant & Auto-Tagging',
-      description: 'Full-panel AI workspace with customizable prompt actions, auto-tagging, retrieval enrichment, and translation via OpenAI-compatible APIs.',
+    sectionTitle: 'Opt-in power. Zero idle overhead.',
+    subtitle: 'Intranet SMTP, OCR, AI, encrypted sharing, and self-hosted archiving stay off by default in Settings > Integrations—zero idle overhead until you enable them.',
+    smtpRelay: {
+      title: 'Intranet Email Relay (SMTP)',
+      description: 'First-class built-in relay for corporate/internal SMTP servers (TLS / STARTTLS / none). Send text, CID-inline screenshots, OCR text, and local files directly with zero cloud dependency.',
     },
     ocr: {
-      title: 'Local & Cloud OCR',
-      description: 'Extract searchable text from screenshots using native OS OCR (WinRT / Vision / Tesseract) or cloud vision models.',
+      title: 'Local WinRT & AI Vision OCR',
+      description: 'Extract screenshot text on demand or automatically via native Windows WinRT OCR or custom AI Vision models—searchable in FTS5 with quick-entity pills.',
     },
-    e2eeShare: {
-      title: 'E2EE Share & Email Relay',
-      description: 'Offline QR codes for short text, AES-256-GCM encrypted 10-minute links for long text or files (self-hostable relay), plus one-click SMTP email.',
+    aiAssistant: {
+      title: 'AI Assistant & Auto-Tagging',
+      description: 'Bring your own OpenAI, DeepSeek, or custom API endpoint for customizable prompts, auto-tagging, and translation with local sensitive-data guards on by default.',
     },
-    mcp: {
-      title: 'Local MCP Server (Beta)',
-      description: 'Authenticated local MCP server with Host/Origin isolation so AI assistants like Claude and Cursor can read clipboard context safely.',
+    qrShare: {
+      title: 'Offline QR & 10-Min E2EE Share',
+      description: 'Zero-network offline QR codes for short snippets; optionally pair with a self-hosted Cloudflare Worker for >450B text, images, and files (local AES-256-GCM, 10-min TTL, optional Bearer auth).',
     },
     collector: {
       title: 'Self-Hosted Collector Sync',
-      description: 'Optionally pair with the standalone Go Collector server to archive key clips or chat context snapshots on your own infrastructure.',
+      description: 'Optionally connect to the standalone Go Collector archive service with mandatory HTTPS and Bearer token authentication on your own server.',
     },
-    securityDoctor: {
-      title: 'App Lock & System Diagnostics',
-      description: 'Argon2id lock screen blocks capture and IPC while locked, alongside encrypted backups, SQLite integrity doctor, and 7-day redacted logs.',
+    memoryDiscipline: {
+      title: 'Keyboard Flow & Bounded Caches',
+      description: 'Press Alt+X and type straight away, hit Enter to paste and hide, or ? / F1 for the cheatsheet. Hiding to tray clears image caches immediately and trims the working set.',
     },
   },
   tech: {
-    sectionTitle: 'Local-first. Privacy by default.',
-    subtitle: 'Rust + Tauri + SQLite FTS5 with zero forced cloud sync',
-    description: 'All history, images, and FTS5 indexes stay on your local machine by default. Passwords and encrypted exports use Argon2id, and background capture plus IPC are gated while locked.',
+    sectionTitle: 'Pure native stack. Local-first.',
+    subtitle: 'Rust + GPUI + SQLite FTS5 — zero WebView2, zero Electron',
+    description: 'Organized as a unidirectional 4-crate Rust workspace (core / presenter / host / gpui) with a #![forbid(unsafe_code)] UI shell. All clips stay local in SQLite by default, credentials use OS secure storage, and hiding to tray purges caches and trims the working set.',
+    items: {
+      rust: '4-crate workspace',
+      gpui: 'Native GPU UI',
+      sqlite: 'FTS5 full-text search',
+      win32: 'Hotkey / tray / trim',
+    },
   },
   download: {
     sectionTitle: 'Download Now',
-    subtitle: 'Lightweight native desktop app, zero setup required',
+    subtitle: 'Zero-UAC Windows 10/11 (x64) installer, ready out of the box',
     version: 'Current version',
     windows: 'Windows Installer (x64)',
-    macos: 'macOS (Coming Soon)',
-    linux: 'Linux (Coming Soon)',
+    githubReleases: 'GitHub Releases & SHA-256',
+    platformNote: 'Windows 10/11 (x64) only. Unsigned open-source installers can be verified against SHA256SUMS.txt before running.',
     changelogLink: 'View full changelog',
   },
   footer: {
     slogan: 'Keep what you copy within reach',
     copyright: 'Qollect.',
+    github: 'GitHub',
+    license: 'ISC License',
   },
   lang: {
     switch: '中文',

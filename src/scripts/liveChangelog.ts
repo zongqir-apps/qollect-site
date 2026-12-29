@@ -1,68 +1,116 @@
-interface ReleaseEntry {
-  version?: string;
+export interface ReleaseEntry {
+  version: string;
   publishedAt?: string;
   summary?: Record<string, string>;
   highlights?: Record<string, string[]>;
 }
 
-interface ReleaseNotesPayload {
-  releases?: ReleaseEntry[];
+interface GithubReleaseAsset {
+  name?: string;
+  browser_download_url?: string;
 }
 
-const R2_RELEASE_NOTES_URL = 'https://dl.zongqir.com/release-notes.json';
-const GH_LATEST_RELEASE_API = 'https://api.github.com/repos/zongqir-apps/qollector/releases/latest';
-const SAFE_TAG_RE = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+interface GithubRelease {
+  tag_name?: string;
+  published_at?: string;
+  body?: string;
+  draft?: boolean;
+  prerelease?: boolean;
+  assets?: GithubReleaseAsset[];
+}
 
-async function fetchReleaseNotesJson(url: string): Promise<ReleaseEntry[] | null> {
-  try {
-    const res = await fetch(url, {
-      cache: 'no-store',
-      signal: AbortSignal.timeout(5000),
-    });
-    if (!res.ok) return null;
-    const data = (await res.json()) as ReleaseNotesPayload;
-    if (Array.isArray(data?.releases) && data.releases.length > 0) {
-      return data.releases;
-    }
-  } catch {
-    // Caller handles fallback
+export const GH_RELEASES_API =
+  'https://api.github.com/repos/zongqir-apps/qollector/releases?per_page=15';
+
+const GPUI_TAG_RE = /^gpui-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/i;
+
+export function normalizeGpuiVersion(raw: unknown): string {
+  return String(raw || '').trim().replace(/^(?:gpui-)?v/i, '');
+}
+
+function parseReleaseBullets(body: string): string[] {
+  return body
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^[-*]\s+/.test(line))
+    .map((line) => line.replace(/^[-*]\s+/, '').trim())
+    .filter(Boolean);
+}
+
+function parseSemverTuple(version: string): number[] {
+  const core = version.split('-')[0] || '';
+  return core.split('.').map((part) => {
+    const n = Number.parseInt(part, 10);
+    return Number.isFinite(n) ? n : 0;
+  });
+}
+
+function compareVersionsDesc(a: string, b: string): number {
+  const av = parseSemverTuple(a);
+  const bv = parseSemverTuple(b);
+  const len = Math.max(av.length, bv.length);
+  for (let i = 0; i < len; i++) {
+    const diff = (bv[i] ?? 0) - (av[i] ?? 0);
+    if (diff !== 0) return diff;
   }
-  return null;
+  return 0;
 }
 
-async function fetchLatestReleaseNotes(ssrLatestVersion: string): Promise<ReleaseEntry[] | null> {
-  const bust = Date.now();
-
-  // 1) Primary: R2 manifest (only updated after release binaries are published)
-  const fromR2 = await fetchReleaseNotesJson(`${R2_RELEASE_NOTES_URL}?t=${bust}`);
-  if (fromR2) return fromR2;
-
-  // 2) Fallback: resolve latest published GitHub release tag (branch-agnostic, never leaks unreleased commits)
+export async function fetchNewerGpuiReleases(
+  knownVersions: Set<string>,
+  timeoutMs = 5000,
+): Promise<ReleaseEntry[]> {
   try {
-    const latestRes = await fetch(GH_LATEST_RELEASE_API, {
+    const res = await fetch(GH_RELEASES_API, {
       headers: { Accept: 'application/vnd.github+json' },
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(timeoutMs),
     });
-    if (!latestRes.ok) return null;
-    const latestMeta = (await latestRes.json()) as { tag_name?: string };
-    const tag = String(latestMeta?.tag_name || '').trim();
-    if (!SAFE_TAG_RE.test(tag)) return null;
+    if (!res.ok) return [];
 
-    // Skip fetching full release-notes.json if SSR already rendered this published release
-    if (ssrLatestVersion && tag.replace(/^v/, '') === ssrLatestVersion) {
-      return null;
+    const payload = (await res.json()) as unknown;
+    if (!Array.isArray(payload)) return [];
+
+    const maxKnown = Array.from(knownVersions).sort(compareVersionsDesc)[0] || '';
+    const extras: ReleaseEntry[] = [];
+    for (const raw of payload as GithubRelease[]) {
+      if (raw?.draft || raw?.prerelease) continue;
+      const tag = String(raw?.tag_name || '').trim();
+      const match = GPUI_TAG_RE.exec(tag);
+      if (!match) continue;
+      const version = match[1];
+      if (knownVersions.has(version)) continue;
+      if (maxKnown && compareVersionsDesc(version, maxKnown) >= 0) continue;
+
+      const dateStr = raw.published_at ? String(raw.published_at).slice(0, 10) : '';
+      const bullets = parseReleaseBullets(String(raw.body || ''));
+      const summary = `Qollect Native GPUI v${version}`;
+
+      extras.push({
+        version,
+        publishedAt: dateStr,
+        summary: { 'zh-CN': summary, 'en-US': summary },
+        highlights: { 'zh-CN': bullets, 'en-US': bullets },
+      });
     }
 
-    const rawTagUrl = `https://raw.githubusercontent.com/zongqir-apps/qollector/${encodeURIComponent(tag)}/src/data/release-notes.json`;
-    return await fetchReleaseNotesJson(rawTagUrl);
+    extras.sort((a, b) => compareVersionsDesc(a.version, b.version));
+    return extras;
   } catch {
-    return null;
+    return [];
   }
+}
+
+export function mergeGpuiReleases(
+  curated: ReleaseEntry[],
+  newer: ReleaseEntry[],
+): ReleaseEntry[] {
+  if (newer.length === 0) return curated;
+  return [...newer, ...curated];
 }
 
 function buildReleaseSection(release: ReleaseEntry, primaryLang: 'zh-CN' | 'en-US'): HTMLElement {
   const fallbackLang = primaryLang === 'zh-CN' ? 'en-US' : 'zh-CN';
-  const version = String(release.version || '').replace(/^v/, '');
+  const version = normalizeGpuiVersion(release.version);
   const anchorId = `v${version.replace(/\./g, '-')}`;
   const summary = release.summary?.[primaryLang] || release.summary?.[fallbackLang] || '';
   const highlights = release.highlights?.[primaryLang] || release.highlights?.[fallbackLang] || [];
@@ -124,24 +172,27 @@ export async function hydrateLiveChangelog(primaryLang: 'zh-CN' | 'en-US'): Prom
   const container = document.getElementById('changelog-list');
   if (!container) return;
 
-  const ssrLatest = container.dataset.latestVersion || '';
-  const ssrCount = Number(container.dataset.releaseCount || '0');
-  const liveReleases = await fetchLatestReleaseNotes(ssrLatest);
-  if (!liveReleases || liveReleases.length === 0) return;
+  const knownRaw = container.dataset.knownVersions || '';
+  const knownVersions = new Set(
+    knownRaw
+      .split(',')
+      .map((v) => normalizeGpuiVersion(v))
+      .filter(Boolean),
+  );
 
-  const liveLatest = String(liveReleases[0]?.version || '').replace(/^v/, '');
-
-  if (liveLatest === ssrLatest && liveReleases.length === ssrCount) {
-    return;
-  }
+  const newer = await fetchNewerGpuiReleases(knownVersions, 5000);
+  if (newer.length === 0) return;
 
   const fragment = document.createDocumentFragment();
-  for (const release of liveReleases) {
+  for (const release of newer) {
     fragment.appendChild(buildReleaseSection(release, primaryLang));
+    knownVersions.add(normalizeGpuiVersion(release.version));
   }
-  container.replaceChildren(fragment);
-  container.dataset.latestVersion = liveLatest;
-  container.dataset.releaseCount = String(liveReleases.length);
+
+  container.prepend(fragment);
+  container.dataset.knownVersions = Array.from(knownVersions).join(',');
+  container.dataset.latestVersion = normalizeGpuiVersion(newer[0].version);
+  container.dataset.releaseCount = String(container.querySelectorAll('section').length);
 
   if (window.location.hash) {
     const targetId = window.location.hash.slice(1);

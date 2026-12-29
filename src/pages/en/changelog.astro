@@ -3,51 +3,54 @@ import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
 import fallbackNotes from '../../data/release-notes.json';
+import {
+  fetchNewerGpuiReleases,
+  mergeGpuiReleases,
+  normalizeGpuiVersion,
+  type ReleaseEntry,
+} from '../../scripts/liveChangelog';
 import '../../styles/global.css';
 
 const base = import.meta.env.BASE_URL;
-
-let releases = fallbackNotes.releases || [];
-
-try {
-  const res = await fetch(`https://dl.zongqir.com/release-notes.json?t=${Date.now()}`, {
-    cache: 'no-store',
-    signal: AbortSignal.timeout(10000),
-  });
-  if (res.ok) {
-    const data = await res.json();
-    if (Array.isArray(data.releases) && data.releases.length > 0) {
-      releases = data.releases;
-    }
-  }
-} catch {
-  // Use fallbackNotes
-}
+const curated: ReleaseEntry[] = (fallbackNotes.releases || []) as ReleaseEntry[];
+const knownSet = new Set(curated.map((r) => normalizeGpuiVersion(r.version)).filter(Boolean));
+const newerAtBuild = await fetchNewerGpuiReleases(knownSet, 8000);
+const releases = mergeGpuiReleases(curated, newerAtBuild);
+const knownVersionsAttr = releases.map((r) => normalizeGpuiVersion(r.version)).filter(Boolean).join(',');
 ---
 
 <Layout
-  title="Qollect Changelog - Release Notes"
-  description="Full release history, highlights, and improvements of Qollect."
+  title="Qollect Changelog - Native GPUI Release Notes"
+  description="Release history and highlights for Qollect (Rust + GPUI on Windows 10/11), plus final legacy Tauri archive notes."
   lang="en"
 >
   <Navbar />
   <main class="pt-24 pb-16 px-6 max-w-4xl mx-auto">
     <div class="glass-card p-8 md:p-10 mb-8">
-      <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Releases</p>
-      <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Changelog & Release Notes</h1>
+      <p class="text-xs uppercase tracking-[0.2em] text-text-muted">Qollect Releases · Native GPUI</p>
+      <h1 class="mt-3 text-3xl md:text-4xl font-extrabold text-text-primary">Changelog &amp; Release Notes</h1>
       <p class="mt-4 text-text-secondary leading-7">
-        Full record of features, performance improvements, and fixes for each Qollect release.
+        Release highlights and fixes across the native Rust + GPUI Windows 10/11 line, plus the final archived legacy Tauri entry.
+        Download installers and <code class="font-mono text-text-primary">SHA256SUMS.txt</code> from
+        <a
+          href="https://github.com/zongqir-apps/qollector/releases"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent-blue hover:underline"
+        >GitHub Releases</a>.
       </p>
     </div>
 
     <div
       id="changelog-list"
       class="space-y-6"
-      data-latest-version={String(releases[0]?.version || '').replace(/^v/, '')}
+      data-latest-version={normalizeGpuiVersion(releases[0]?.version)}
       data-release-count={String(releases.length)}
+      data-known-versions={knownVersionsAttr}
     >
       {releases.map((release) => {
-        const anchorId = `v${String(release.version || '').replace(/\./g, '-')}`;
+        const version = normalizeGpuiVersion(release.version);
+        const anchorId = `v${version.replace(/\./g, '-')}`;
         const summary = release.summary?.['en-US'] || release.summary?.['zh-CN'] || '';
         const highlights = release.highlights?.['en-US'] || release.highlights?.['zh-CN'] || [];
 
@@ -55,7 +58,7 @@ try {
           <section id={anchorId} class="glass-card p-6 md:p-8 scroll-mt-24 transition-all">
             <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-4 mb-4">
               <div class="flex items-center gap-3">
-                <h2 class="text-2xl font-bold text-text-primary">v{release.version}</h2>
+                <h2 class="text-2xl font-bold text-text-primary">v{version}</h2>
                 <a href={`#${anchorId}`} class="text-text-muted hover:text-accent-blue text-sm font-mono transition-colors">#{anchorId}</a>
               </div>
               {release.publishedAt && (
@@ -81,9 +84,17 @@ try {
       })}
     </div>
 
-    <div class="mt-8 text-center">
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
       <a class="btn-glow inline-flex items-center gap-2" href={`${base}en#download`}>
         Back to Download
+      </a>
+      <a
+        class="btn-glow-outline inline-flex items-center gap-2"
+        href="https://github.com/zongqir-apps/qollector/releases"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Browse GitHub Releases
       </a>
     </div>
   </main>
