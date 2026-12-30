@@ -7,6 +7,32 @@ interface Props {
 
 const { title, description, lang = 'zh-CN' } = Astro.props;
 const base = import.meta.env.BASE_URL;
+const siteOrigin = (Astro.site?.toString() ?? 'https://qollect.zongqir.com').replace(/\/$/, '');
+const rawPath = Astro.url.pathname;
+const canonicalPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalUrl = `${siteOrigin}${canonicalPath}`;
+const basePath = canonicalPath.replace(/^\/en(?=\/|$)/, '') || '/';
+const zhUrl = `${siteOrigin}${basePath}`;
+const enUrl = `${siteOrigin}${basePath === '/' ? '/en/' : `/en${basePath}`}`;
+const ogImageUrl = `${siteOrigin}${base}og-image.png`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Qollect',
+  alternateName: 'qollector',
+  applicationCategory: 'UtilitiesApplication',
+  operatingSystem: 'Windows 10, Windows 11',
+  url: siteOrigin,
+  downloadUrl: 'https://github.com/zongqir-apps/qollector/releases/latest',
+  codeRepository: 'https://github.com/zongqir-apps/qollector',
+  license: 'https://github.com/zongqir-apps/qollector/blob/main/LICENSE',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: 'USD',
+  },
+  description,
+};
 ---
 
 <!doctype html>
@@ -16,10 +42,22 @@ const base = import.meta.env.BASE_URL;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0a0e1a" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="zh-CN" href={zhUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={zhUrl} />
+    <meta property="og:site_name" content="Qollect" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content={`${base}og-image.png`} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'zh_CN'} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
