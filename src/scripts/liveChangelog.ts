@@ -20,7 +20,7 @@ interface GithubRelease {
 }
 
 export const GH_RELEASES_API =
-  'https://api.github.com/repos/zongqir-apps/qollector/releases?per_page=15';
+  'https://api.github.com/repos/zongqir-apps/qollect/releases?per_page=15';
 
 const GPUI_TAG_RE = /^gpui-v(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)$/i;
 
