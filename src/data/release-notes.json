@@ -1,6 +1,104 @@
 {
   "releases": [
     {
+      "version": "1.5.3",
+      "publishedAt": "2027-01-01",
+      "summary": {
+        "zh-CN": "新增有界 CF_HTML / RTF 富文本保真粘贴、透明 GPU 圆角无框 PopUp 浮窗与 8 向自由缩放、全局 UI 缩放预设，以及预览抽屉 v2（OKLCH 色板与 WCAG 对比度）。",
+        "en-US": "Added bounded CF_HTML/RTF rich-text paste fidelity, transparent GPU-rounded PopUp HUD with 8-way free resize, global UI scale presets, and Preview Drawer v2 (OKLCH color specimen & WCAG contrast)."
+      },
+      "highlights": {
+        "zh-CN": [
+          "有界富文本保真（Schema V15）：单独建表有界存储 CF_HTML 与 RTF（单格式 512 KiB / 总上限 768 KiB），列表投影零 JOIN、零常驻内存增量；复制表格与富文本贴回 Word / WPS / 飞书保留样式，右键或 Shift+Enter 随时纯文本粘贴。",
+          "透明 PopUp 浮窗与自由尺寸：HUD 升级为透明 GPU 圆角浮窗，支持 8 向自由拖拽调大小（300×390 至 960×900）与 90%–135% 全局离散 UI 缩放（Ctrl+= / - / 0），并在主窗与设置窗间实时同步。",
+          "预览抽屉 v2：新增色板预览（主色卡、上下 12% 感知色阶、HEX/RGB/HSL/OKLCH 一键复制与明暗 WCAG AA/AAA 对比度），以及结构化图片/链接/时间戳预览舞台。",
+          "历史流视觉统一：统一 17×17 浅灰圆底类型图标并用青绿「T」区分富文本条目，右上角前 9 项淡隐序号与悬浮操作互斥防重叠。"
+        ],
+        "en-US": [
+          "Bounded rich-text fidelity (Schema V15): stores sanitized CF_HTML and RTF in a dedicated bounded table (512 KiB/format, 768 KiB total) with zero list-projection JOINs or idle RAM overhead; press Shift+Enter anytime for plain-text paste.",
+          "Transparent PopUp HUD & free resize: upgraded HUD to a transparent GPU-rounded PopUp window with 8-way free resizing (300×390 to 960×900) and live 90%–135% global UI scaling (Ctrl+= / - / 0) synced across windows.",
+          "Preview Drawer v2: added Pantone-style OKLCH color inspector (±12% perceptual tint/shade bar, one-click HEX/RGB/HSL/OKLCH, live WCAG AA/AAA badges) plus structured image, link, and timestamp stages.",
+          "Unified stream iconography: aligned history type icons onto calibrated 17×17 circular badges with a mineral-teal T indicator for rich-text items, and kept top-9 whisper numerals mutually exclusive with hover actions."
+        ]
+      }
+    },
+    {
+      "version": "1.5.2",
+      "publishedAt": "2026-12-31",
+      "summary": {
+        "zh-CN": "全面打磨浅色云灰三层纸感配色、Mini 紧凑形态与唤出即输 IME 搜索，强化标签索引、缓存与自动粘贴交接速度。",
+        "en-US": "Overhauled the 3-layer cloud-gray light palette, Mini density polish, wake-focus IME search, and faster auto-paste handoff."
+      },
+      "highlights": {
+        "zh-CN": [
+          "性能与内核加固：升级 v14 标签索引与筛选缓存，新增 30 秒热图片缓存与更平稳的空闲工作集回收，并完成 SSE 流式与粘贴队列生命周期加固。",
+          "Win32 宿主与唤出体验：加快自动粘贴焦点交接，修复延迟 SetWindowPos 尺寸抖动，支持热键唤出后直接中文输入法搜索。",
+          "浅色纸感与细节打磨：校准三层云灰浅色面板（#F2F2F5），优化内联备注条、文件卡片统一图标以及筛选/AI/设置页交互。"
+        ],
+        "en-US": [
+          "Core & performance hardening: added v14 tag indexes, facet cache, 30-second warm image cache, calmer idle WorkingSet trim, and hardened SSE/paste-queue lifecycles.",
+          "Win32 host & summon polish: faster auto-paste focus handoff, deferred SetWindowPos resize fix, and reliable wake-focus IME search.",
+          "Light palette & UX refinements: calibrated 3-layer cloud-gray light surfaces (#F2F2F5), refined inline note bar, unified file card icon, and smoother filter/AI/settings interactions."
+        ]
+      }
+    },
+    {
+      "version": "1.4.9",
+      "publishedAt": "2026-12-30",
+      "summary": {
+        "zh-CN": "重平衡默认窗口尺寸为 420×540 / 340×460、修复 Win11 顶部 1px 白边与最大化卡死，并换装曜石四态托盘图标。",
+        "en-US": "Rebalanced default HUD sizes to 420×540 / 340×460, eliminated Win11 top DWM white corner ears, and shipped 4-state obsidian tray icons."
+      },
+      "highlights": {
+        "zh-CN": [
+          "默认窗体与启动态重平衡：Normal 默认 420×540、Mini 默认 340×460，启动默认直达列表视图，并支持主题切换时实时刷新设置窗圆角与暗色标题栏。",
+          "Win11 窗口边界修复：扩展 1px 顶部 DWM 边距彻底消除浅/深色切换时的顶部白角残留，并拦截异常 WS_MAXIMIZE 状态。",
+          "品牌与安全更新：同步 4 态自适应曜石托盘图标，并将 zbus / zvariant 升级至修复 RUSTSEC-2026-0740/0741 的版本。"
+        ],
+        "en-US": [
+          "HUD defaults & live theme sync: rebalanced Normal (420×540) and Mini (340×460) defaults, started list-first, and refreshed secondary Settings window rounded/dark frames on live theme switches.",
+          "Win11 DWM & maximize fixes: extended the 1px top DWM margin to eliminate white corner artifacts and blocked accidental WS_MAXIMIZE lockups.",
+          "Tray icons & security updates: aligned 4-state adaptive tray icons with the obsidian brand logo and upgraded zbus/zvariant for RUSTSEC-2026-0740/0741."
+        ]
+      }
+    },
+    {
+      "version": "1.4.8",
+      "publishedAt": "2026-12-29",
+      "summary": {
+        "zh-CN": "上线独立便携 ZIP 与 Scoop 清单支持，刷新曜石品牌图标，并精简 HUD 壳层代码结构。",
+        "en-US": "Introduced portable ZIP & Scoop manifest support, refreshed the obsidian brand icon, and slimmed the HUD shell."
+      },
+      "highlights": {
+        "zh-CN": [
+          "发布免安装便携包（Qollect-Portable-x64.zip）并同步维护 Scoop 清单与 SHA256SUMS.txt 校验。",
+          "焕新曜石品牌图标并在设置「关于」卡片中展示，解耦源码构建更新镜像配置。"
+        ],
+        "en-US": [
+          "Shipped self-contained portable ZIP builds (Qollect-Portable-x64.zip) alongside Scoop manifest and SHA256SUMS.txt verification.",
+          "Refreshed the obsidian brand icon in the Settings About card and decoupled updater mirror defaults for source builds."
+        ]
+      }
+    },
+    {
+      "version": "1.4.7",
+      "publishedAt": "2026-12-29",
+      "summary": {
+        "zh-CN": "完善可选端到端加密分享中继、分段切换控件与可折叠集成设置区。",
+        "en-US": "Refined optional E2EE share relay, segmented controls, and collapsible integration sections in Settings."
+      },
+      "highlights": {
+        "zh-CN": [
+          "优化设置页分段控件与可折叠外部集成面板，降低配置页视觉负担。",
+          "完善可选 10 分钟端到端加密分享中继交互与错误提示。"
+        ],
+        "en-US": [
+          "Introduced segmented controls and collapsible integration panels in Settings to reduce visual clutter.",
+          "Polished optional 10-minute E2EE share relay controls and error feedback."
+        ]
+      }
+    },
+    {
       "version": "1.4.6",
       "publishedAt": "2026-12-29",
       "summary": {

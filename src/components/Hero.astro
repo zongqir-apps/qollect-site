@@ -47,14 +47,20 @@ const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
     <!-- Motion Reel Stage (seamless porcelain mineral aesthetic) -->
     <div class="mt-12 md:mt-14 max-w-5xl mx-auto animate-hero-delay-2">
       <div class="mineral-stage p-2.5 sm:p-3.5">
-        <div class="relative rounded-2xl overflow-hidden bg-[#eef2f6] ring-1 ring-slate-900/[0.06]">
+        <div
+          id="hero-video-stage"
+          class="group relative rounded-2xl overflow-hidden bg-[#eef2f6] ring-1 ring-slate-900/[0.06] cursor-pointer select-none"
+        >
           <video
+            id="hero-promo-video"
             class="w-full h-auto block aspect-video object-cover"
             autoplay
             muted
             loop
             playsinline
-            preload="metadata"
+            webkit-playsinline="true"
+            disablepictureinpicture
+            preload="auto"
             poster={`${base}screenshots/hero-banner.png`}
           >
             <source src={`${base}screenshots/qollect-promo.mp4`} type="video/mp4" />
@@ -64,6 +70,27 @@ const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
               class="w-full h-auto block"
             />
           </video>
+
+          <!-- Subtle play/pause pill (also guarantees 1-tap play if browser blocks autoplay) -->
+          <button
+            id="hero-video-toggle"
+            type="button"
+            aria-label={lang === 'en' ? 'Toggle promo walkthrough playback' : '暂停或播放演示视频'}
+            class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-mono font-medium bg-white/88 text-[#18181d] border border-slate-900/10 shadow-sm backdrop-blur-md hover:bg-white transition-all"
+          >
+            <span id="hero-video-dot" class="w-1.5 h-1.5 rounded-full bg-[#0f766e]"></span>
+            <span id="hero-video-label">
+              {lang === 'en' ? 'Playing · 12s' : '演示中 · 12s'}
+            </span>
+          </button>
+
+          <!-- Minimal mineral-teal progress bar along bottom edge -->
+          <div class="absolute inset-x-0 bottom-0 h-[3px] bg-slate-900/[0.06]">
+            <div
+              id="hero-video-progress"
+              class="h-full w-0 bg-[#0f766e]/75 transition-[width] duration-150 ease-linear"
+            ></div>
+          </div>
         </div>
       </div>
       <p class="mt-3.5 text-xs font-mono text-text-muted">
@@ -72,3 +99,72 @@ const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
     </div>
   </div>
 </section>
+
+<script is:inline define:vars={{ isEn: lang === 'en' }}>
+  (() => {
+    const video = document.getElementById('hero-promo-video');
+    const stage = document.getElementById('hero-video-stage');
+    const toggle = document.getElementById('hero-video-toggle');
+    const label = document.getElementById('hero-video-label');
+    const dot = document.getElementById('hero-video-dot');
+    const progress = document.getElementById('hero-video-progress');
+    if (!(video instanceof HTMLVideoElement)) return;
+
+    const playingText = isEn ? 'Playing · 12s' : '演示中 · 12s';
+    const pausedText = isEn ? 'Play demo · 12s' : '点击播放演示 · 12s';
+
+    const syncUi = () => {
+      const playing = !video.paused && !video.ended;
+      if (label) label.textContent = playing ? playingText : pausedText;
+      if (dot) {
+        dot.className = playing
+          ? 'w-1.5 h-1.5 rounded-full bg-[#0f766e] animate-pulse'
+          : 'w-1.5 h-1.5 rounded-full bg-slate-400';
+      }
+    };
+
+    const tryAutoplay = () => {
+      video.muted = true;
+      video.defaultMuted = true;
+      const p = video.play();
+      if (p && typeof p.then === 'function') {
+        p.then(syncUi).catch(syncUi);
+      } else {
+        syncUi();
+      }
+    };
+
+    const togglePlay = (e) => {
+      if (e) e.stopPropagation();
+      if (video.paused || video.ended) {
+        video.muted = true;
+        video.play().then(syncUi).catch(syncUi);
+      } else {
+        video.pause();
+        syncUi();
+      }
+    };
+
+    video.addEventListener('play', syncUi);
+    video.addEventListener('pause', syncUi);
+    video.addEventListener('canplay', () => {
+      if (video.paused && video.currentTime === 0) tryAutoplay();
+    }, { once: true });
+    video.addEventListener('timeupdate', () => {
+      if (progress && video.duration > 0) {
+        const pct = Math.min(100, (video.currentTime / video.duration) * 100);
+        progress.style.width = `${pct.toFixed(2)}%`;
+      }
+    });
+
+    stage?.addEventListener('click', togglePlay);
+    toggle?.addEventListener('click', togglePlay);
+
+    if (video.readyState >= 2) {
+      tryAutoplay();
+    } else {
+      syncUi();
+      tryAutoplay();
+    }
+  })();
+</script>

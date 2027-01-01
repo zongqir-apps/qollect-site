@@ -17,7 +17,7 @@ export const enUS = {
     hotkeyHintMid: 'to summon · Hit',
     hotkeyHintSuffix: 'to paste & vanish',
     videoFallback: 'Your browser does not support embedded MP4 playback. Browse the screenshots below.',
-    galleryLabel: '6 untouched Windows 11 native screenshots',
+    galleryLabel: '12.5s untouched Windows 11 native walkthrough (click to pause / play)',
   },
   features: {
     eyebrow: 'CORE WORKFLOW',
@@ -72,14 +72,14 @@ export const enUS = {
     },
   },
   windowsOnly: {
-    eyebrow: 'WINDOWS-ONLY BY DESIGN',
-    sectionTitle: 'Focusing solely on Windows is a feature',
-    subtitle: 'Instead of stretching thin across three operating systems with compromised lowest-common-denominator UX, 100% of our engineering goes into Windows 10/11 native craft.',
+    eyebrow: 'WINDOWS-FIRST CRAFT',
+    sectionTitle: 'Focused on Windows, polished end to end',
+    subtitle: 'Windows 10/11 is our primary daily environment. Concentrating our effort on one platform lets us test every detail on real hardware and close issues quickly.',
     points: [
       {
         tag: 'NATIVE GPU RENDERING',
-        title: 'Rust + GPUI — zero WebView2 or Electron',
-        description: 'No bundled browser engine and no white startup flash. Native DirectX GPU rendering keeps summoning, scrolling, and scaling crisp.',
+        title: 'Rust + GPUI native rendering, zero WebView2',
+        description: 'Built directly on Rust + GPUI with native DirectX rendering — no startup white flash, crisp scrolling, and smooth live UI scaling.',
       },
       {
         tag: 'OS FONTS & MULTI-DPI',
@@ -93,8 +93,8 @@ export const enUS = {
       },
       {
         tag: 'LEAN 4-CRATE ARCHITECTURE',
-        title: 'Small, audited, and built to last',
-        description: 'A strict 4-crate unidirectional workspace with #![forbid(unsafe_code)] in the UI shell — zero framework forks, zero bloat, easy to keep rock-solid.',
+        title: 'Small, clear, and easy to maintain',
+        description: 'A clean 4-crate unidirectional workspace with #![forbid(unsafe_code)] in the UI shell, keeping the core clipboard loop reliable and maintainable.',
       },
     ],
   },

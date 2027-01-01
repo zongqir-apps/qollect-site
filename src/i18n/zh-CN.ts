@@ -17,7 +17,7 @@ export const zhCN = {
     hotkeyHintMid: '唤出检索 · 按',
     hotkeyHintSuffix: '贴完即走',
     videoFallback: '你的浏览器暂不支持视频播放，可查看下方实机截图。',
-    galleryLabel: '6 张 Windows 11 真机原生实拍（零模拟）',
+    galleryLabel: '12.5 秒 Windows 11 真机原生演示（可点击暂停 / 重播）',
   },
   features: {
     eyebrow: 'CORE WORKFLOW',
@@ -72,14 +72,14 @@ export const zhCN = {
     },
   },
   windowsOnly: {
-    eyebrow: 'WINDOWS-ONLY BY DESIGN',
-    sectionTitle: '只做 Windows，本身就是特性',
-    subtitle: '不为了简历上的「三端全平台」去摊薄精力，也不背负跨端兼容层的臃肿代价——我们把 100% 的工程投入，全部押在 Windows 10/11 的原生细节上。',
+    eyebrow: 'WINDOWS-FIRST CRAFT',
+    sectionTitle: '专注 Windows，先把一件事打磨透',
+    subtitle: '目前我们的主力日常环境就是 Windows 10/11。把有限的精力集中在一个平台上，所有交互都能真机反复实测，遇到问题也能直接复现并快速闭环。',
     points: [
       {
         tag: '原生 GPU 渲染',
-        title: 'Rust + GPUI，彻底告别 WebView2',
-        description: '不是套壳网页，也不是 Electron 内存黑洞。原生 DirectX GPU 渲染，唤出无白屏闪烁，滚动与缩放始终清脆跟手。',
+        title: 'Rust + GPUI 原生渲染，零 WebView2 依赖',
+        description: '直接基于 Rust + GPUI 与原生 DirectX 渲染，唤出没有白屏闪烁，长列表滚动与全局缩放始终保持清脆跟手。',
       },
       {
         tag: '系统级字体与缩放',
@@ -93,8 +93,8 @@ export const zhCN = {
       },
       {
         tag: '单向 4-Crate 架构',
-        title: '小而稳，拒绝技术债滚雪球',
-        description: '全仓保持极简 4 层单向边界，UI 层强制 #![forbid(unsafe_code)]，专注把剪贴板主链路打磨得长期稳定、随时好维护。',
+        title: '轻巧稳固，长期好维护',
+        description: '全仓保持清晰的 4 层单向边界，UI 层强制 #![forbid(unsafe_code)]，专注把剪贴板主链路打磨得长期稳定、随时好维护。',
       },
     ],
   },
