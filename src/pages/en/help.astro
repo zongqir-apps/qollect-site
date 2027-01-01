@@ -28,12 +28,12 @@ const base = import.meta.env.BASE_URL;
     <section class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">Table of Contents</h2>
       <div class="mt-5 grid md:grid-cols-2 gap-3 text-sm">
-        <a href="#quick-start" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">1. Quick Start</a>
-        <a href="#workflow" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">2. History, Favorites &amp; Shortcuts</a>
-        <a href="#preview-tools" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">3. Syntax Preview, 5 Transforms &amp; Quick Entities</a>
-        <a href="#settings" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">4. Settings (6 Tabs)</a>
-        <a href="#integrations" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">5. Opt-In Integrations (Zero Idle Overhead)</a>
-        <a href="#faq" class="px-4 py-3 rounded-xl border border-white/10 hover:border-accent-blue/60 text-text-secondary hover:text-text-primary transition-all">6. FAQ, Verification &amp; Diagnostics</a>
+        <a href="#quick-start" class="px-4 py-3 rounded-xl border border-slate-900/10 hover:border-[#0f766e]/50 text-text-secondary hover:text-text-primary transition-all">1. Quick Start</a>
+        <a href="#workflow" class="px-4 py-3 rounded-xl border border-slate-900/10 hover:border-[#0f766e]/50 text-text-secondary hover:text-text-primary transition-all">2. History, Favorites &amp; Shortcuts</a>
+        <a href="#preview-tools" class="px-4 py-3 rounded-xl border border-slate-900/10 hover:border-[#0f766e]/50 text-text-secondary hover:text-text-primary transition-all">3. Syntax Preview, 5 Transforms &amp; Quick Entities</a>
+        <a href="#settings" class="px-4 py-3 rounded-xl border border-slate-900/10 hover:border-[#0f766e]/50 text-text-secondary hover:text-text-primary transition-all">4. Settings (6 Tabs)</a>
+        <a href="#integrations" class="px-4 py-3 rounded-xl border border-slate-900/10 hover:border-[#0f766e]/50 text-text-secondary hover:text-text-primary transition-all">5. Opt-In Integrations (Zero Idle Overhead)</a>
+        <a href="#faq" class="px-4 py-3 rounded-xl border border-slate-900/10 hover:border-[#0f766e]/50 text-text-secondary hover:text-text-primary transition-all">6. FAQ, Verification &amp; Diagnostics</a>
       </div>
     </section>
 
@@ -43,30 +43,30 @@ const base = import.meta.env.BASE_URL;
         <li>Run the zero-UAC installer <code class="font-mono text-text-primary">Qollect-Setup-&lt;version&gt;-x64.exe</code> (installs to <code class="font-mono text-text-primary">%LOCALAPPDATA%\Qollect-GPUI</code>). Qollect stays quietly in the system tray.</li>
         <li>Press <code class="font-mono text-text-primary">Alt+X</code> from any app to summon the HUD (customizable in Settings &gt; Shortcuts). <strong class="text-text-primary">Start typing immediately to search via SQLite FTS5.</strong></li>
         <li>Hit <code class="font-mono text-text-primary">Enter</code> to paste and hide back to the tray (<code class="font-mono text-text-primary">Shift+Enter</code> for plain text), or <code class="font-mono text-text-primary">Ctrl+1..9</code> to quick-paste visible item 1–9.</li>
-        <li>Press <code class="font-mono text-text-primary">Ctrl+M</code> or <code class="font-mono text-text-primary">Alt+D</code> to toggle between <code class="font-mono text-text-primary">Normal (480×560)</code> and compact <code class="font-mono text-text-primary">Mini (320×450)</code> densities.</li>
+        <li>Press <code class="font-mono text-text-primary">Ctrl+M</code> or <code class="font-mono text-text-primary">Alt+D</code> to toggle between <code class="font-mono text-text-primary">Normal (420×540)</code> and compact <code class="font-mono text-text-primary">Mini (300×390)</code> densities (UI scale is customizable in Settings).</li>
       </ol>
       <div class="mt-8 grid md:grid-cols-2 gap-6 items-end">
         <figure class="flex flex-col items-center">
           <img
             src={`${base}screenshots/hud-light-mini.png`}
             alt="Qollect Light Mini compact view"
-            width="320"
-            height="450"
-            class="hud-shot max-w-[300px] w-full h-auto"
+            width="300"
+            height="390"
+            class="hud-shot max-w-[270px] w-full h-auto"
             loading="lazy"
           />
-          <figcaption class="mt-3 text-xs text-text-muted">Light · Mini (320×450) compact stream with hover actions</figcaption>
+          <figcaption class="mt-3 text-xs text-text-muted">Light · Mini (300×390) compact stream with hover actions</figcaption>
         </figure>
         <figure class="flex flex-col items-center">
           <img
-            src={`${base}screenshots/hud-dark-normal.png`}
-            alt="Qollect Dark Normal view with preview drawer"
-            width="480"
-            height="560"
-            class="hud-shot max-w-[360px] w-full h-auto"
+            src={`${base}screenshots/hud-preview-code-dark.png`}
+            alt="Qollect Dark Normal preview drawer with JSON highlighting"
+            width="420"
+            height="540"
+            class="hud-shot max-w-[340px] w-full h-auto"
             loading="lazy"
           />
-          <figcaption class="mt-3 text-xs text-text-muted">Dark · Normal (480×560) preview drawer with JSON highlighting</figcaption>
+          <figcaption class="mt-3 text-xs text-text-muted">Dark · Normal (420×540) preview drawer with JSON highlighting</figcaption>
         </figure>
       </div>
     </section>
@@ -83,28 +83,28 @@ const base = import.meta.env.BASE_URL;
         <h3 class="text-lg font-semibold text-text-primary mb-3">Keyboard Shortcuts (press <code class="font-mono text-text-primary">?</code> / <code class="font-mono text-text-primary">F1</code> anytime inside the HUD)</h3>
         <table class="w-full text-sm border-collapse">
           <thead>
-            <tr class="border-b border-white/10 text-text-primary">
+            <tr class="border-b border-slate-900/10 text-text-primary">
               <th class="text-left py-2.5 pr-4">Shortcut</th>
               <th class="text-left py-2.5">Action</th>
             </tr>
           </thead>
           <tbody class="text-text-secondary">
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+X</td><td class="py-2.5">Global toggle HUD (configurable in Settings)</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">ArrowUp / ArrowDown (Ctrl+P / N / K / J)</td><td class="py-2.5">Move selection</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Enter / Shift+Enter</td><td class="py-2.5">Paste selected item (or plain text) and hide</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+1..9</td><td class="py-2.5">Quick paste visible item 1–9</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+C</td><td class="py-2.5">Copy selected item without hiding</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">/ or Ctrl+F</td><td class="py-2.5">Focus search input (or start typing directly)</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Tab</td><td class="py-2.5">Switch between History and Favorites</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+1..4</td><td class="py-2.5">Jump to Today / Yesterday / Last 7 Days / Older</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">F2</td><td class="py-2.5">Quick inline note</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+F</td><td class="py-2.5">Toggle favorite</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+T / Ctrl+T</td><td class="py-2.5">Quick tag editor</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+Q</td><td class="py-2.5">Cycle paste queue mode (Off / FIFO / LIFO)</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+Shift+M</td><td class="py-2.5">Merge-paste selected items</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+M / Alt+D</td><td class="py-2.5">Toggle Mini / Normal window density</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+,</td><td class="py-2.5">Open Settings</td></tr>
-            <tr class="border-b border-white/5"><td class="py-2.5 pr-4 font-mono text-text-primary">? / F1</td><td class="py-2.5">Toggle shortcut cheatsheet</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+X</td><td class="py-2.5">Global toggle HUD (configurable in Settings)</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">ArrowUp / ArrowDown (Ctrl+P / N / K / J)</td><td class="py-2.5">Move selection</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Enter / Shift+Enter</td><td class="py-2.5">Paste selected item (or plain text) and hide</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+1..9</td><td class="py-2.5">Quick paste visible item 1–9</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+C</td><td class="py-2.5">Copy selected item without hiding</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">/ or Ctrl+F</td><td class="py-2.5">Focus search input (or start typing directly)</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Tab</td><td class="py-2.5">Switch between History and Favorites</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+1..4</td><td class="py-2.5">Jump to Today / Yesterday / Last 7 Days / Older</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">F2</td><td class="py-2.5">Quick inline note</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+F</td><td class="py-2.5">Toggle favorite</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+T / Ctrl+T</td><td class="py-2.5">Quick tag editor</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Alt+Q</td><td class="py-2.5">Cycle paste queue mode (Off / FIFO / LIFO)</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+Shift+M</td><td class="py-2.5">Merge-paste selected items</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+M / Alt+D</td><td class="py-2.5">Toggle Mini / Normal window density</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">Ctrl+,</td><td class="py-2.5">Open Settings</td></tr>
+            <tr class="border-b border-slate-900/[0.06]"><td class="py-2.5 pr-4 font-mono text-text-primary">? / F1</td><td class="py-2.5">Toggle shortcut cheatsheet</td></tr>
             <tr><td class="py-2.5 pr-4 font-mono text-text-primary">Esc</td><td class="py-2.5">Layered dismiss (modal → filter/drawer → selection → hide)</td></tr>
           </tbody>
         </table>
@@ -152,29 +152,29 @@ const base = import.meta.env.BASE_URL;
       <div class="mt-5 overflow-x-auto">
         <table class="w-full text-sm border-collapse">
           <thead>
-            <tr class="border-b border-white/10 text-text-primary">
+            <tr class="border-b border-slate-900/10 text-text-primary">
               <th class="text-left py-3 pr-4">Tab</th>
               <th class="text-left py-3">Key Controls</th>
             </tr>
           </thead>
           <tbody class="text-text-secondary">
-            <tr class="border-b border-white/5">
+            <tr class="border-b border-slate-900/[0.06]">
               <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">General</td>
               <td class="py-3">Instant bilingual UI &amp; tray language switching, Light/Dark/System theme, launch at startup (silent tray), double-click/Enter auto-paste, and default startup view (Favorites or History).</td>
             </tr>
-            <tr class="border-b border-white/5">
+            <tr class="border-b border-slate-900/[0.06]">
               <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">Capture</td>
               <td class="py-3">Skip tiny text &amp; pure-number noise, collapse consecutive duplicates to the top, and ignore password managers (1Password / Bitwarden / KeePassXC, etc.).</td>
             </tr>
-            <tr class="border-b border-white/5">
+            <tr class="border-b border-slate-900/[0.06]">
               <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">Shortcuts</td>
               <td class="py-3">Toggle global hotkey, record custom combos, reset defaults, apply live without restart, plus an inline cheatsheet.</td>
             </tr>
-            <tr class="border-b border-white/5">
+            <tr class="border-b border-slate-900/[0.06]">
               <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">Integrations</td>
               <td class="py-3">Intranet SMTP email relay, AI assistant provider/model, local WinRT / custom AI Vision OCR, self-hosted Collector, and self-hosted 10-min E2EE Share Relay. Secrets use OS secure storage and blank inputs preserve existing values.</td>
             </tr>
-            <tr class="border-b border-white/5">
+            <tr class="border-b border-slate-900/[0.06]">
               <td class="py-3 pr-4 font-medium text-text-primary sm:whitespace-nowrap">Data</td>
               <td class="py-3">Active item count &amp; DB size, open data directory, JSON export/import backup, DB compaction, retention cleanup (max items / max days), and two-step clear all.</td>
             </tr>
@@ -190,23 +190,23 @@ const base = import.meta.env.BASE_URL;
     <section id="integrations" class="max-w-5xl mx-auto mt-8 glass-card p-5 sm:p-8">
       <h2 class="text-2xl font-bold text-text-primary">5. Opt-In Integrations (Zero Idle Overhead)</h2>
       <div class="mt-4 grid md:grid-cols-2 gap-6">
-        <div class="rounded-xl border border-white/10 p-5">
+        <div class="rounded-xl border border-slate-900/10 p-5">
           <h3 class="text-lg font-semibold text-text-primary">Intranet Email Relay (SMTP)</h3>
           <p class="mt-2 text-text-secondary leading-7">Mandatory built-in workflow. Connect straight to a corporate/internal SMTP server (TLS / STARTTLS / none) to send text, RFC 2387 CID-inline screenshots, OCR text, and local files with zero cloud dependency.</p>
         </div>
-        <div class="rounded-xl border border-white/10 p-5">
+        <div class="rounded-xl border border-slate-900/10 p-5">
           <h3 class="text-lg font-semibold text-text-primary">Local WinRT &amp; AI Vision OCR</h3>
           <p class="mt-2 text-text-secondary leading-7">Use Windows native offline OCR or a custom AI Vision endpoint (dedicated URL, API key, and model fields; blank key reuses main AI key). Extracted text feeds FTS5 search and quick-entity pills.</p>
         </div>
-        <div class="rounded-xl border border-white/10 p-5">
+        <div class="rounded-xl border border-slate-900/10 p-5">
           <h3 class="text-lg font-semibold text-text-primary">AI Assistant &amp; Auto-Tagging</h3>
           <p class="mt-2 text-text-secondary leading-7">Works with OpenAI, DeepSeek, or custom API endpoints for customizable prompt actions, auto-tagging, and translation. Local sensitive-data guards are active by default.</p>
         </div>
-        <div class="rounded-xl border border-white/10 p-5">
+        <div class="rounded-xl border border-slate-900/10 p-5">
           <h3 class="text-lg font-semibold text-text-primary">Offline QR &amp; 10-Min E2EE Share Relay</h3>
           <p class="mt-2 text-text-secondary leading-7">Short snippets generate zero-network offline QR codes. For &gt;450B text, images, and files, optionally deploy <code class="font-mono text-text-primary">share-worker/</code> (Cloudflare Worker + KV, local AES-256-GCM, 10-minute TTL, optional Bearer token).</p>
         </div>
-        <div class="rounded-xl border border-white/10 p-5 md:col-span-2">
+        <div class="rounded-xl border border-slate-900/10 p-5 md:col-span-2">
           <h3 class="text-lg font-semibold text-text-primary">Self-Hosted Collector Service</h3>
           <p class="mt-2 text-text-secondary leading-7">Optionally run the standalone Go archive service under <code class="font-mono text-text-primary">collector/</code> with enforced HTTPS and token authentication to archive key clipboard records on your own infrastructure.</p>
         </div>
@@ -219,7 +219,7 @@ const base = import.meta.env.BASE_URL;
         <div>
           <p class="font-semibold text-text-primary">Q: Windows SmartScreen warns "Unknown publisher" on first launch.</p>
           <p class="mt-1 text-text-secondary leading-7">A: Qollect is an independent open-source project without a commercial code-signing certificate. Verify the installer hash against <code class="font-mono text-text-primary">SHA256SUMS.txt</code> from the matching GitHub Release before running:</p>
-          <pre class="mt-2 rounded-lg bg-black/40 border border-white/10 p-3 overflow-x-auto text-xs font-mono text-text-primary"><code>Get-FileHash -Algorithm SHA256 .\Qollect-Setup-&lt;version&gt;-x64.exe</code></pre>
+          <pre class="mt-2 rounded-lg bg-slate-900/[0.04] border border-slate-900/10 p-3 overflow-x-auto text-xs font-mono text-text-primary"><code>Get-FileHash -Algorithm SHA256 .\Qollect-Setup-&lt;version&gt;-x64.exe</code></pre>
         </div>
         <div>
           <p class="font-semibold text-text-primary">Q: Copied text does not appear in History.</p>
@@ -244,7 +244,7 @@ const base = import.meta.env.BASE_URL;
       <div class="glass-card p-5 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <h2 class="text-xl font-bold text-text-primary">Need help or want to report a bug?</h2>
-          <p class="text-text-secondary mt-1">Open a GitHub issue or email <a href="mailto:hi@zongqir.com" class="text-accent-blue hover:underline">hi@zongqir.com</a>.</p>
+          <p class="text-text-secondary mt-1">Open a GitHub issue or email <a href="mailto:hi@zongqir.com" class="text-[#0f766e] hover:underline">hi@zongqir.com</a>.</p>
         </div>
         <div class="flex flex-wrap gap-3">
           <a class="btn-glow-outline text-sm" href={`${base}en#download`}>Back to Download</a>

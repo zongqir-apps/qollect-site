@@ -7,85 +7,68 @@ const base = import.meta.env.BASE_URL;
 const helpUrl = lang === 'en' ? `${base}en/help` : `${base}help`;
 ---
 
-<section class="relative min-h-screen flex items-center justify-center pt-24 pb-12 md:pt-20 md:pb-16 hero-grid-bg overflow-hidden">
-  <div class="hero-radial-glow absolute inset-0 pointer-events-none"></div>
-
+<section class="relative pt-28 pb-14 md:pt-36 md:pb-20 overflow-hidden">
   <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 text-center">
-    <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold leading-tight animate-hero">
-      <span class="gradient-text">{t('hero.title')}</span>
+    <div class="animate-hero">
+      <span class="eyebrow-pill">
+        <span class="w-1.5 h-1.5 rounded-full bg-[#0f766e]"></span>
+        {t('hero.eyebrow')}
+      </span>
+    </div>
+
+    <h1 class="mt-6 text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-text-primary leading-[1.12] max-w-4xl mx-auto animate-hero">
+      {t('hero.title')}
     </h1>
 
-    <p class="mt-5 sm:mt-6 text-base sm:text-lg md:text-xl text-text-secondary max-w-3xl mx-auto animate-hero-delay leading-relaxed">
+    <p class="mt-5 text-base sm:text-lg md:text-[19px] text-text-secondary max-w-2xl mx-auto leading-relaxed animate-hero-delay">
       {t('hero.subtitle')}
     </p>
 
-    <div class="mt-10 flex flex-wrap items-center justify-center gap-4 animate-hero-delay-2">
-      <a
-        href="#download"
-        class="btn-glow inline-flex items-center gap-2"
-      >
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 animate-hero-delay-2">
+      <a href="#download" class="btn-primary inline-flex items-center gap-2.5 text-sm sm:text-base">
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
         </svg>
         {t('hero.downloadPrimary')}
       </a>
-      <a
-        href={helpUrl}
-        class="btn-glow-outline inline-flex items-center gap-2"
-      >
+      <a href={helpUrl} class="btn-secondary inline-flex items-center gap-2 text-sm sm:text-base">
         {t('hero.readGuide')}
       </a>
     </div>
 
-    <p class="mt-4 text-xs text-text-muted animate-hero-delay-2">
-      {t('hero.platformNote')}
+    <p class="mt-5 text-xs sm:text-sm text-text-muted flex flex-wrap items-center justify-center gap-1.5 animate-hero-delay-2">
+      <span>{t('hero.hotkeyHintPrefix')}</span>
+      <kbd class="kbd-cap">Alt + X</kbd>
+      <span>{t('hero.hotkeyHintMid')}</span>
+      <kbd class="kbd-cap">Enter</kbd>
+      <span>{t('hero.hotkeyHintSuffix')}</span>
     </p>
 
-    <!-- Native GPUI studio showcase -->
-    <div class="mt-12 max-w-5xl mx-auto animate-hero-delay-2">
-      <div class="glass-card p-4 sm:p-8 md:p-10 bg-bg-primary/60">
-        <div class="flex flex-col md:flex-row items-center md:items-end justify-center gap-6 md:gap-7">
-          <figure class="flex flex-col items-center">
+    <!-- Motion Reel Stage (seamless porcelain mineral aesthetic) -->
+    <div class="mt-12 md:mt-14 max-w-5xl mx-auto animate-hero-delay-2">
+      <div class="mineral-stage p-2.5 sm:p-3.5">
+        <div class="relative rounded-2xl overflow-hidden bg-[#eef2f6] ring-1 ring-slate-900/[0.06]">
+          <video
+            class="w-full h-auto block aspect-video object-cover"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster={`${base}screenshots/hero-banner.png`}
+          >
+            <source src={`${base}screenshots/qollect-promo.mp4`} type="video/mp4" />
             <img
-              src={`${base}screenshots/hud-light-mini.png`}
-              alt={t('hero.shots.mini')}
-              width="320"
-              height="450"
-              class="hud-shot w-[210px] sm:w-[230px] h-auto"
-              loading="eager"
+              src={`${base}screenshots/hero-banner.png`}
+              alt="Qollect Windows 10/11 Native Clipboard Manager"
+              class="w-full h-auto block"
             />
-            <figcaption class="mt-3 text-xs text-text-muted font-mono">
-              {t('hero.shots.mini')}
-            </figcaption>
-          </figure>
-          <figure class="flex flex-col items-center">
-            <img
-              src={`${base}screenshots/hud-dark-normal.png`}
-              alt={t('hero.shots.dark')}
-              width="480"
-              height="560"
-              class="hud-shot w-[270px] sm:w-[310px] h-auto"
-              loading="eager"
-            />
-            <figcaption class="mt-3 text-xs text-text-secondary font-mono">
-              {t('hero.shots.dark')}
-            </figcaption>
-          </figure>
-          <figure class="flex flex-col items-center">
-            <img
-              src={`${base}screenshots/hud-light-normal.png`}
-              alt={t('hero.shots.light')}
-              width="480"
-              height="560"
-              class="hud-shot w-[250px] sm:w-[285px] h-auto"
-              loading="eager"
-            />
-            <figcaption class="mt-3 text-xs text-text-muted font-mono">
-              {t('hero.shots.light')}
-            </figcaption>
-          </figure>
+          </video>
         </div>
       </div>
+      <p class="mt-3.5 text-xs font-mono text-text-muted">
+        {t('hero.galleryLabel')}
+      </p>
     </div>
   </div>
 </section>

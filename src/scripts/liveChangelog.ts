@@ -120,7 +120,7 @@ function buildReleaseSection(release: ReleaseEntry, primaryLang: 'zh-CN' | 'en-U
   section.className = 'glass-card p-6 md:p-8 scroll-mt-24 transition-all';
 
   const header = document.createElement('div');
-  header.className = 'flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-4 mb-4';
+  header.className = 'flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-900/10 pb-4 mb-4';
 
   const titleWrap = document.createElement('div');
   titleWrap.className = 'flex items-center gap-3';
@@ -131,7 +131,7 @@ function buildReleaseSection(release: ReleaseEntry, primaryLang: 'zh-CN' | 'en-U
 
   const anchor = document.createElement('a');
   anchor.href = `#${anchorId}`;
-  anchor.className = 'text-text-muted hover:text-accent-blue text-sm font-mono transition-colors';
+  anchor.className = 'text-text-muted hover:text-[#0f766e] text-sm font-mono transition-colors';
   anchor.textContent = `#${anchorId}`;
 
   titleWrap.append(h2, anchor);
@@ -158,7 +158,7 @@ function buildReleaseSection(release: ReleaseEntry, primaryLang: 'zh-CN' | 'en-U
     ul.className = 'list-disc list-inside space-y-2 text-sm text-text-secondary leading-relaxed';
     for (const item of highlights) {
       const li = document.createElement('li');
-      li.className = 'marker:text-accent-blue';
+      li.className = 'marker:text-[#0f766e]';
       li.textContent = String(item);
       ul.appendChild(li);
     }

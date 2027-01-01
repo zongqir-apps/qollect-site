@@ -4,7 +4,9 @@ import { getLangFromUrl, useTranslations } from '../i18n/utils';
 
 const t = useTranslations(Astro.url);
 const base = import.meta.env.BASE_URL;
-const changelogUrl = getLangFromUrl(Astro.url) === 'en' ? `${base}en/changelog` : `${base}changelog`;
+const isEn = getLangFromUrl(Astro.url) === 'en';
+const changelogUrl = isEn ? `${base}en/changelog` : `${base}changelog`;
+const helpUrl = isEn ? `${base}en/help` : `${base}help`;
 
 const R2_BASE = 'https://dl.zongqir.com';
 const GPUI_MANIFEST_URL = `${R2_BASE}/releases/latest/gpui-latest.json`;
@@ -30,48 +32,60 @@ try {
 } catch {
   // Use package.json fallback
 }
-
-const icons = {
-  windows: `<svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>`,
-  github: `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
-};
 ---
 
 <section id="download" class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-  <h2 class="text-3xl md:text-4xl font-bold mb-4 animate-on-scroll">
-    <span class="gradient-text">{t('download.sectionTitle')}</span>
-  </h2>
-  <p class="text-text-secondary mb-2 animate-on-scroll">{t('download.subtitle')}</p>
-  <p class="text-sm text-text-muted mb-10 animate-on-scroll">
-    {t('download.version')}: <span id="dl-version">v{initialVersion}</span>
-  </p>
+  <div class="glass-card p-8 sm:p-12 md:p-14">
+    <span class="eyebrow-pill">{t('download.eyebrow')}</span>
+    <h2 class="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-text-primary">
+      {t('download.sectionTitle')}
+    </h2>
+    <p class="mt-3 text-base text-text-secondary max-w-xl mx-auto">
+      {t('download.subtitle')}
+    </p>
+    <p class="mt-2 text-xs font-mono text-text-muted">
+      {t('download.version')}: <span id="dl-version" class="text-text-primary font-medium">v{initialVersion}</span>
+    </p>
 
-  <div class="flex flex-wrap items-center justify-center gap-4 animate-on-scroll">
-    <a id="dl-windows" href={initialWindowsUrl}
-      target="_blank" rel="noopener noreferrer"
-      class="btn-glow inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg">
-      <Fragment set:html={icons.windows} />
-      {t('download.windows')}
-    </a>
-    <a
-      href="https://github.com/zongqir-apps/qollect/releases/latest"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="btn-glow-outline inline-flex items-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 text-sm sm:text-base"
-    >
-      <Fragment set:html={icons.github} />
-      {t('download.githubReleases')}
-    </a>
-  </div>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+      <a
+        id="dl-windows"
+        href={initialWindowsUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary inline-flex items-center gap-2.5 text-sm sm:text-base"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801" />
+        </svg>
+        {t('download.windows')}
+      </a>
+      <a
+        href="https://github.com/zongqir-apps/qollect/releases/latest"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-secondary inline-flex items-center gap-2.5 text-sm sm:text-base"
+      >
+        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+          <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+        </svg>
+        {t('download.githubReleases')}
+      </a>
+    </div>
 
-  <p class="mt-6 text-xs text-text-muted max-w-xl mx-auto leading-relaxed animate-on-scroll">
-    {t('download.platformNote')}
-  </p>
+    <p class="mt-6 text-xs text-text-muted max-w-lg mx-auto leading-relaxed">
+      {t('download.platformNote')}
+    </p>
 
-  <div class="mt-5 animate-on-scroll">
-    <a href={changelogUrl} class="text-sm text-text-secondary hover:text-accent-blue underline underline-offset-4 transition-colors">
-      {t('download.changelogLink')}
-    </a>
+    <div class="mt-5 flex items-center justify-center gap-5 text-sm">
+      <a href={changelogUrl} class="text-text-secondary hover:text-[#0f766e] underline underline-offset-4 transition-colors">
+        {t('download.changelogLink')}
+      </a>
+      <span class="text-slate-300">·</span>
+      <a href={helpUrl} class="text-text-secondary hover:text-[#0f766e] underline underline-offset-4 transition-colors">
+        {t('download.helpLink')}
+      </a>
+    </div>
   </div>
 </section>
 

@@ -1,88 +1,117 @@
 ---
-import { useTranslations } from '../i18n/utils';
+import { getLangFromUrl } from '../i18n/utils';
+import { zhCN } from '../i18n/zh-CN';
+import { enUS } from '../i18n/en-US';
 
-const t = useTranslations(Astro.url);
+const lang = getLangFromUrl(Astro.url);
+const dict = lang === 'en' ? enUS : zhCN;
 const base = import.meta.env.BASE_URL;
 
-const features = [
-  {
-    key: 'history',
-    title: t('features.history.title'),
-    description: t('features.history.description'),
-    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`,
-  },
-  {
-    key: 'preview',
-    title: t('features.preview.title'),
-    description: t('features.preview.description'),
-    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" /></svg>`,
-  },
-  {
-    key: 'themes',
-    title: t('features.themes.title'),
-    description: t('features.themes.description'),
-    icon: `<svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zM14 12a1 1 0 011-1h4a1 1 0 011 1v7a1 1 0 01-1 1h-4a1 1 0 01-1-1v-7z" /></svg>`,
-  },
-];
+const blocks = [
+  { key: 'history', data: dict.features.history },
+  { key: 'preview', data: dict.features.preview },
+  { key: 'workspace', data: dict.features.workspace },
+] as const;
 ---
 
 <section id="features" class="max-w-6xl mx-auto px-4 sm:px-6">
-  <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 md:mb-16 animate-on-scroll">
-    <span class="gradient-text">{t('features.sectionTitle')}</span>
-  </h2>
+  <div class="text-center max-w-3xl mx-auto mb-16 md:mb-24">
+    <span class="eyebrow-pill">{dict.features.eyebrow}</span>
+    <h2 class="mt-4 text-3xl md:text-4xl font-bold tracking-tight text-text-primary">
+      {dict.features.sectionTitle}
+    </h2>
+    <p class="mt-4 text-base md:text-lg text-text-secondary leading-relaxed">
+      {dict.features.sectionSubtitle}
+    </p>
+  </div>
 
-  <div class="space-y-16 md:space-y-24">
-    {features.map((feature, i) => (
-      <div class={`flex flex-col md:flex-row items-center gap-12 animate-on-scroll ${i % 2 === 1 ? 'md:flex-row-reverse' : ''}`}>
-        <div class="flex-1 space-y-4">
-          <div class="inline-flex items-center justify-center w-14 h-14 rounded-xl bg-accent-blue/10 text-accent-blue">
-            <Fragment set:html={feature.icon} />
-          </div>
-          <h3 class="text-2xl font-bold text-text-primary">{feature.title}</h3>
-          <p class="max-w-xl text-text-secondary leading-relaxed">{feature.description}</p>
+  <div class="space-y-20 md:space-y-28">
+    {blocks.map((block, i) => (
+      <div class={`grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-12 ${i % 2 === 1 ? 'lg:[&>.copy-col]:order-2 lg:[&>.media-col]:order-1' : ''}`}>
+        <div class="copy-col lg:col-span-5 space-y-5">
+          <p class="text-xs font-mono font-medium tracking-wider uppercase text-[#0f766e]">
+            {block.data.eyebrow}
+          </p>
+          <h3 class="text-2xl sm:text-3xl font-bold tracking-tight text-text-primary leading-snug">
+            {block.data.title}
+          </h3>
+          <p class="text-text-secondary leading-relaxed text-[15px] sm:text-base">
+            {block.data.description}
+          </p>
+          <ul class="pt-1 space-y-2.5">
+            {block.data.bullets.map((bullet) => (
+              <li class="flex items-start gap-2.5 text-sm text-text-primary/90">
+                <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#0f766e] shrink-0"></span>
+                <span>{bullet}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-        <div class="flex-1 w-full">
-          {feature.key === 'history' && (
-            <div class="glass-card p-6 sm:p-8 flex justify-center">
-              <img
-                src={`${base}screenshots/hud-light-mini.png`}
-                alt={feature.title}
-                width="320"
-                height="450"
-                class="hud-shot max-w-[300px] w-full h-auto mx-auto"
-                loading="lazy"
-              />
-            </div>
-          )}
-          {feature.key === 'preview' && (
-            <div class="glass-card p-6 sm:p-8 flex justify-center">
-              <img
-                src={`${base}screenshots/hud-dark-normal.png`}
-                alt={feature.title}
-                width="480"
-                height="560"
-                class="hud-shot max-w-[360px] w-full h-auto mx-auto"
-                loading="lazy"
-              />
-            </div>
-          )}
-          {feature.key === 'themes' && (
-            <div class="glass-card p-5 sm:p-6">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-3 max-w-[340px] sm:max-w-[480px] mx-auto">
+
+        <div class="media-col lg:col-span-7">
+          {block.key === 'history' && (
+            <div class="mineral-stage p-6 sm:p-9">
+              <div class="grid grid-cols-2 gap-4 sm:gap-6 items-center max-w-xl mx-auto">
                 <img
                   src={`${base}screenshots/hud-light-normal.png`}
-                  alt={`${feature.title} - Light`}
-                  width="480"
-                  height="560"
+                  alt="Qollect Light History Stream"
+                  width="420"
+                  height="540"
                   class="hud-shot w-full h-auto"
                   loading="lazy"
                 />
                 <img
                   src={`${base}screenshots/hud-dark-normal.png`}
-                  alt={`${feature.title} - Dark`}
-                  width="480"
-                  height="560"
+                  alt="Qollect Dark History Stream"
+                  width="420"
+                  height="540"
+                  class="hud-shot w-full h-auto translate-y-2 sm:translate-y-4"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
+
+          {block.key === 'preview' && (
+            <div class="mineral-stage p-6 sm:p-9">
+              <div class="grid grid-cols-2 gap-4 sm:gap-6 items-center max-w-xl mx-auto">
+                <img
+                  src={`${base}screenshots/hud-preview-color.png`}
+                  alt="Qollect OKLCH Color & WCAG Contrast Preview"
+                  width="420"
+                  height="540"
                   class="hud-shot w-full h-auto"
+                  loading="lazy"
+                />
+                <img
+                  src={`${base}screenshots/hud-preview-code-dark.png`}
+                  alt="Qollect Dark JSON Syntax Preview Drawer"
+                  width="420"
+                  height="540"
+                  class="hud-shot w-full h-auto -translate-y-2 sm:-translate-y-3"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          )}
+
+          {block.key === 'workspace' && (
+            <div class="mineral-stage p-6 sm:p-9">
+              <div class="flex items-end justify-center gap-4 sm:gap-6 max-w-xl mx-auto">
+                <img
+                  src={`${base}screenshots/hud-light-favorites.png`}
+                  alt="Qollect Mineral-Tinted Favorites"
+                  width="420"
+                  height="540"
+                  class="hud-shot w-[57%] h-auto"
+                  loading="lazy"
+                />
+                <img
+                  src={`${base}screenshots/hud-light-mini.png`}
+                  alt="Qollect Mini Compact Mode"
+                  width="300"
+                  height="390"
+                  class="hud-shot w-[40%] h-auto"
                   loading="lazy"
                 />
               </div>

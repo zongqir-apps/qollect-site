@@ -22,8 +22,12 @@ type NestedKeyOf<T> = T extends object
 
 type TranslationKey = NestedKeyOf<typeof zhCN>;
 
-function getNestedValue(obj: Record<string, any>, path: string): string {
-  return path.split('.').reduce((acc, key) => acc?.[key], obj) as string ?? path;
+function getNestedValue(obj: Record<string, unknown>, path: string): string {
+  const value = path.split('.').reduce<unknown>(
+    (acc, key) => (acc && typeof acc === 'object' ? (acc as Record<string, unknown>)[key] : undefined),
+    obj,
+  );
+  return typeof value === 'string' ? value : path;
 }
 
 export function useTranslations(url: URL) {

@@ -36,7 +36,7 @@ const knownVersionsAttr = releases.map((r) => normalizeGpuiVersion(r.version)).f
           href="https://github.com/zongqir-apps/qollect/releases"
           target="_blank"
           rel="noopener noreferrer"
-          class="text-accent-blue hover:underline"
+          class="text-[#0f766e] hover:underline"
         >GitHub Releases</a>.
       </p>
     </div>
@@ -56,10 +56,10 @@ const knownVersionsAttr = releases.map((r) => normalizeGpuiVersion(r.version)).f
 
         return (
           <section id={anchorId} class="glass-card p-5 sm:p-8 scroll-mt-24 transition-all">
-            <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/10 pb-4 mb-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-3 border-b border-slate-900/10 pb-4 mb-4">
               <div class="flex items-center gap-3">
                 <h2 class="text-2xl font-bold text-text-primary">v{version}</h2>
-                <a href={`#${anchorId}`} class="text-text-muted hover:text-accent-blue text-sm font-mono transition-colors">#{anchorId}</a>
+                <a href={`#${anchorId}`} class="text-text-muted hover:text-[#0f766e] text-sm font-mono transition-colors">#{anchorId}</a>
               </div>
               {release.publishedAt && (
                 <span class="text-sm text-text-muted font-mono">{release.publishedAt}</span>
@@ -75,7 +75,7 @@ const knownVersionsAttr = releases.map((r) => normalizeGpuiVersion(r.version)).f
             {highlights.length > 0 && (
               <ul class="list-disc list-inside space-y-2 text-sm text-text-secondary leading-relaxed">
                 {highlights.map((item) => (
-                  <li class="marker:text-accent-blue">{item}</li>
+                  <li class="marker:text-[#0f766e]">{item}</li>
                 ))}
               </ul>
             )}

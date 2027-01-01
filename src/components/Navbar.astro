@@ -12,21 +12,21 @@ const changelogUrl = isEn ? `${base}en/changelog` : `${base}changelog`;
 
 <nav
   id="navbar"
-  class="fixed top-0 left-0 right-0 z-50 bg-bg-primary/85 backdrop-blur-md border-b border-white/10 transition-all duration-300"
+  class="fixed top-0 left-0 right-0 z-50 bg-bg-primary/78 backdrop-blur-xl border-b border-slate-900/[0.07] transition-all duration-300"
 >
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-    <a href={homeUrl} class="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
-      <img src={`${base}qollect-logo.svg?v=2`} alt="Qollect" class="w-8 h-8 rounded-lg shrink-0" />
-      <span class="text-lg font-bold text-text-primary">Qollect</span>
+    <a href={homeUrl} class="flex items-center gap-2.5 shrink-0 whitespace-nowrap group">
+      <img src={`${base}qollect-logo.svg?v=2`} alt="Qollect" class="w-8 h-8 rounded-lg shrink-0 shadow-sm" />
+      <span class="text-[17px] font-semibold tracking-tight text-text-primary">Qollect</span>
     </a>
 
     <!-- Desktop navigation -->
-    <div class="hidden md:flex items-center gap-6 shrink-0">
+    <div class="hidden md:flex items-center gap-7 shrink-0">
       <a href={`${homeUrl}#features`} class="text-sm whitespace-nowrap shrink-0 text-text-secondary hover:text-text-primary transition-colors">
         {t('nav.features')}
       </a>
-      <a href={`${homeUrl}#download`} class="text-sm whitespace-nowrap shrink-0 text-text-secondary hover:text-text-primary transition-colors">
-        {t('nav.download')}
+      <a href={`${homeUrl}#windows-only`} class="text-sm whitespace-nowrap shrink-0 text-text-secondary hover:text-text-primary transition-colors">
+        {t('nav.windowsOnly')}
       </a>
       <a href={changelogUrl} class="text-sm whitespace-nowrap shrink-0 text-text-secondary hover:text-text-primary transition-colors">
         {t('nav.changelog')}
@@ -34,7 +34,22 @@ const changelogUrl = isEn ? `${base}en/changelog` : `${base}changelog`;
       <a href={helpUrl} class="text-sm whitespace-nowrap shrink-0 text-text-secondary hover:text-text-primary transition-colors">
         {t('nav.help')}
       </a>
+      <a
+        href="https://github.com/zongqir-apps/qollect"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-sm whitespace-nowrap shrink-0 text-text-secondary hover:text-text-primary transition-colors"
+      >
+        {t('nav.github')}
+      </a>
+      <div class="h-4 w-px bg-slate-900/10"></div>
       <LanguageSwitch />
+      <a
+        href={`${homeUrl}#download`}
+        class="px-3.5 py-1.5 text-sm font-medium rounded-lg bg-[#18181d] text-white hover:bg-[#2a2a33] transition-colors shadow-xs"
+      >
+        {t('nav.download')}
+      </a>
     </div>
 
     <!-- Mobile controls -->
@@ -46,7 +61,7 @@ const changelogUrl = isEn ? `${base}en/changelog` : `${base}changelog`;
         aria-expanded="false"
         aria-controls="mobile-menu"
         aria-label={isEn ? 'Toggle menu' : '打开导航菜单'}
-        class="w-9 h-9 rounded-lg border border-white/10 text-text-secondary hover:text-text-primary hover:border-accent-blue/50 flex items-center justify-center transition-all"
+        class="w-9 h-9 rounded-lg border border-slate-900/10 bg-white/75 text-text-secondary hover:text-text-primary hover:border-[#0f766e]/40 flex items-center justify-center transition-all"
       >
         <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16" />
@@ -59,18 +74,21 @@ const changelogUrl = isEn ? `${base}en/changelog` : `${base}changelog`;
   </div>
 
   <!-- Mobile dropdown drawer -->
-  <div id="mobile-menu" class="hidden md:hidden border-t border-white/10 bg-bg-primary/95 backdrop-blur-xl">
+  <div id="mobile-menu" class="hidden md:hidden border-t border-slate-900/[0.08] bg-bg-primary/95 backdrop-blur-xl">
     <div class="px-4 py-3 flex flex-col gap-1">
-      <a href={`${homeUrl}#features`} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">
+      <a href={`${homeUrl}#features`} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-900/[0.04] transition-colors">
         {t('nav.features')}
       </a>
-      <a href={`${homeUrl}#download`} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">
+      <a href={`${homeUrl}#windows-only`} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-900/[0.04] transition-colors">
+        {t('nav.windowsOnly')}
+      </a>
+      <a href={`${homeUrl}#download`} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-900/[0.04] transition-colors">
         {t('nav.download')}
       </a>
-      <a href={changelogUrl} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">
+      <a href={changelogUrl} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-900/[0.04] transition-colors">
         {t('nav.changelog')}
       </a>
-      <a href={helpUrl} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-white/5 transition-colors">
+      <a href={helpUrl} class="px-3 py-2.5 rounded-lg text-sm font-medium text-text-secondary hover:text-text-primary hover:bg-slate-900/[0.04] transition-colors">
         {t('nav.help')}
       </a>
     </div>
@@ -101,14 +119,10 @@ const changelogUrl = isEn ? `${base}en/changelog` : `${base}changelog`;
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') {
-      setMenuOpen(false);
-    }
+    if (event.key === 'Escape') setMenuOpen(false);
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth >= 768) {
-      setMenuOpen(false);
-    }
+    if (window.innerWidth >= 768) setMenuOpen(false);
   });
 </script>
