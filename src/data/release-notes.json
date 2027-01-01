@@ -1,6 +1,28 @@
 {
   "releases": [
     {
+      "version": "1.6.0",
+      "publishedAt": "2027-01-01",
+      "summary": {
+        "zh-CN": "新增 Windows 原生 OLE 双向拖拽（卡片拖出到桌面/微信/编辑器 + 外部文件/图片拖入收录），修复本地图片「在文件夹中显示」路径误判，并精简薄壳架构。",
+        "en-US": "Added native Windows OLE drag-out and file/image drag-in, fixed local image Reveal-in-Folder verbatim path checks, and deduplicated the thin UI shell."
+      },
+      "highlights": {
+        "zh-CN": [
+          "原生 Win32 OLE 拖出：在历史流/收藏区直接拖拽文本、本地文件或图片卡片到桌面、微信、浏览器或编辑器；拖拽期间自动抑制失焦隐藏，并在宿主边界层完成本地 \\\\?\\ 前缀归一化与 UNC 路径防护。",
+          "外部文件与图片拖入：支持把文件或图片直接拖进 Qollect 面板自动收录入库，内置自拖回环防重与远端 UNC 路径安全拦截。",
+          "修复本地图片「在文件夹中显示」误报：canonicalize_non_unc_path 正确剥离 Windows 本地盘符 \\\\?\\ 前缀，避免本地图片被误判为远端网络路径。",
+          "薄壳与门面升级：去重 HUD 壳层样板代码（-167 行），同步升级 Win11 实机展示素材与中英文 README。"
+        ],
+        "en-US": [
+          "Native Win32 OLE drag-out: drag text, local files, or image clips straight from Qollect into Desktop, editors, or chat apps, with blur-hide suppression and normalized CF_HDROP paths.",
+          "Drag-in file & image ingestion: drop external local files or images onto the HUD to capture them directly, guarded against self-drops and remote UNC paths.",
+          "Fixed Reveal-in-Folder false positives on local images: stripped Windows local-drive \\\\?\\ verbatim prefixes inside canonicalize_non_unc_path while keeping strict UNC rejection.",
+          "Thin-shell cleanup & docs refresh: deduplicated 167 lines of HUD shell boilerplate and refreshed Windows 11 native showcase media."
+        ]
+      }
+    },
+    {
       "version": "1.5.3",
       "publishedAt": "2027-01-01",
       "summary": {
